@@ -2194,516 +2194,171 @@ img, video, iframe {
 }
     
         
-        /* Faculty Dossier Template Styles */
+        
+        /* === STATIC FACULTY PROFILE PAGE LAYOUT === */
         body {
             background-color: #f4f6fa;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15.5px;
+            line-height: 1.7;
+            color: #2d3748;
+            overflow-x: hidden;
+        }
+        /* Keep navbar solid white on no-hero faculty profile pages */
+        .contemporary-navbar {
+            background: var(--nav-white, #ffffff) !important;
+            box-shadow: var(--nav-shadow-sticky, 0 4px 20px rgba(0, 0, 0, 0.08)) !important;
+            border-bottom: 1px solid var(--nav-border, #eef2f6) !important;
+            padding: 10px 0 !important;
+        }
+        .contemporary-navbar .logo-white {
+            opacity: 0 !important;
+            visibility: hidden !important;
+        }
+        .contemporary-navbar .logo-color {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        .contemporary-navbar .contemporary-quick-nav .nav-link {
+            color: var(--nav-text-dark, #1e293b) !important;
+        }
+        .contemporary-navbar .contemporary-hamburger-btn {
+            color: var(--nav-primary, #202657) !important;
+            border-color: var(--nav-border, #eef2f6) !important;
+            background: rgba(32, 38, 87, 0.04) !important;
+        }
+        .contemporary-navbar .contemporary-hamburger-btn .bar {
+            background-color: var(--nav-primary, #202657) !important;
         }
 
-        .faculty-banner {
-            position: relative;
-            padding: 128px 0 60px;
-            background: linear-gradient(125deg, #0f1438 0%, #202657 52%, #0c4a6e 100%);
-            color: #ffffff;
-            overflow: hidden;
+        .faculty-profile-main {
+            padding: 112px 0 72px;
         }
-        .faculty-banner::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-            background-size: 26px 26px;
-            pointer-events: none;
-        }
-        .faculty-banner::after {
-            content: '';
-            position: absolute;
-            right: -120px;
-            top: -80px;
-            width: 440px;
-            height: 440px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(245, 130, 32, 0.22) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .banner-crumb {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
-            color: rgba(255, 255, 255, 0.78);
-            margin-bottom: 14px;
-        }
-        .banner-crumb a {
-            color: #ffb774;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .banner-crumb a:hover {
-            text-decoration: underline;
-        }
-
-        .banner-name {
-            font-size: clamp(2.1rem, 4vw, 3rem);
-            font-weight: 800;
-            margin-bottom: 6px;
-            letter-spacing: -0.5px;
-        }
-        .banner-role {
-            font-size: 1.18rem;
-            font-weight: 500;
-            color: #ffb774;
-            margin-bottom: 18px;
-        }
-        .banner-pill-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .banner-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 7px 15px;
-            border-radius: 50px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: #ffffff;
-        }
-        .banner-pill i {
-            color: #F58220;
-        }
-
-        /* Main Dossier Split Layout */
-        .dossier-wrapper {
-            padding: 44px 0 70px;
-        }
-
-        .sticky-rail {
-            position: sticky;
-            top: 96px;
-        }
-
-        /* Large Prominent Body Portrait Card */
-        .faculty-photo-card {
+        .faculty-sheet {
+            max-width: 1020px;
+            margin: 0 auto;
             background: #ffffff;
-            border-radius: 20px;
-            border: 1px solid rgba(32, 38, 87, 0.1);
-            box-shadow: 0 16px 38px rgba(32, 38, 87, 0.1);
-            overflow: hidden;
-            margin-bottom: 24px;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 44px 48px;
+            box-shadow: 0 8px 28px rgba(32, 38, 87, 0.05);
         }
-        .faculty-photo-wrap {
-            position: relative;
+        .faculty-profile-heading {
+            font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+            font-weight: 800;
+            color: var(--primary, #202657);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding-bottom: 14px;
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--secondary, #F58220);
+        }
+
+        .faculty-info-table {
             width: 100%;
-            aspect-ratio: 3 / 4;
-            background: linear-gradient(145deg, #1b2254 0%, #202657 55%, #0c4a6e 100%);
-            overflow: hidden;
+            border-collapse: collapse;
         }
-        .faculty-photo-wrap img {
+        .faculty-info-table tr {
+            border-bottom: 1px solid #edf2f7;
+        }
+        .faculty-info-table tr:last-child {
+            border-bottom: none;
+        }
+        .faculty-info-table th {
+            width: 155px;
+            padding: 12px 14px 12px 0;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--primary, #202657);
+            vertical-align: top;
+        }
+        .faculty-info-table td {
+            padding: 12px 0;
+            font-size: 0.96rem;
+            font-weight: 500;
+            color: #1e293b;
+            vertical-align: top;
+        }
+
+        .faculty-photo-frame {
+            width: 100%;
+            max-width: 240px;
+            margin-left: auto;
+            aspect-ratio: 4 / 5;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #e2e8f0;
+            background: #f8fafc;
+            box-shadow: 0 6px 18px rgba(32, 38, 87, 0.08);
+        }
+        .faculty-photo-frame img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             object-position: top center;
             display: block;
-            transition: transform 0.45s ease;
         }
-        .faculty-photo-card:hover .faculty-photo-wrap img {
-            transform: scale(1.03);
+
+        .faculty-section-block {
+            margin-top: 30px;
+            padding-top: 24px;
+            border-top: 1px solid #edf2f7;
         }
-        .faculty-photo-badge {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            background: #F58220;
-            color: #ffffff;
-            font-size: 0.78rem;
+        .faculty-section-title {
+            font-size: 1.15rem;
             font-weight: 700;
-            padding: 6px 14px;
-            border-radius: 50px;
-            letter-spacing: 0.6px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            color: var(--primary, #202657);
+            margin-bottom: 12px;
+            padding-left: 12px;
+            border-left: 4px solid var(--secondary, #F58220);
         }
-        .faculty-photo-caption {
-            padding: 20px 24px;
+        .faculty-bullet-list {
+            padding-left: 22px;
+            margin-bottom: 0;
         }
-        .faculty-photo-caption h3 {
-            font-size: 1.3rem;
-            font-weight: 800;
-            color: var(--primary);
-            margin: 0 0 4px;
-        }
-        .faculty-photo-caption p {
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: #F58220;
-            margin: 0;
-        }
-
-        .rail-card {
-            background: #ffffff;
-            border-radius: 18px;
-            border: 1px solid rgba(32, 38, 87, 0.08);
-            box-shadow: 0 10px 30px rgba(32, 38, 87, 0.06);
-            padding: 26px 24px;
-            margin-bottom: 24px;
-        }
-        .rail-card-title {
-            font-size: 0.8rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: #F58220;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .fact-item {
-            display: flex;
-            gap: 12px;
-            padding: 12px 0;
-            border-bottom: 1px dashed #e2e8f0;
-        }
-        .fact-item:first-of-type {
-            padding-top: 0;
-        }
-        .fact-item:last-of-type {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-        .fact-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: rgba(32, 38, 87, 0.06);
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            flex-shrink: 0;
-        }
-        .fact-label {
-            font-size: 0.74rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            color: #64748b;
-        }
-        .fact-val {
-            font-size: 0.92rem;
-            font-weight: 700;
-            color: var(--primary);
-            line-height: 1.35;
-        }
-
-        .quick-nav-link {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 14px;
-            border-radius: 10px;
+        .faculty-bullet-list li {
             color: #334155;
-            font-weight: 600;
-            font-size: 0.9rem;
-            text-decoration: none;
-            transition: all 0.25s ease;
+            font-size: 0.96rem;
+            line-height: 1.75;
             margin-bottom: 6px;
         }
-        .quick-nav-link:last-child {
+        .faculty-bullet-list li:last-child {
             margin-bottom: 0;
         }
-        .quick-nav-link:hover {
-            background: rgba(245, 130, 32, 0.1);
-            color: #F58220;
-            transform: translateX(4px);
-        }
-
-        /* Editorial Main Panels */
-        .dossier-panel {
-            background: #ffffff;
-            border-radius: 18px;
-            border: 1px solid rgba(32, 38, 87, 0.08);
-            box-shadow: 0 10px 30px rgba(32, 38, 87, 0.05);
-            padding: 32px 32px;
-            margin-bottom: 28px;
-        }
-        .panel-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            padding-bottom: 16px;
-            margin-bottom: 22px;
-            border-bottom: 2px solid #f1f5f9;
-        }
-        .panel-header h2 {
-            font-size: 1.45rem;
-            font-weight: 800;
-            color: var(--primary);
-            margin: 0;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .panel-header h2 i {
-            color: #F58220;
-        }
-        .panel-tag {
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            padding: 5px 12px;
-            border-radius: 50px;
-            background: rgba(32, 38, 87, 0.07);
-            color: var(--primary);
-        }
-
-        .editorial-quote {
-            border-left: 4px solid #F58220;
-            background: linear-gradient(90deg, rgba(245, 130, 32, 0.07) 0%, transparent 100%);
-            padding: 14px 18px;
-            border-radius: 0 10px 10px 0;
-            color: var(--primary);
-            font-weight: 600;
-            font-size: 0.96rem;
-            margin-bottom: 20px;
-            line-height: 1.6;
-        }
-        .dossier-panel p.summary-para {
+        .faculty-section-text {
             color: #334155;
-            font-size: 15.2px;
+            font-size: 0.96rem;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+        .faculty-summary-para {
+            color: #334155;
+            font-size: 0.96rem;
             line-height: 1.85;
             text-align: justify;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
-        .dossier-panel p.summary-para:last-of-type {
+        .faculty-summary-para:last-child {
             margin-bottom: 0;
         }
 
-        /* Bento Research Metrics */
-        .bento-stat {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 22px 18px;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            height: 100%;
-        }
-        .bento-stat:hover {
-            background: #ffffff;
-            border-color: #F58220;
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px rgba(32, 38, 87, 0.08);
-        }
-        .bento-stat .stat-watermark {
-            position: absolute;
-            right: 12px;
-            bottom: 8px;
-            font-size: 2.2rem;
-            color: rgba(32, 38, 87, 0.06);
-        }
-        .bento-stat .stat-number {
-            font-size: 2.25rem;
-            font-weight: 800;
-            color: var(--primary);
-            line-height: 1.1;
-            margin-bottom: 4px;
-        }
-        .bento-stat .stat-name {
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: #475569;
-        }
-
-        /* Interest Chips */
-        .interest-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-            gap: 14px;
-        }
-        .interest-chip {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 16px;
-            border-radius: 12px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            transition: all 0.25s ease;
-        }
-        .interest-chip:hover {
-            background: #ffffff;
-            border-color: #F58220;
-            box-shadow: 0 8px 18px rgba(32, 38, 87, 0.07);
-            transform: translateY(-2px);
-        }
-        .interest-chip-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 9px;
-            background: rgba(245, 130, 32, 0.12);
-            color: #F58220;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 17px;
-            flex-shrink: 0;
-        }
-        .interest-chip span {
-            font-size: 0.92rem;
-            font-weight: 700;
-            color: var(--primary);
-            line-height: 1.3;
-        }
-
-        /* Timeline Awards */
-        .award-timeline {
-            position: relative;
-            padding-left: 28px;
-        }
-        .award-timeline::before {
-            content: '';
-            position: absolute;
-            left: 9px;
-            top: 8px;
-            bottom: 8px;
-            width: 2px;
-            background: linear-gradient(180deg, #F58220, var(--primary));
-        }
-        .timeline-item {
-            position: relative;
-            padding: 16px 20px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            margin-bottom: 16px;
-            transition: all 0.25s ease;
-        }
-        .timeline-item:last-child {
-            margin-bottom: 0;
-        }
-        .timeline-item:hover {
-            background: #ffffff;
-            border-color: #F58220;
-            box-shadow: 0 8px 20px rgba(32, 38, 87, 0.07);
-        }
-        .timeline-dot {
-            position: absolute;
-            left: -26px;
-            top: 22px;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: #F58220;
-            border: 3px solid #ffffff;
-            box-shadow: 0 0 0 2px #F58220;
-        }
-        .timeline-badge {
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: #F58220;
-            margin-bottom: 4px;
-        }
-        .timeline-title {
-            font-size: 0.98rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin: 0;
-            line-height: 1.45;
-        }
-
-        @media (max-width: 991.98px) {
-            .sticky-rail {
-                position: static;
-            }
-            .faculty-photo-wrap {
-                height: 360px;
-            }
-            .dossier-panel {
-                padding: 24px 20px;
-            }
-        }
-    
-        /* === UNIFIED HERO & TYPOGRAPHY STANDARD === */
-        :root {
-            --primary: #202657;
-            --secondary: #F58220;
-            --nav-primary: #202657;
-            --nav-secondary: #F58220;
-            --nav-white: #FFFFFF;
-        }
-        body {
-            font-family: 'Poppins', sans-serif;
-            font-size: 15.5px;
-            line-height: 1.65;
-            overflow-x: hidden;
-        }
-        .faculty-banner {
-            position: relative;
-            padding: 130px 0 90px !important;
-            min-height: 390px;
-            display: flex;
-            align-items: center;
-            color: #ffffff;
-            overflow: hidden;
-        }
-        .faculty-banner h1 {
-            color: #ffffff;
-            font-size: clamp(2rem, 3.4vw, 2.85rem) !important;
-            font-weight: 800 !important;
-            line-height: 1.2 !important;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-            margin-bottom: 12px;
-        }
-        .faculty-banner p {
-            line-height: 1.7;
-        }
-        .contemporary-navbar.scrolled {
-            background: #FFFFFF !important;
-            background: var(--nav-white) !important;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
-        }
-        @media (max-width: 991.98px) {
-            .faculty-banner {
-                padding: 112px 0 72px !important;
-                min-height: 320px;
-                background-attachment: scroll !important;
-            }
-            .faculty-banner h1 {
-                font-size: 2.1rem !important;
-            }
-        }
         @media (max-width: 767.98px) {
-            .faculty-banner {
-                padding: 98px 0 58px !important;
-                min-height: auto;
+            .faculty-profile-main {
+                padding: 96px 0 48px;
             }
-            .faculty-banner h1 {
-                font-size: 1.72rem !important;
-                line-height: 1.25 !important;
+            .faculty-sheet {
+                padding: 26px 20px;
+                border-radius: 12px;
+            }
+            .faculty-photo-frame {
+                margin: 18px auto 0;
+                max-width: 220px;
+            }
+            .faculty-info-table th {
+                width: 120px;
+                font-size: 0.88rem;
             }
         }
-        @media (max-width: 575.98px) {
-            .faculty-banner {
-                padding: 90px 0 50px !important;
-            }
-            .faculty-banner h1 {
-                font-size: 1.5rem !important;
-            }
-        }
-        /* === END UNIFIED STANDARD === */
     </style>
 </head>
 
@@ -2778,7 +2433,7 @@ img, video, iframe {
             <div class="mega-menu-banner-bar">
                 <div class="d-flex align-items-center gap-2">
                     <span class="pulse-indicator"></span>
-                    <span class="mega-banner-title small">ADMISSIONS OPEN 2026-27:</span>
+                    <span class="mega-banner-title small">ADMISSIONS OPEN 2027-2028:</span>
                     <span class="mega-banner-sub small d-none d-md-inline">Undergraduate, Postgraduate &amp; Multidisciplinary Research</span>
                 </div>
                 <div class="d-flex align-items-center gap-2">
@@ -2863,7 +2518,7 @@ img, video, iframe {
 
                     <div class="mega-admissions-box">
                         <span class="badge bg-warning text-dark fw-bold mb-2">APPLY TODAY</span>
-                        <h6 class="fw-bold mb-1">Admissions Open 2026-27</h6>
+                        <h6 class="fw-bold mb-1">Admissions Open 2027-2028</h6>
                         <p class="small mb-3">Begin your journey in Multidisciplinary Domain through This Distinct Deemed university.</p>
                         <a href="https://applynow.pkdasuniversity.net/application-form" target="_blank"
                             rel="noopener noreferrer" class="btn btn-sm btn-primary-contemporary w-100 py-2 fw-bold">
@@ -2910,240 +2565,74 @@ img, video, iframe {
         </div>
     </div>
 
-    <header class="faculty-banner" id="hero">
-        <div class="container position-relative" style="z-index: 5;">
-            <div class="banner-crumb">
-                <a href="../index.html"><i class="bi bi-house-door me-1"></i>Home</a>
-                <span>/</span>
-                <a href="../faculty.html">Faculty</a>
-                <span>/</span>
-                <span class="text-white fw-semibold">Dr. N. Aparna</span>
-            </div>
-
-            <h1 class="banner-name text-white">Dr. N. Aparna</h1>
-            <div class="banner-role">Associate Professor &amp; Head &bull; M.E., Ph.D.</div>
-
-            <div class="banner-pill-row">
-                <span class="banner-pill"><i class="bi bi-clock-history"></i> 16 years 6 months Experience</span>
-                <span class="banner-pill"><i class="bi bi-lightbulb-fill"></i> Innovation Ambassador - IIC &amp; AICTE</span>
-                <span class="banner-pill"><i class="bi bi-journal-check"></i> 2 SCI &bull; 2 Scopus &bull; 5 Patents &bull; 11 IEEE</span>
-            </div>
-        </div>
-    </header>
-
-    <main class="dossier-wrapper">
+    <main class="faculty-profile-main">
         <div class="container">
-            <div class="row g-4">
+            <div class="faculty-sheet">
 
-                <aside class="col-lg-4">
-                    <div class="sticky-rail">
+                <!-- 1. FACULTY PROFILE heading -->
+                <h1 class="faculty-profile-heading">FACULTY PROFILE</h1>
 
-                        <div class="faculty-photo-card">
-                            <div class="faculty-photo-wrap">
-                                <img src="../Assets/Faculty/DR-N-Aparna.jpg"
-                                     alt="Dr. N. Aparna - Associate Professor &amp; Head">
-                                <span class="faculty-photo-badge">M.E., Ph.D.</span>
-                            </div>
-                            <div class="faculty-photo-caption">
-                                <h3>Dr. N. Aparna</h3>
-                                <p>Associate Professor &amp; Head , School of Engineering and Technology</p>
-                            </div>
-                        </div>
-
-                        <div class="rail-card">
-                            <div class="rail-card-title">
-                                <i class="bi bi-person-vcard"></i> Academic Dossier
-                            </div>
-
-                            <div class="fact-item">
-                                <div class="fact-icon"><i class="bi bi-person-badge"></i></div>
-                                <div>
-                                    <div class="fact-label">Designation</div>
-                                    <div class="fact-val">Associate Professor &amp; Head</div>
-                                </div>
-                            </div>
-
-                            <div class="fact-item">
-                                <div class="fact-icon"><i class="bi bi-mortarboard"></i></div>
-                                <div>
-                                    <div class="fact-label">Qualification</div>
-                                    <div class="fact-val">M.E. Ph.D</div>
-                                </div>
-                            </div>
-
-                            <div class="fact-item">
-                                <div class="fact-icon"><i class="bi bi-briefcase"></i></div>
-                                <div>
-                                    <div class="fact-label">Experience</div>
-                                    <div class="fact-val">16 years 6 months</div>
-                                </div>
-                            </div>
-
-                            <div class="fact-item">
-                                <div class="fact-icon"><i class="bi bi-book"></i></div>
-                                <div>
-                                    <div class="fact-label">Book Authored</div>
-                                    <div class="fact-val">Medical Electronics (2024)</div>
-                                </div>
-                            </div>
-
-                            <div class="fact-item">
-                                <div class="fact-icon"><i class="bi bi-people"></i></div>
-                                <div>
-                                    <div class="fact-label">Project Guidance</div>
-                                    <div class="fact-val">15 UG &amp; 3 PG Project Batches</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="rail-card d-none d-lg-block">
-                            <div class="rail-card-title">
-                                <i class="bi bi-compass"></i> On This Page
-                            </div>
-                            <a href="#summary" class="quick-nav-link">
-                                <span>Professional Summary</span>
-                                <i class="bi bi-chevron-right"></i>
-                            </a>
-                            <a href="#research" class="quick-nav-link">
-                                <span>Research Details</span>
-                                <i class="bi bi-chevron-right"></i>
-                            </a>
-                            <a href="#interests" class="quick-nav-link">
-                                <span>Field of Interest</span>
-                                <i class="bi bi-chevron-right"></i>
-                            </a>
-                            <a href="#awards" class="quick-nav-link">
-                                <span>Achievements &amp; Awards</span>
-                                <i class="bi bi-chevron-right"></i>
-                            </a>
-                        </div>
-
+                <!-- 2-5 Info on Left, 6 Faculty Photograph on Right -->
+                <div class="row g-4 align-items-start">
+                    <div class="col-md-8">
+                        <table class="faculty-info-table">
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Name</th>
+                                    <td>Dr. N. Aparna</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Designation</th>
+                                    <td>Associate Professor &amp; Head</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Qualification</th>
+                                    <td>M.E. Ph.D</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Experience</th>
+                                    <td>16 years 6 months</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
-                </aside>
 
-                <div class="col-lg-8">
-
-                    <section class="dossier-panel" id="summary">
-                        <div class="panel-header">
-                            <h2><i class="bi bi-file-earmark-person"></i> Professional Summary</h2>
-                            <span class="panel-tag">16+ Years in Engineering Education</span>
+                    <div class="col-md-4">
+                        <div class="faculty-photo-frame">
+                            <img src="../Assets/Faculty/DR-N-Aparna.jpg" alt="Dr. N. Aparna">
                         </div>
+                    </div>
+                </div>
 
-                        <p class="summary-para">
-                            Dr. N. Aparna is an academician and researcher with over 16 years of teaching experience in engineering education. She holds a Ph.D. in Biomedical Image Processing from Anna University, specializing in AI-based brain tumor detection and medical image analysis. Her qualifications include a Master's in Power Electronics and Drives and a Bachelor's in Instrumentation and Control Engineering.
-                        </p>
-                        <p class="summary-para">
-                            Her research interests include Artificial Intelligence, Machine Learning, Deep Learning, Medical Image Processing, Biomedical Instrumentation, and intelligent healthcare systems. She has published research papers in international journals and IEEE conferences, authored the book Medical Electronics (2024), and contributed to multiple Indian patent publications. She has guided 15 undergraduate and 3 postgraduate project batches.
-                        </p>
-                        <p class="summary-para">
-                            She has served as Professor, Department Head, and academic coordinator, contributing to NBA, NAAC, research, and institutional development activities. Her achievements include Best Faculty, Best Department, and Best Leadership Awards (2023–2024). As an Innovation Ambassador and IEEE reviewer, she is committed to advancing multidisciplinary research, innovation, outcome-based education, and the transformative vision of NEP 2020.
-                        </p>
-                    </section>
+                <!-- 7. Achievements and Awards -->
+                <div class="faculty-section-block">
+                    <h2 class="faculty-section-title">Achievements and Awards</h2>
+                    <ul class="faculty-bullet-list">
+                        <li>Innovation Ambassador - IIC &amp; AICTE</li>
+                        <li>Received BEST Leadership Award for heading BME &amp; ECE departments - AY 2023-2024</li>
+                        <li>Received BEST Department Award for Academic year 2023-2024 &ndash; May to Sept 24</li>
+                        <li>Received BEST Faculty Award for Academic year 2023-2024</li>
+                    </ul>
+                </div>
 
-                    <section class="dossier-panel" id="research">
-                        <div class="panel-header">
-                            <h2><i class="bi bi-bar-chart-line"></i> Research Details</h2>
-                            <span class="panel-tag">2 SCI, 2 Scopus, 5 Patents &amp; 11 IEEE</span>
-                        </div>
+                <!-- 8. Field of Interest -->
+                <div class="faculty-section-block">
+                    <h2 class="faculty-section-title">Field of Interest</h2>
+                    <p class="faculty-section-text">Artificial Intelligence (AI), Medical Image Processing, Biomedical Instrumentation, Neural Networks, Healthcare Applications, and Intelligent Diagnostic Systems</p>
+                </div>
 
-                        <div class="row g-3">
-                            <div class="col-6 col-sm-3">
-                                <div class="bento-stat">
-                                    <i class="bi bi-journal-text stat-watermark"></i>
-                                    <div class="stat-number">2</div>
-                                    <div class="stat-name">SCI Journals</div>
-                                </div>
-                            </div>
-                            <div class="col-6 col-sm-3">
-                                <div class="bento-stat">
-                                    <i class="bi bi-journals stat-watermark"></i>
-                                    <div class="stat-number">2</div>
-                                    <div class="stat-name">Scopus Indexed</div>
-                                </div>
-                            </div>
-                            <div class="col-6 col-sm-3">
-                                <div class="bento-stat">
-                                    <i class="bi bi-patch-check stat-watermark"></i>
-                                    <div class="stat-number">5</div>
-                                    <div class="stat-name">Patents</div>
-                                </div>
-                            </div>
-                            <div class="col-6 col-sm-3">
-                                <div class="bento-stat">
-                                    <i class="bi bi-mic stat-watermark"></i>
-                                    <div class="stat-number">11</div>
-                                    <div class="stat-name">IEEE Conferences</div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                    <section class="dossier-panel" id="interests">
-                        <div class="panel-header">
-                            <h2><i class="bi bi-cpu"></i> Field of Interest</h2>
-                            <span class="panel-tag">6 Focus Areas</span>
-                        </div>
+                <!-- 9. Research Details -->
+                <div class="faculty-section-block">
+                    <h2 class="faculty-section-title">Research Details</h2>
+                    <p class="faculty-section-text">2 SCI, 2 Scopus, 5 patents, &amp; 11 IEEE conferences</p>
+                </div>
 
-                        <div class="interest-grid">
-                            <div class="interest-chip">
-                                <div class="interest-chip-icon"><i class="bi bi-cpu-fill"></i></div>
-                                <span>Artificial Intelligence (AI)</span>
-                            </div>
-                            <div class="interest-chip">
-                                <div class="interest-chip-icon"><i class="bi bi-images"></i></div>
-                                <span>Medical Image Processing</span>
-                            </div>
-                            <div class="interest-chip">
-                                <div class="interest-chip-icon"><i class="bi bi-activity"></i></div>
-                                <span>Biomedical Instrumentation</span>
-                            </div>
-                            <div class="interest-chip">
-                                <div class="interest-chip-icon"><i class="bi bi-diagram-3-fill"></i></div>
-                                <span>Neural Networks</span>
-                            </div>
-                            <div class="interest-chip">
-                                <div class="interest-chip-icon"><i class="bi bi-heart-pulse-fill"></i></div>
-                                <span>Healthcare Applications</span>
-                            </div>
-                            <div class="interest-chip">
-                                <div class="interest-chip-icon"><i class="bi bi-shield-plus"></i></div>
-                                <span>Intelligent Diagnostic Systems</span>
-                            </div>
-                        </div>
-                    </section>
-
-                    <section class="dossier-panel" id="awards">
-                        <div class="panel-header">
-                            <h2><i class="bi bi-trophy"></i> Achievements and Awards</h2>
-                            <span class="panel-tag">Recognitions</span>
-                        </div>
-
-                        <div class="award-timeline">
-                            <div class="timeline-item">
-                                <span class="timeline-dot"></span>
-                                <span class="timeline-badge">IIC &amp; AICTE</span>
-                                <p class="timeline-title">Innovation Ambassador - IIC &amp; AICTE</p>
-                            </div>
-
-                            <div class="timeline-item">
-                                <span class="timeline-dot"></span>
-                                <span class="timeline-badge">AY 2023-2024</span>
-                                <p class="timeline-title">Received BEST Leadership Award for heading BME &amp; ECE departments - AY 2023-2024</p>
-                            </div>
-
-                            <div class="timeline-item">
-                                <span class="timeline-dot"></span>
-                                <span class="timeline-badge">May to Sept 24</span>
-                                <p class="timeline-title">Received BEST Department Award for Academic year 2023-2024 &ndash; May to Sept 24</p>
-                            </div>
-
-                            <div class="timeline-item">
-                                <span class="timeline-dot"></span>
-                                <span class="timeline-badge">AY 2023-2024</span>
-                                <p class="timeline-title">Received BEST Faculty Award for Academic year 2023-2024</p>
-                            </div>
-                        </div>
-                    </section>
-
+                <!-- 10. Professional Summary -->
+                <div class="faculty-section-block">
+                    <h2 class="faculty-section-title">Professional Summary</h2>
+                    <p class="faculty-summary-para">Dr. N. Aparna is an academician and researcher with over 16 years of teaching experience in engineering education. She holds a Ph.D. in Biomedical Image Processing from Anna University, specializing in AI-based brain tumor detection and medical image analysis. Her qualifications include a Master's in Power Electronics and Drives and a Bachelor's in Instrumentation and Control Engineering.</p>
+                    <p class="faculty-summary-para">Her research interests include Artificial Intelligence, Machine Learning, Deep Learning, Medical Image Processing, Biomedical Instrumentation, and intelligent healthcare systems. She has published research papers in international journals and IEEE conferences, authored the book Medical Electronics (2024), and contributed to multiple Indian patent publications. She has guided 15 undergraduate and 3 postgraduate project batches.</p>
+                    <p class="faculty-summary-para">She has served as Professor, Department Head, and academic coordinator, contributing to NBA, NAAC, research, and institutional development activities. Her achievements include Best Faculty, Best Department, and Best Leadership Awards (2023–2024). As an Innovation Ambassador and IEEE reviewer, she is committed to advancing multidisciplinary research, innovation, outcome-based education, and the transformative vision of NEP 2020.</p>
                 </div>
 
             </div>

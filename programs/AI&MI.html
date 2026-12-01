@@ -1599,10 +1599,25 @@
             }
         }
 
-html, body {
-    max-width: 100%;
-    overflow-x: clip;
-}
+        .sector-tag {
+            background: rgba(32, 38, 87, 0.06);
+            border: 1px solid rgba(32, 38, 87, 0.1);
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 7px 16px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.25s ease;
+        }
+
+        .sector-tag:hover {
+            background: var(--secondary);
+            color: #ffffff;
+            border-color: var(--secondary);
+        }
 
 img, video, iframe {
     max-width: 100%;
@@ -1954,9 +1969,19 @@ img, video, iframe {
         font-size: 0.88rem;
     }
     .sector-tag {
-        padding: 10px 22px;
-        font-size: 0.88rem;
-    }
+            background: rgba(32, 38, 87, 0.06);
+            border: 1px solid rgba(32, 38, 87, 0.1);
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 7px 16px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
 }
 
 @media (max-width: 420px) {
@@ -1980,6 +2005,7 @@ img, video, iframe {
     .admissions-cta-banner {
         padding: 20px 14px;
     }
+
     .sector-tag {
         padding: 8px 16px;
         font-size: 0.83rem;
@@ -2083,6 +2109,91 @@ img, video, iframe {
             }
         }
         /* === END UNIFIED STANDARD === */
+    
+        /* === JOB OPPORTUNITIES & EMPLOYMENT SECTORS === */
+        .careers-section {
+            padding: 95px 0;
+            background: #ffffff;
+        }
+        .career-card-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 36px 32px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eef2f6;
+            height: 100%;
+        }
+        .career-card-box:hover {
+            transform: none !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+            border-color: #eef2f6 !important;
+        }
+        .career-card-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 26px;
+            padding-bottom: 18px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+        .career-header-icon {
+            width: 52px;
+            height: 52px;
+            background: rgba(32, 38, 87, 0.07);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary, #202657);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        .career-card-header h3 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--primary, #202657);
+            margin: 0;
+        }
+        .career-badge-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .career-badge-list li {
+            background: #f8fafd;
+            border-radius: 10px;
+            padding: 13px 18px;
+            font-size: 0.93rem;
+            font-weight: 600;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: none;
+        }
+        .career-badge-list li i {
+            color: var(--secondary, #F58220);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .career-badge-list li:hover {
+            transform: none !important;
+            background: #f8fafd !important;
+            box-shadow: none !important;
+            border-color: transparent !important;
+        }
+        @media (max-width: 767.98px) {
+            .careers-section {
+                padding: 56px 0;
+            }
+            .career-card-box {
+                padding: 24px 20px;
+            }
+        }
+        /* === END JOB OPPORTUNITIES & EMPLOYMENT SECTORS === */
     </style>
 </head>
 
@@ -2156,7 +2267,7 @@ img, video, iframe {
             <div class="mega-menu-banner-bar">
                 <div class="d-flex align-items-center gap-2">
                     <span class="pulse-indicator"></span>
-                    <span class="mega-banner-title small">ADMISSIONS OPEN 2026-27:</span>
+                    <span class="mega-banner-title small">ADMISSIONS OPEN 2027-2028:</span>
                     <span class="mega-banner-sub small d-none d-md-inline">Undergraduate, Postgraduate &amp; Multidisciplinary Research</span>
                 </div>
                 <div class="d-flex align-items-center gap-2">
@@ -2241,7 +2352,7 @@ img, video, iframe {
 
                     <div class="mega-admissions-box">
                         <span class="badge bg-warning text-dark fw-bold mb-2">APPLY TODAY</span>
-                        <h6 class="fw-bold mb-1">Admissions Open 2026-27</h6>
+                        <h6 class="fw-bold mb-1">Admissions Open 2027-2028</h6>
                         <p class="small mb-3">Begin your journey in Multidisciplinary Domain through This Distinct Deemed university.</p>
                         <a href="https://applynow.pkdasuniversity.net/application-form" target="_blank"
                             rel="noopener noreferrer" class="btn btn-sm btn-primary-contemporary w-100 py-2 fw-bold">
@@ -2314,7 +2425,7 @@ img, video, iframe {
                     <div class="d-flex flex-wrap gap-3 mt-4">
                         <a href="https://applynow.pkdasuniversity.net/application-form" target="_blank" rel="noopener noreferrer"
                             class="btn btn-lg rounded-pill px-4 text-white fw-semibold shadow" style="background:#F58220;">
-                            Apply Now 2026–2027 <i class="bi bi-arrow-right ms-2"></i>
+                            Apply Now 2027-2028 <i class="bi bi-arrow-right ms-2"></i>
                         </a>
                         <a href="#overview" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-semibold">
                             Explore Programme <i class="bi bi-compass ms-1"></i>
@@ -2571,7 +2682,59 @@ School of Engineering & Tech</strong>
         </div>
     </section>
 
-        <footer class="pk-footer">
+            <section class="careers-section" id="job-opportunities-sectors">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-6 fw-bold" style="color: var(--primary);">Job Opportunities &amp; Employment Sectors</h2>
+                <div class="mx-auto mt-2" style="width: 70px; height: 3px; background: #F58220; border-radius: 2px;"></div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="career-card-box">
+                        <div class="career-card-header">
+                            <div class="career-header-icon"><i class="bi bi-person-workspace"></i></div>
+                            <div>
+                                <h3>Job Opportunities</h3>
+                            </div>
+                        </div>
+                        <ul class="career-badge-list">
+                            <li><i class="bi bi-briefcase-fill"></i><span>Medical Imaging AI Engineer</span></li>
+                            <li><i class="bi bi-briefcase-fill"></i><span>Computer Vision &amp; Deep Learning Engineer</span></li>
+                            <li><i class="bi bi-briefcase-fill"></i><span>Healthcare Data Scientist</span></li>
+                            <li><i class="bi bi-briefcase-fill"></i><span>Clinical Decision Support Systems Developer</span></li>
+                            <li><i class="bi bi-briefcase-fill"></i><span>Biomedical Image Processing Specialist</span></li>
+                            <li><i class="bi bi-briefcase-fill"></i><span>Radiology Informatics Analyst</span></li>
+                            <li><i class="bi bi-briefcase-fill"></i><span>Healthcare Software &amp; AI Validation Engineer</span></li>
+                        </ul>
+                        <a href="../Job-Opportunities/AI&MI-job.html" class="sector-tag mt-5" style="display: block; width: fit-content; margin: 20px auto 0; background-color: var(--secondary) !important; color: #ffffff;">View details</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="career-card-box">
+                        <div class="career-card-header">
+                            <div class="career-header-icon"><i class="bi bi-buildings-fill"></i></div>
+                            <div>
+                                <h3>Employment Sectors</h3>
+                            </div>
+                        </div>
+                        <ul class="career-badge-list">
+                            <li><i class="bi bi-building-check"></i><span>Medical Device &amp; Diagnostic Equipment Manufacturers</span></li>
+                            <li><i class="bi bi-building-check"></i><span>Healthcare AI &amp; HealthTech Startups</span></li>
+                            <li><i class="bi bi-building-check"></i><span>Multi-Specialty Hospitals &amp; Diagnostic Imaging Centres</span></li>
+                            <li><i class="bi bi-building-check"></i><span>Pharmaceutical &amp; Clinical Research Organizations (CROs)</span></li>
+                            <li><i class="bi bi-building-check"></i><span>Biomedical Research &amp; Academic Institutions</span></li>
+                            <li><i class="bi bi-building-check"></i><span>Digital Health &amp; Telemedicine Platforms</span></li>
+                            <li><i class="bi bi-building-check"></i><span>IT &amp; Healthcare Analytics Enterprises</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<footer class="pk-footer">
         <div class="container">
             <div class="pk-footer-main">
 

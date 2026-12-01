@@ -3215,31 +3215,34 @@ img, video, iframe {
         }
     
 
-        /* === DISTINGUISHED FACULTY CAROUSEL (Reference Design) === */
-        .df-carousel-viewport {
-            overflow: hidden;
-            width: 100%;
-            padding: 8px 2px 16px;
+        .df-staggered-wrapper {
+            max-width: 740px;
+            margin: 0 auto;
         }
-        .df-carousel-track {
+        .df-row-top {
             display: flex;
-            gap: 24px;
-            transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
-            will-change: transform;
+            justify-content: center;
+            margin-bottom: 36px;
         }
-        .df-carousel-slide {
-            flex: 0 0 calc((100% - 48px) / 3);
-            min-width: 0;
+        .df-row-top .df-profile-card {
+            width: 280px;
+        }
+        .df-row-pair {
+            display: grid;
+            grid-template-columns: repeat(2, 280px);
+            justify-content: space-between;
+            gap: 36px;
+            margin-bottom: 36px;
+        }
+        .df-row-pair:last-child {
+            margin-bottom: 0;
         }
         .df-profile-card {
             display: block;
             text-decoration: none;
             color: inherit;
             background: transparent;
-            transition: transform 0.3s ease;
-        }
-        .df-profile-card:hover {
-            transform: translateY(-4px);
+            text-align: center;
         }
         .df-profile-img-wrap {
             width: 100%;
@@ -3247,8 +3250,8 @@ img, video, iframe {
             border-radius: 14px;
             overflow: hidden;
             background: #eaecef;
-            box-shadow: 0 6px 20px rgba(15, 20, 56, 0.08);
-            margin-bottom: 14px;
+            box-shadow: 0 8px 24px rgba(15, 20, 56, 0.08);
+            margin-bottom: 12px;
         }
         .df-profile-img-wrap img {
             width: 100%;
@@ -3256,10 +3259,6 @@ img, video, iframe {
             object-fit: cover;
             object-position: top center;
             display: block;
-            transition: transform 0.4s ease;
-        }
-        .df-profile-card:hover .df-profile-img-wrap img {
-            transform: scale(1.03);
         }
         .df-profile-desig {
             font-size: 0.88rem;
@@ -3274,85 +3273,44 @@ img, video, iframe {
             color: var(--primary, #202657);
             line-height: 1.35;
             margin: 0;
-            transition: color 0.25s ease;
         }
         .df-profile-card:hover .df-profile-name {
             color: var(--secondary, #F58220);
         }
 
-        /* Carousel Controls (Dots + Centered Prev/Next Box) */
-        .df-carousel-controls {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 14px;
-            margin-top: 22px;
-        }
-        .df-carousel-dots {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        .df-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            border: none;
-            padding: 0;
-            background: #cbd5e1;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-        .df-dot.active {
-            width: 24px;
-            border-radius: 50px;
-            background: var(--secondary, #F58220);
-        }
-        .df-nav-box {
-            display: inline-flex;
-            align-items: center;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            box-shadow: 0 4px 14px rgba(15, 20, 56, 0.06);
-            overflow: hidden;
-        }
-        .df-nav-btn {
-            width: 42px;
-            height: 38px;
-            border: none;
-            background: #ffffff;
-            color: #475569;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .df-nav-btn:first-child {
-            border-right: 1px solid #e2e8f0;
-        }
-        .df-nav-btn:hover {
-            background: var(--primary, #202657);
-            color: #ffffff;
-        }
-
-        @media (max-width: 991.98px) {
-            .df-carousel-slide {
-                flex: 0 0 calc((100% - 24px) / 2);
+        @media (max-width: 767.98px) {
+            .df-staggered-wrapper {
+                max-width: 560px;
+            }
+            .df-row-top .df-profile-card {
+                width: 230px;
+            }
+            .df-row-pair {
+                grid-template-columns: repeat(2, 230px);
+                gap: 24px;
+                margin-bottom: 28px;
             }
         }
         @media (max-width: 575.98px) {
-            .df-carousel-track {
-                gap: 16px;
+            .df-row-top {
+                margin-bottom: 24px;
             }
-            .df-carousel-slide {
-                flex: 0 0 100%;
+            .df-row-top .df-profile-card {
+                width: 100%;
+                max-width: 280px;
+            }
+            .df-row-pair {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                gap: 24px;
+                margin-bottom: 24px;
+            }
+            .df-row-pair .df-profile-card {
+                width: 100%;
+                max-width: 280px;
             }
         }
-        /* === END DISTINGUISHED FACULTY CAROUSEL === */
+        /* === END DISTINGUISHED FACULTY 5-PROFILE STAGGERED LAYOUT === */
 
     </style>
 </head>
@@ -3428,7 +3386,7 @@ img, video, iframe {
             <div class="mega-menu-banner-bar">
                 <div class="d-flex align-items-center gap-2">
                     <span class="pulse-indicator"></span>
-                    <span class="mega-banner-title small">ADMISSIONS OPEN 2026-27:</span>
+                    <span class="mega-banner-title small">ADMISSIONS OPEN 2027-2028:</span>
                     <span class="mega-banner-sub small d-none d-md-inline">Undergraduate, Postgraduate &amp; Multidisciplinary Research</span>
                 </div>
                 <div class="d-flex align-items-center gap-2">
@@ -3513,7 +3471,7 @@ img, video, iframe {
 
                     <div class="mega-admissions-box">
                         <span class="badge bg-warning text-dark fw-bold mb-2">APPLY TODAY</span>
-                        <h6 class="fw-bold mb-1">Admissions Open 2026-27</h6>
+                        <h6 class="fw-bold mb-1">Admissions Open 2027-2028</h6>
                         <p class="small mb-3">Begin your journey in Multidisciplinary Domain through This Distinct Deemed university.</p>
                         <a href="https://applynow.pkdasuniversity.net/application-form" target="_blank"
                             rel="noopener noreferrer" class="btn btn-sm btn-primary-contemporary w-100 py-2 fw-bold">
@@ -3588,201 +3546,71 @@ img, video, iframe {
                 </p>
             </div>
 
-            <div class="df-carousel-viewport" id="dfCarouselViewport">
-                <div class="df-carousel-track" id="dfCarouselTrack">
-
-                    <div class="df-carousel-slide">
-                        <a href="https://pkdasuniversity.ac.in/about/founder-chairman" class="df-profile-card">
-                            <div class="df-profile-img-wrap">
-                                <img src="img/pK das.jpg" alt="Dr. N. Aparna" loading="lazy">
-                            </div>
-                            <div class="df-profile-desig">Founder Chairman</div>
-                            <h3 class="df-profile-name">Late Shri.P.K.Das</h3>
-                        </a>
-                    </div>
-
-                    <div class="df-carousel-slide">
-                        <a href="https://pkdasuniversity.ac.in/about/chancellor" class="df-profile-card">
-                            <div class="df-profile-img-wrap">
-                                <img src="img/krishna das.jpeg" alt="Dr. K. Saravanan" loading="lazy">
-                            </div>
-                            <div class="df-profile-desig">Chancellor</div>
-                            <h3 class="df-profile-name">Adv. Dr. P. Krishnadas</h3>
-                        </a>
-                    </div>
-
-                    <div class="df-carousel-slide">
-                        <a href="https://pkdasuniversity.ac.in/about/pro-chancellor" class="df-profile-card">
-                            <div class="df-profile-img-wrap">
-                                <img src="img/krishnakumar.jpeg" alt="Dr. V. Dooslin Mercy Bai" loading="lazy">
-                            </div>
-                            <div class="df-profile-desig">Pro Chancellor</div>
-                            <h3 class="df-profile-name">Dr. P. Krishnakumar</h3>
-                        </a>
-                    </div>
-                    <div class="df-carousel-slide">
-                        <a href="https://pkdasuniversity.ac.in/about/vice-chancellor" class="df-profile-card">
-                            <div class="df-profile-img-wrap">
-                                <img src="https://pkdasuniversity.ac.in/uploads/2026/07/dr-h-n-nagarajaj-executive-director.JPG" alt="Dr. V. Dooslin Mercy Bai" loading="lazy">
-                            </div>
-                            <div class="df-profile-desig">Vice Chancellor</div>
-                            <h3 class="df-profile-name">Prof. Dr. H. N. Nagaraja</h3>
-                        </a>
-                    </div>
-
+            <div class="df-staggered-wrapper">
+                <!-- Top Row: 1 Profile Centered -->
+                <div class="df-row-top">
+                    <a href="https://pkdasuniversity.ac.in/about/founder-chairman" class="df-profile-card">
+                        <div class="df-profile-img-wrap">
+                            <img src="img/pK das.jpg" alt="Late Shri. P.K. Das" loading="lazy">
+                        </div>
+                        <div class="df-profile-desig">Founder Chairman</div>
+                        <h3 class="df-profile-name">Late Shri.P.K.Das</h3>
+                    </a>
                 </div>
-            </div>
 
-            <div class="df-carousel-controls">
-                <div class="df-carousel-dots" id="dfCarouselDots" aria-label="Carousel pagination"></div>
-                <div class="df-nav-box">
-                    <button type="button" class="df-nav-btn" id="dfPrevBtn" aria-label="Previous faculty">
-                        <i class="bi bi-chevron-left"></i>
-                    </button>
-                    <button type="button" class="df-nav-btn" id="dfNextBtn" aria-label="Next faculty">
-                        <i class="bi bi-chevron-right"></i>
-                    </button>
+                <!-- Middle Row: Left & Right -->
+                <div class="df-row-pair">
+                    <a href="https://pkdasuniversity.ac.in/about/chancellor" class="df-profile-card">
+                        <div class="df-profile-img-wrap">
+                            <img src="img/krishna das.jpeg" alt="Adv. Dr. P. Krishnadas" loading="lazy">
+                        </div>
+                        <div class="df-profile-desig">Chancellor</div>
+                        <h3 class="df-profile-name">Adv. Dr. P. Krishnadas</h3>
+                    </a>
+
+                    <a href="https://pkdasuniversity.ac.in/about/pro-chancellor" class="df-profile-card">
+                        <div class="df-profile-img-wrap">
+                            <img src="img/krishnakumar.jpeg" alt="Dr. P. Krishnakumar" loading="lazy">
+                        </div>
+                        <div class="df-profile-desig">Pro Chancellor</div>
+                        <h3 class="df-profile-name">Dr. P. Krishnakumar</h3>
+                    </a>
+                </div>
+
+                <div class="df-row-pair">
+                    <a href="https://pkdasuniversity.ac.in/about/vice-chancellor" class="df-profile-card">
+                        <div class="df-profile-img-wrap">
+                            <img src="https://pkdasuniversity.ac.in/uploads/2026/07/dr-h-n-nagarajaj-executive-director.JPG" alt="Prof. Dr. H. N. Nagaraja" loading="lazy">
+                        </div>
+                        <div class="df-profile-desig">Vice Chancellor</div>
+                        <h3 class="df-profile-name">Prof. Dr. H. N. Nagaraja</h3>
+                    </a>
+
+                    <a href="https://pkdasuniversity.ac.in/about-us" class="df-profile-card">
+                        <div class="df-profile-img-wrap">
+                            <img src="Assets/PK-das-img-placeholder.jpg" alt="Registrar" loading="lazy">
+                        </div>
+                        <div class="df-profile-desig">Registrar</div>
+                        <h3 class="df-profile-name">Office of the Registrar</h3>
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <script>
-        (function () {
-            function initDistinguishedCarousel() {
-                const track = document.getElementById('dfCarouselTrack');
-                const viewport = document.getElementById('dfCarouselViewport');
-                const prevBtn = document.getElementById('dfPrevBtn');
-                const nextBtn = document.getElementById('dfNextBtn');
-                const dotsWrap = document.getElementById('dfCarouselDots');
-                if (!track || !viewport || !prevBtn || !nextBtn || !dotsWrap) return;
-
-                let currentIndex = 0;
-
-                function getVisibleCount() {
-                    if (window.innerWidth < 576) return 1;
-                    if (window.innerWidth < 992) return 2;
-                    return 3;
-                }
-
-                function getTotalSlides() {
-                    return track.querySelectorAll('.df-carousel-slide').length;
-                }
-
-                function getMaxIndex() {
-                    return Math.max(0, getTotalSlides() - getVisibleCount());
-                }
-
-                function renderDots() {
-                    const maxIdx = getMaxIndex();
-                    const dotCount = maxIdx + 1;
-                    dotsWrap.innerHTML = '';
-                    for (let i = 0; i < dotCount; i++) {
-                        const dot = document.createElement('button');
-                        dot.type = 'button';
-                        dot.className = 'df-dot' + (i === currentIndex ? ' active' : '');
-                        dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-                        dot.addEventListener('click', function () {
-                            goTo(i);
-                        });
-                        dotsWrap.appendChild(dot);
-                    }
-                }
-
-                function updatePosition() {
-                    const slides = track.querySelectorAll('.df-carousel-slide');
-                    if (!slides.length) return;
-                    const maxIdx = getMaxIndex();
-                    if (currentIndex > maxIdx) currentIndex = maxIdx;
-                    if (currentIndex < 0) currentIndex = 0;
-
-                    const style = window.getComputedStyle(track);
-                    const gap = parseFloat(style.gap || style.columnGap || 24) || 24;
-                    const slideWidth = slides[0].getBoundingClientRect().width;
-                    const offset = currentIndex * (slideWidth + gap);
-                    track.style.transform = 'translateX(-' + offset + 'px)';
-
-                    const dots = dotsWrap.querySelectorAll('.df-dot');
-                    dots.forEach(function (d, idx) {
-                        d.classList.toggle('active', idx === currentIndex);
-                    });
-                }
-
-                function goTo(index) {
-                    const maxIdx = getMaxIndex();
-                    if (maxIdx === 0) {
-                        const slides = track.querySelectorAll('.df-carousel-slide');
-                        if (slides.length > 1) {
-                            if (index > currentIndex) {
-                                track.appendChild(slides[0]);
-                            } else if (index < currentIndex) {
-                                track.insertBefore(slides[slides.length - 1], slides[0]);
-                            }
-                        }
-                        currentIndex = 0;
-                    } else {
-                        if (index > maxIdx) currentIndex = 0;
-                        else if (index < 0) currentIndex = maxIdx;
-                        else currentIndex = index;
-                    }
-                    updatePosition();
-                }
-
-                prevBtn.addEventListener('click', function () {
-                    goTo(currentIndex - 1);
-                });
-
-                nextBtn.addEventListener('click', function () {
-                    goTo(currentIndex + 1);
-                });
-
-                let touchStartX = 0;
-                viewport.addEventListener('touchstart', function (e) {
-                    touchStartX = e.changedTouches[0].screenX;
-                }, { passive: true });
-                viewport.addEventListener('touchend', function (e) {
-                    const diff = touchStartX - e.changedTouches[0].screenX;
-                    if (Math.abs(diff) > 40) {
-                        if (diff > 0) goTo(currentIndex + 1);
-                        else goTo(currentIndex - 1);
-                    }
-                }, { passive: true });
-
-                window.addEventListener('resize', function () {
-                    renderDots();
-                    updatePosition();
-                });
-
-                renderDots();
-                updatePosition();
-            }
-
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', initDistinguishedCarousel);
-            } else {
-                initDistinguishedCarousel();
-            }
-        })();
-    </script>
+    
 
     <section class="all-faculty-section" id="all-schools-faculty">
         <div class="container">
             <div class="text-center mb-4">
                 <span class="section-kicker">University-Wide Directory</span>
-                <h2 class="section-heading">All Schools Faculty</h2>
+                <h2 class="section-heading">University Faculty</h2>
                 <p class="section-sub">
-                    Browse faculty across every school together, or filter by constituent school and search by name or specialization.
+                    Explore our common faculty members, researchers, and academic mentors across the university.
                 </p>
             </div>
 
-            <div class="filter-toolbar">
-                <div class="school-filter-tabs" role="tablist" aria-label="Filter faculty by school">
-                    <button type="button" class="school-tab-btn active" data-filter="all">All Schools</button>
-                    <button type="button" class="school-tab-btn" data-filter="engineering">School of Engineering &amp; Technology</button>
-                    <button type="button" class="school-tab-btn" data-filter="medical">School of Health Sciences</button>
-                    <button type="button" class="school-tab-btn" data-filter="arts">School of Social Sciences</button>
-                </div>
-
+            <div class="filter-toolbar justify-content-center">
                 <div class="faculty-search-box">
                     <i class="bi bi-search"></i>
                     <input type="text" id="facultySearchInput" placeholder="Search faculty by name or role..." aria-label="Search faculty">
@@ -3796,11 +3624,10 @@ img, video, iframe {
                     <div class="faculty-dir-card">
                         <div class="faculty-dir-photo">
                             <img src="Assets/Faculty/Dr-V-dooslin.jpg" alt="Dr. V. Dooslin Mercy Bai" loading="lazy">
-                            <span class="faculty-school-pill">School of Health Sciences</span>
                         </div>
                         <div class="faculty-dir-body">
                             <h4 class="faculty-dir-name">Dr. V. Dooslin Mercy Bai</h4>
-                            <div class="faculty-dir-desig">Coordinator, School of Health Sciences</div>
+                            <div class="faculty-dir-desig"></div>
                             <a href="Faculty/dr-v-dooslin-mercy-bai.html" class="btn-view-faculty">
                                 View Profile <i class="bi bi-arrow-right"></i>
                             </a>
@@ -3812,11 +3639,10 @@ img, video, iframe {
                     <div class="faculty-dir-card">
                         <div class="faculty-dir-photo">
                             <img src="Assets/Faculty/dr-k-saravanan.jpg" alt="Dr. K. Saravanan" loading="lazy">
-                            <span class="faculty-school-pill">School of Engineering & Technology</span>
                         </div>
                         <div class="faculty-dir-body">
                             <h4 class="faculty-dir-name">Dr. K. Saravanan</h4>
-                            <div class="faculty-dir-desig">Professor - Avionics & Drone Engineering</div>
+                            <div class="faculty-dir-desig"></div>
                             <a href="Faculty/dr-k-saravanan.html" class="btn-view-faculty">
                                 View Profile <i class="bi bi-arrow-right"></i>
                             </a>
@@ -3828,11 +3654,10 @@ img, video, iframe {
                     <div class="faculty-dir-card">
                         <div class="faculty-dir-photo">
                             <img src="Assets/Faculty/DR-N-Aparna.jpg" alt="Dr. N. Aparna" loading="lazy">
-                            <span class="faculty-school-pill">School of Engineering & Technology</span>
                         </div>
                         <div class="faculty-dir-body">
                             <h4 class="faculty-dir-name">Dr. N. Aparna</h4>
-                            <div class="faculty-dir-desig">Associate Professor & Head</div>
+                            <div class="faculty-dir-desig"></div>
                             <a href="Faculty/dr-n-aparna.html" class="btn-view-faculty">
                                 View Profile <i class="bi bi-arrow-right"></i>
                             </a>
@@ -3843,12 +3668,11 @@ img, video, iframe {
                 <div class="col-12 col-sm-6 col-lg-4 faculty-filter-item" data-school="medical" data-search="dr. priya lead, aerodynamics ph.d. &bull; aerospace & drone systems school of engineering & technology research focus on aerodynamics, uav flight dynamics, and avionics integration.">
                     <div class="faculty-dir-card">
                         <div class="faculty-dir-photo">
-                            <img src="Assets/PK-das-img-placeholder.jpg" alt="Dr. Priya" loading="lazy">
-                            <span class="faculty-school-pill">School of Health Science</span>
+                            <img src="Assets/PK-das-img-placeholder.jpg" alt="Mr. Shibin Mathew" loading="lazy">
                         </div>
                         <div class="faculty-dir-body">
                             <h4 class="faculty-dir-name">Mr. Shibin Mathew</h4>
-                            <div class="faculty-dir-desig">Assistant Professor - MRIT</div>
+                            <div class="faculty-dir-desig"></div>
                             <div class="faculty-dir-qual"></div>
                             <a href="#" class="btn-view-faculty">
                                 View Profile <i class="bi bi-arrow-right"></i>
@@ -3860,12 +3684,11 @@ img, video, iframe {
                 <div class="col-12 col-sm-6 col-lg-4 faculty-filter-item" data-school="medical" data-search="dr. priya lead, aerodynamics ph.d. &bull; aerospace & drone systems school of engineering & technology research focus on aerodynamics, uav flight dynamics, and avionics integration.">
                     <div class="faculty-dir-card">
                         <div class="faculty-dir-photo">
-                            <img src="Assets/PK-das-img-placeholder.jpg" alt="Dr. Priya" loading="lazy">
-                            <span class="faculty-school-pill">School of Health Science</span>
+                            <img src="Assets/PK-das-img-placeholder.jpg" alt="Ms. Sowndharya S P" loading="lazy">
                         </div>
                         <div class="faculty-dir-body">
                             <h4 class="faculty-dir-name">Ms.Sowndharya S P</h4>
-                            <div class="faculty-dir-desig">Assistant Professor - AOTT</div>
+                            <div class="faculty-dir-desig"></div>
                             <div class="faculty-dir-qual"></div>
                             <a href="#" class="btn-view-faculty">
                                 View Profile <i class="bi bi-arrow-right"></i>
@@ -3877,12 +3700,11 @@ img, video, iframe {
                 <div class="col-12 col-sm-6 col-lg-4 faculty-filter-item" data-school="all" data-search="dr. priya lead, aerodynamics ph.d. &bull; aerospace & drone systems school of engineering & technology research focus on aerodynamics, uav flight dynamics, and avionics integration.">
                     <div class="faculty-dir-card">
                         <div class="faculty-dir-photo">
-                            <img src="Assets/PK-das-img-placeholder.jpg" alt="Dr. Priya" loading="lazy">
-                            
+                            <img src="Assets/PK-das-img-placeholder.jpg" alt="Dr. A K Pratheepa" loading="lazy">
                         </div>
                         <div class="faculty-dir-body">
                             <h4 class="faculty-dir-name">Dr. A K Pratheepa</h4>
-                            <div class="faculty-dir-desig">Librarian</div>
+                            <div class="faculty-dir-desig"></div>
                             <div class="faculty-dir-qual"></div>
                             <a href="#" class="btn-view-faculty">
                                 View Profile <i class="bi bi-arrow-right"></i>
