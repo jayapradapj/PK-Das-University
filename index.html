@@ -69,6 +69,13 @@
             --pk-radius-sm: 6px;
             --pk-radius-md: 10px;
             --pk-radius-lg: 14px;
+            --nav-primary: #202657;
+            --nav-secondary: #F58220;
+            --nav-white: #FFFFFF;
+            --nav-text-dark: #1E293B;
+            --nav-text-muted: #64748B;
+            --nav-border: #EEF2F6;
+            --nav-shadow-sticky: 0 4px 20px rgba(0, 0, 0, 0.08);
         }
 
         html,
@@ -107,9 +114,7 @@
             line-height: 1.15;
             color: #fff;
             -webkit-text-stroke: 1px rgba(0, 0, 0, .45);
-            text-shadow:
-                2px 2px 8px rgba(0, 0, 0, .5),
-                0 0 15px rgba(0, 0, 0, .25);
+            text-shadow:2px 2px 8px rgba(0, 0, 0, .5),0 0 15px rgba(0, 0, 0, .25);
         }
 
         .hero-title span {
@@ -122,8 +127,7 @@
             font-weight: 400;
             color: #fff;
             -webkit-text-stroke: .3px rgba(0, 0, 0, .3);
-            text-shadow:
-                1px 1px 4px rgba(0, 0, 0, .5);
+            text-shadow:1px 1px 4px rgba(0, 0, 0, .5);
         }
 
         @media (max-width: 768px) {
@@ -309,7 +313,7 @@
 
             .about-section::before {
                 top: 60%;
-                left: 50%;
+                left: 50%;  
                 right: auto;
                 transform: translate(-50%, -50%);
                 width: 380px;
@@ -1157,15 +1161,6 @@
             }
         }
 
-        :root {
-            --nav-primary: #202657;
-            --nav-secondary: #F58220;
-            --nav-white: #FFFFFF;
-            --nav-text-dark: #1E293B;
-            --nav-text-muted: #64748B;
-            --nav-border: #EEF2F6;
-            --nav-shadow-sticky: 0 4px 20px rgba(0, 0, 0, 0.08);
-        }
 
         .contemporary-navbar {
             position: fixed;
@@ -2653,9 +2648,6 @@
             }
         }
     
-        
-    
-        /* === ACADEMICS & POLICIES MEGA MENU === */
         .contemporary-navbar.ap-mega-open {
             background: var(--nav-white) !important;
             box-shadow: var(--nav-shadow-sticky) !important;
@@ -2746,7 +2738,6 @@
             line-height: 1.35;
         }
 
-        /* Offcanvas mobile accordion for Academics & Policies */
         .offcanvas-ap-section {
             margin-top: 22px;
             padding-top: 22px;
@@ -2785,7 +2776,6 @@
                 display: none !important;
             }
         }
-        /* === END ACADEMICS & POLICIES MEGA MENU === */
     </style>
 </head>
 
@@ -4931,11 +4921,6 @@
                 initNavbar();
             }
         })();
-    </script>
-  
-
-    <!-- === ACADEMICS & POLICIES MEGA MENU JS === -->
-    <script>
         (function () {
             function initAcademicsPoliciesMenu() {
                 const navbar = document.querySelector('.contemporary-navbar');
@@ -5016,7 +5001,6 @@
                     if (e.key === 'Escape') closeAll();
                 });
 
-                // Mobile expandable accordion inside #siteMenuOffcanvas
                 document.querySelectorAll('.ap-mobile-acc-btn').forEach(btn => {
                     btn.addEventListener('click', function () {
                         const expanded = btn.getAttribute('aria-expanded') === 'true';
@@ -5034,7 +5018,6 @@
             }
         })();
     </script>
-    <!-- === END ACADEMICS & POLICIES MEGA MENU JS === -->
 </body>
 
 </html>
