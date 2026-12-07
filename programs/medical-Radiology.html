@@ -43,6 +43,10 @@
 <script src="https://pkdasuniversity.ac.in/assets/js/jquery-3.7.1.min.js"></script>
 
     <style>
+        /* ==========================================================
+           1. Variables, Base Typography & Utilities
+           ========================================================== */
+
         :root {
             --primary: #202657;
             --primary-dark: #121636;
@@ -68,7 +72,12 @@
             overflow-x: hidden;
         }
 
-        h1, h2, h3, h4, h5, h6 {
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
             font-family: 'Poppins', sans-serif;
             font-weight: 700;
             color: var(--primary);
@@ -86,12 +95,670 @@
             transition: all 0.3s ease;
         }
 
-        /* Hero Section */
+        :root {
+            --nav-primary: #202657;
+            --nav-secondary: #F58220;
+            --nav-white: #FFFFFF;
+            --nav-text-dark: #1E293B;
+            --nav-text-muted: #64748B;
+            --nav-border: #EEF2F6;
+            --nav-shadow-sticky: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        html,
+        body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+
+        :root {
+            --primary: #202657;
+            --secondary: #F58220;
+            --nav-primary: #202657;
+            --nav-secondary: #F58220;
+            --nav-white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            font-size: 15.5px;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* ==========================================================
+           2. Navbar, Mega Menu & Offcanvas Navigation
+           ========================================================== */
+
+        .contemporary-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1040;
+            padding: 16px 0;
+            background: transparent;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+            padding 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+            box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+            border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .contemporary-navbar.scrolled {
+            background: var(--nav-white) !important;
+            padding: 10px 0 !important;
+            box-shadow: var(--nav-shadow-sticky) !important;
+            border-bottom: 1px solid var(--nav-border) !important;
+        }
+
+        .contemporary-brand {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            height: 52px;
+        }
+
+        .contemporary-logo {
+            height: 52px;
+            width: auto;
+            object-fit: contain;
+            transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+            height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .contemporary-navbar.scrolled .contemporary-logo {
+            height: 44px;
+        }
+
+        .contemporary-navbar.scrolled .logo-white {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .contemporary-navbar.scrolled .logo-color {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .contemporary-quick-nav .nav-link {
+            font-size: 14.5px;
+            font-weight: 500;
+            color: #ffffff !important;
+            position: relative;
+            margin: 0 4px;
+            padding: 6px 12px;
+            letter-spacing: 0.3px;
+            transition: color 0.25s ease;
+            text-decoration: none;
+        }
+
+        .contemporary-quick-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -2px;
+            width: 0;
+            height: 2px;
+            background: var(--nav-secondary);
+            transform: translateX(-50%);
+            transition: width 0.25s ease;
+            border-radius: 2px;
+        }
+
+        .contemporary-quick-nav .nav-link:hover {
+            color: var(--nav-secondary) !important;
+        }
+
+        .contemporary-quick-nav .nav-link:hover::after {
+            width: 60%;
+        }
+
+        .contemporary-navbar.scrolled .contemporary-quick-nav .nav-link {
+            color: var(--nav-primary) !important;
+        }
+
+        .contemporary-navbar.scrolled .contemporary-quick-nav .nav-link:hover {
+            color: var(--nav-secondary) !important;
+        }
+
+        .contemporary-hamburger-btn {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 8px 18px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 1px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            user-select: none;
+        }
+
+        .contemporary-hamburger-btn:hover,
+        .contemporary-hamburger-btn:focus {
+            background: var(--nav-secondary);
+            border-color: var(--nav-secondary);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(245, 130, 32, 0.35);
+        }
+
+        .hamburger-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 18px;
+        }
+
+        .hamburger-bars .bar {
+            display: block;
+            height: 2px;
+            background: currentColor;
+            border-radius: 2px;
+            transition: all 0.25s ease;
+        }
+
+        .contemporary-hamburger-btn:hover .bar-2 {
+            width: 18px;
+        }
+
+        .contemporary-navbar.scrolled .contemporary-hamburger-btn {
+            background: var(--nav-primary);
+            border-color: var(--nav-primary);
+            color: #ffffff;
+        }
+
+        .contemporary-navbar.scrolled .contemporary-hamburger-btn:hover {
+            background: var(--nav-secondary);
+            border-color: var(--nav-secondary);
+            color: #ffffff;
+            box-shadow: 0 4px 16px rgba(245, 130, 32, 0.35);
+        }
+
+        .contemporary-menu-offcanvas {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            right: auto !important;
+            bottom: auto !important;
+            transform: translate(-50%, -50%) !important;
+            width: 85vw !important;
+            max-width: 1400px !important;
+            height: 85vh !important;
+            max-height: 85vh !important;
+            border-radius: 12px !important;
+            background: var(--nav-white) !important;
+            color: var(--nav-text-dark) !important;
+            border: 1px solid rgba(226, 232, 240, 0.9) !important;
+            box-shadow: 0 25px 60px rgba(15, 23, 42, 0.22) !important;
+            overflow: hidden !important;
+            display: flex !important;
+            flex-direction: column !important;
+            z-index: 10050 !important;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.35s ease, visibility 0.35s ease !important;
+        }
+
+        .contemporary-menu-offcanvas.showing,
+        .contemporary-menu-offcanvas.show {
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+            transform: translate(-50%, -50%) !important;
+        }
+
+        .contemporary-menu-offcanvas.hiding {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+            transform: translate(-50%, -50%) !important;
+            transition: opacity 0.35s ease, visibility 0.35s ease !important;
+        }
+
+        .offcanvas-backdrop {
+            z-index: 10040 !important;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            background-color: rgba(15, 23, 42, 0.55) !important;
+            transition: opacity 0.35s ease !important;
+        }
+
+        .contemporary-menu-offcanvas .offcanvas-header {
+            background: var(--nav-white);
+            border-bottom: 1px solid var(--nav-border) !important;
+            padding: 18px 32px !important;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        .contemporary-menu-offcanvas .offcanvas-title {
+            color: var(--nav-primary) !important;
+            font-size: 26px !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.5px;
+            line-height: 1.25;
+            margin: 0;
+        }
+
+        .contemporary-menu-offcanvas .offcanvas-subtitle {
+            color: var(--nav-text-muted) !important;
+            font-size: 14px !important;
+            font-weight: 400;
+        }
+
+        .contemporary-menu-offcanvas .offcanvas-body {
+            padding: 24px 32px 32px !important;
+            background: var(--nav-white);
+            overflow-y: auto !important;
+            flex-grow: 1;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: var(--nav-secondary);
+        }
+
+        .mega-menu-banner-bar {
+            background: linear-gradient(135deg, rgba(245, 130, 32, 0.08) 0%, rgba(32, 38, 87, 0.04) 100%);
+            border: 1px solid rgba(245, 130, 32, 0.28);
+            border-radius: 10px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 10px rgba(32, 38, 87, 0.03);
+        }
+
+        .mega-banner-title {
+            color: var(--nav-primary) !important;
+            font-weight: 700;
+        }
+
+        .mega-banner-sub {
+            color: var(--nav-text-muted) !important;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--nav-secondary);
+            box-shadow: 0 0 0 0 rgba(245, 130, 32, 0.7);
+            animation: menuPulse 1.8s infinite;
+        }
+
+        .mega-offcanvas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.05fr 1.35fr 1.15fr;
+            gap: 28px;
+            margin-bottom: 24px;
+        }
+
+        .mega-col-title {
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: var(--nav-primary);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(245, 130, 32, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .mega-col-title i {
+            color: var(--nav-secondary);
+        }
+
+        .mega-menu-link {
+            display: block;
+            padding: 7px 0;
+            color: var(--nav-primary) !important;
+            text-decoration: none !important;
+            font-size: 0.93rem;
+            font-weight: 500;
+            line-height: 1.4;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            transition: color 0.22s ease, transform 0.22s ease;
+        }
+
+        .mega-menu-link:hover {
+            color: var(--nav-secondary) !important;
+            transform: translateX(4px);
+            background: transparent !important;
+        }
+
+        .mega-admissions-box {
+            background: linear-gradient(145deg, #fff7ed 0%, #f0f4fa 100%);
+            border: 1px solid rgba(245, 130, 32, 0.35);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 14px rgba(32, 38, 87, 0.04);
+        }
+
+        .mega-admissions-box h6 {
+            color: var(--nav-primary);
+            font-weight: 700;
+        }
+
+        .mega-admissions-box p {
+            color: var(--nav-text-dark);
+            font-size: 0.84rem;
+            margin-bottom: 10px;
+        }
+
+        .mega-contact-card {
+            background: var(--nav-white);
+            border: 1px solid var(--nav-border);
+            border-radius: 10px;
+            padding: 14px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+
+        .mega-contact-card .contact-title {
+            color: var(--nav-primary);
+            font-weight: 700;
+        }
+
+        .mega-contact-card a {
+            color: var(--nav-text-muted) !important;
+            text-decoration: none;
+            transition: color 0.22s ease;
+        }
+
+        .mega-contact-card a:hover {
+            color: var(--nav-secondary) !important;
+        }
+
+        .mega-social-link {
+            color: var(--nav-text-muted) !important;
+            transition: all 0.22s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #f8fafc;
+            border: 1px solid var(--nav-border);
+            text-decoration: none;
+        }
+
+        .mega-social-link:hover {
+            color: #ffffff !important;
+            background: var(--nav-secondary);
+            border-color: var(--nav-secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(245, 130, 32, 0.35);
+        }
+
+        .mega-menu-bottom-bar {
+            border-top: 1px solid var(--nav-border);
+            padding-top: 16px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .mega-bottom-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .mega-bottom-link {
+            color: var(--nav-text-muted) !important;
+            font-size: 0.82rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .mega-bottom-link:hover {
+            color: var(--nav-secondary) !important;
+        }
+
+        .btn-primary-contemporary {
+            background: var(--nav-secondary);
+            color: #ffffff !important;
+            font-weight: 600;
+            border-radius: 6px;
+            border: none;
+            padding: 7px 16px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 3px 10px rgba(245, 130, 32, 0.28);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-primary-contemporary:hover {
+            background: #e06a06;
+            color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 130, 32, 0.4);
+        }
+
+        .btn-outline-contemporary {
+            background: #ffffff;
+            color: var(--nav-primary) !important;
+            border: 1px solid #cbd5e1;
+            font-weight: 600;
+            border-radius: 6px;
+            padding: 7px 16px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .btn-outline-contemporary:hover {
+            background: var(--nav-primary);
+            color: #ffffff !important;
+            border-color: var(--nav-primary);
+            transform: translateY(-2px);
+        }
+
+        .contemporary-navbar.scrolled {
+            background: #FFFFFF !important;
+            background: var(--nav-white) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        .contemporary-navbar.ap-mega-open {
+            background: var(--nav-white) !important;
+            box-shadow: var(--nav-shadow-sticky) !important;
+            border-bottom: 1px solid var(--nav-border) !important;
+        }
+
+        .contemporary-navbar.ap-mega-open .logo-white {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .contemporary-navbar.ap-mega-open .logo-color {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .contemporary-navbar.ap-mega-open .contemporary-quick-nav .nav-link {
+            color: var(--nav-text-dark) !important;
+        }
+
+        .contemporary-navbar.ap-mega-open .contemporary-hamburger-btn {
+            color: var(--nav-primary) !important;
+            border-color: var(--nav-border) !important;
+            background: rgba(32, 38, 87, 0.04) !important;
+        }
+
+        .contemporary-navbar.ap-mega-open .contemporary-hamburger-btn .bar {
+            background-color: var(--nav-primary) !important;
+        }
+
+        .contemporary-quick-nav .nav-item.ap-active > .nav-link {
+            color: var(--nav-secondary) !important;
+        }
+
+        .ap-chevron {
+            font-size: 0.7rem;
+            margin-left: 3px;
+            transition: transform 0.25s ease;
+        }
+
+        .contemporary-quick-nav .nav-item.ap-active .ap-chevron {
+            transform: rotate(180deg);
+        }
+
+        .ap-mega-dropdown {
+            position: absolute;
+            top: 80%;
+            left: 50%;
+            width: min(1000px, calc(100% - 32px));
+            background: var(--nav-white);
+            border: 1px solid var(--nav-border);
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 18px 40px rgba(15, 20, 56, 0.14);
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, -8px);
+            pointer-events: none;
+            transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+            transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+            visibility 0.24s ease;
+            z-index: 1039;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .ap-mega-dropdown.is-open {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, 0);
+            pointer-events: auto;
+        }
+
+        .ap-mega-panel {
+            display: none;
+            padding: 18px 22px 20px;
+        }
+
+        .ap-mega-panel.is-active {
+            display: block;
+        }
+
+        .ap-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .ap-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px 20px;
+        }
+
+        .ap-mega-dropdown .mega-col-title {
+            font-size: 0.74rem;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+        }
+
+        .ap-mega-dropdown .mega-menu-link {
+            font-size: 0.84rem;
+            padding: 5px 8px;
+            line-height: 1.35;
+        }
+
+        .offcanvas-ap-section {
+            margin-top: 22px;
+            padding-top: 22px;
+            border-top: 1px solid var(--nav-border);
+        }
+
+        .ap-mobile-acc-btn {
+            width: 100%;
+            background: #f8fafc;
+            border: 1px solid var(--nav-border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--nav-primary);
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+
+        .ap-mobile-acc-btn i.bi-chevron-down {
+            transition: transform 0.25s ease;
+        }
+
+        .ap-mobile-acc-btn[aria-expanded="true"] i.bi-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        .ap-mobile-acc-body {
+            display: none;
+            padding: 6px 10px 12px;
+        }
+
+        .ap-mobile-acc-body.is-open {
+            display: block;
+        }
+
+        /* ==========================================================
+           3. Page Sections & Components
+           ========================================================== */
+
         .program-hero {
             position: relative;
             padding: 110px 0 100px;
             background: linear-gradient(135deg, rgba(16, 20, 56, 0.94) 0%, rgba(32, 38, 87, 0.88) 55%, rgba(10, 77, 104, 0.92) 100%),
-                        url('../Assets/MRIT/Picture1.jpg');
+            url('../Assets/MRIT/Picture1.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -160,32 +827,6 @@
             box-shadow: 0 4px 15px rgba(245, 130, 32, 0.4);
         }
 
-        @media (max-width: 991px) {
-            .program-hero {
-                padding: 125px 0 85px;
-            }
-            .program-hero h1 {
-                font-size: 2.2rem;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .program-hero {
-                padding: 115px 0 75px;
-                background-attachment: scroll;
-            }
-            .program-hero h1 {
-                font-size: 1.75rem;
-            }
-            .program-acronym-pill {
-                margin-left: 0;
-                margin-top: 8px;
-                display: inline-block;
-                font-size: 0.95rem;
-            }
-        }
-
-        /* Snapshot Ribbon */
         .snapshot-ribbon {
             position: relative;
             z-index: 30;
@@ -201,19 +842,6 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 24px;
-        }
-
-        @media (max-width: 991px) {
-            .snapshot-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 20px;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .snapshot-grid {
-                grid-template-columns: 1fr;
-            }
         }
 
         .snapshot-item {
@@ -260,27 +888,6 @@
             line-height: 1.3;
         }
 
-        /* Section Global Typography */
-        .section-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.82rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-weight: 700;
-            color: var(--secondary);
-            margin-bottom: 12px;
-        }
-
-        .section-tag::before {
-            content: '';
-            display: inline-block;
-            width: 20px;
-            height: 2px;
-            background: var(--secondary);
-        }
-
         .section-title {
             font-size: 2.25rem;
             font-weight: 800;
@@ -290,63 +897,10 @@
             letter-spacing: -0.4px;
         }
 
-        .section-subtitle {
-            font-size: 1.05rem;
-            color: var(--text-muted);
-            max-width: 780px;
-            line-height: 1.7;
-        }
-
-        @media (max-width: 768px) {
-            .section-title {
-                font-size: 1.85rem;
-            }
-        }
-
-        /* Programme Overview Box */
         .overview-box {
             position: relative;
         }
 
-        .overview-features-list {
-            list-style: none;
-            padding: 0;
-            margin: 24px 0 0;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
-        }
-
-        @media (max-width: 576px) {
-            .overview-features-list {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .overview-features-list li {
-            font-size: 0.93rem;
-            font-weight: 500;
-            color: #334155;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .overview-features-list li i {
-            color: var(--secondary);
-            font-size: 1.15rem;
-            flex-shrink: 0;
-        }
-
-        .clinical-badge-card {
-            background: linear-gradient(135deg, #202657, #121636);
-            border-radius: 16px;
-            padding: 24px;
-            border: 1px solid rgba(245, 130, 32, 0.3);
-            box-shadow: 0 12px 30px rgba(32, 38, 87, 0.15);
-        }
-
-        /* Vision & Mission Section */
         .vm-section {
             background: linear-gradient(135deg, #101438 0%, #18204c 100%);
             padding: 95px 0;
@@ -476,12 +1030,6 @@
             margin-top: 45px;
         }
 
-        @media (max-width: 768px) {
-            .objectives-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
         .objective-card {
             border-radius: 16px;
             padding: 26px 24px;
@@ -538,10 +1086,6 @@
 
         .why-section .section-title {
             color: #ffffff;
-        }
-
-        .why-section .section-subtitle {
-            color: rgba(255, 255, 255, 0.75);
         }
 
         .why-card {
@@ -682,13 +1226,6 @@
             flex-shrink: 0;
         }
 
-        .sector-tag-cloud {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 15px;
-        }
-
         .sector-tag {
             background: rgba(32, 38, 87, 0.06);
             border: 1px solid rgba(32, 38, 87, 0.1);
@@ -709,71 +1246,7 @@
             border-color: var(--secondary);
         }
 
-        /* Admissions CTA Banner */
-        .admissions-cta-banner {
-            background: linear-gradient(135deg, #202657 0%, #101438 100%);
-            border-radius: 24px;
-            padding: 60px 48px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(32, 38, 87, 0.25);
-            border: 1px solid rgba(245, 130, 32, 0.3);
-        }
-
-        .admissions-cta-banner::before {
-            content: '';
-            position: absolute;
-            top: -100px;
-            right: -100px;
-            width: 320px;
-            height: 320px;
-            background: radial-gradient(circle, rgba(245, 130, 32, 0.25) 0%, transparent 70%);
-            border-radius: 50%;
-        }
-
-        .btn-cta-apply {
-            background: #F58220;
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 1.05rem;
-            padding: 16px 36px;
-            border-radius: 50px;
-            box-shadow: 0 8px 25px rgba(245, 130, 32, 0.4);
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn-cta-apply:hover {
-            background: #e06a06;
-            color: #ffffff;
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(245, 130, 32, 0.55);
-        }
-
-        .btn-cta-brochure {
-            background: rgba(255, 255, 255, 0.12);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            font-weight: 600;
-            font-size: 1.05rem;
-            padding: 16px 32px;
-            border-radius: 50px;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            backdrop-filter: blur(5px);
-        }
-
-        .btn-cta-brochure:hover {
-            background: #ffffff;
-            color: var(--primary);
-            border-color: #ffffff;
-            transform: translateY(-3px);
-        }
-        .hero-breadcrumb{
+        .hero-breadcrumb {
             font-size: 13px;
             color: rgba(255, 255, 255, 0.7);
             margin-bottom: 15px;
@@ -786,698 +1259,128 @@
         .hero-breadcrumb a:hover {
             color: var(--secondary-hover);
         }
-        @media (max-width: 768px) {
-            .admissions-cta-banner {
-                padding: 36px 24px;
-            }
+
+        .logo-white {
+            opacity: 1;
+            visibility: visible;
         }
 
-:root {
-    --nav-primary: #202657;
-    --nav-secondary: #F58220;
-    --nav-white: #FFFFFF;
-    --nav-text-dark: #1E293B;
-    --nav-text-muted: #64748B;
-    --nav-border: #EEF2F6;
-    --nav-shadow-sticky: 0 4px 20px rgba(0, 0, 0, 0.08);
-}
-
-.contemporary-navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1040;
-    padding: 16px 0;
-    background: transparent;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                padding 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.contemporary-navbar.scrolled {
-    background: var(--nav-white) !important;
-    padding: 10px 0 !important;
-    box-shadow: var(--nav-shadow-sticky) !important;
-    border-bottom: 1px solid var(--nav-border) !important;
-}
-
-.contemporary-brand {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
-    height: 52px;
-}
-
-.contemporary-logo {
-    height: 52px;
-    width: auto;
-    object-fit: contain;
-    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.contemporary-navbar.scrolled .contemporary-logo {
-    height: 44px;
-}
-
-.logo-white {
-    opacity: 1;
-    visibility: visible;
-}
-
-.logo-color {
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.contemporary-navbar.scrolled .logo-white {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.contemporary-navbar.scrolled .logo-color {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-@media (max-width: 576px) {
-    .contemporary-brand {
-        height: 40px;
-    }
-    .contemporary-logo {
-        height: 40px;
-    }
-    .contemporary-navbar.scrolled .contemporary-logo {
-        height: 36px;
-    }
-}
-
-.contemporary-quick-nav .nav-link {
-    font-size: 14.5px;
-    font-weight: 500;
-    color: #ffffff !important;
-    position: relative;
-    margin: 0 4px;
-    padding: 6px 12px;
-    letter-spacing: 0.3px;
-    transition: color 0.25s ease;
-    text-decoration: none;
-}
-
-.contemporary-quick-nav .nav-link::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: -2px;
-    width: 0;
-    height: 2px;
-    background: var(--nav-secondary);
-    transform: translateX(-50%);
-    transition: width 0.25s ease;
-    border-radius: 2px;
-}
-
-.contemporary-quick-nav .nav-link:hover {
-    color: var(--nav-secondary) !important;
-}
-
-.contemporary-quick-nav .nav-link:hover::after {
-    width: 60%;
-}
-
-.contemporary-navbar.scrolled .contemporary-quick-nav .nav-link {
-    color: var(--nav-primary) !important;
-}
-
-.contemporary-navbar.scrolled .contemporary-quick-nav .nav-link:hover {
-    color: var(--nav-secondary) !important;
-}
-
-.contemporary-hamburger-btn {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 10px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    color: #ffffff;
-    border-radius: 999px;
-    padding: 8px 18px;
-    cursor: pointer;
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 1px;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
-    user-select: none;
-}
-
-.contemporary-hamburger-btn:hover,
-.contemporary-hamburger-btn:focus {
-    background: var(--nav-secondary);
-    border-color: var(--nav-secondary);
-    color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 16px rgba(245, 130, 32, 0.35);
-}
-
-.hamburger-bars {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    width: 18px;
-}
-
-.hamburger-bars .bar {
-    display: block;
-    height: 2px;
-    background: currentColor;
-    border-radius: 2px;
-    transition: all 0.25s ease;
-}
-
-.bar-1, .bar-3 {
-    width: 18px;
-}
-
-.bar-2 {
-    width: 12px;
-}
-
-.contemporary-hamburger-btn:hover .bar-2 {
-    width: 18px;
-}
-
-.contemporary-navbar.scrolled .contemporary-hamburger-btn {
-    background: var(--nav-primary);
-    border-color: var(--nav-primary);
-    color: #ffffff;
-}
-
-.contemporary-navbar.scrolled .contemporary-hamburger-btn:hover {
-    background: var(--nav-secondary);
-    border-color: var(--nav-secondary);
-    color: #ffffff;
-    box-shadow: 0 4px 16px rgba(245, 130, 32, 0.35);
-}
-
-@media (max-width: 576px) {
-    .contemporary-hamburger-btn {
-        padding: 6px 14px;
-        font-size: 12px;
-        gap: 7px;
-    }
-}
-
-.contemporary-menu-offcanvas {
-    position: fixed !important;
-    top: 50% !important;
-    left: 50% !important;
-    right: auto !important;
-    bottom: auto !important;
-    transform: translate(-50%, -50%) !important;
-    
-    
-    width: 85vw !important;
-    max-width: 1400px !important;
-    height: 85vh !important;
-    max-height: 85vh !important;
-    border-radius: 12px !important;
-    
-    background: var(--nav-white) !important;
-    color: var(--nav-text-dark) !important;
-    border: 1px solid rgba(226, 232, 240, 0.9) !important;
-    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.22) !important;
-    overflow: hidden !important;
-    display: flex !important;
-    flex-direction: column !important;
-    z-index: 10050 !important;
-
-    
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.35s ease, visibility 0.35s ease !important;
-}
-
-.contemporary-menu-offcanvas.showing,
-.contemporary-menu-offcanvas.show {
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: translate(-50%, -50%) !important;
-}
-
-.contemporary-menu-offcanvas.hiding {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-    transform: translate(-50%, -50%) !important;
-    transition: opacity 0.35s ease, visibility 0.35s ease !important;
-}
-
-@media (max-width: 991px) {
-    .contemporary-menu-offcanvas {
-        width: 90vw !important;
-        height: 85vh !important;
-        max-height: 85vh !important;
-        border-radius: 12px !important;
-    }
-}
-
-@media (max-width: 576px) {
-    .contemporary-menu-offcanvas {
-        width: 94vw !important;
-        height: 90vh !important;
-        max-height: 90vh !important;
-        border-radius: 10px !important;
-    }
-}
-
-.offcanvas-backdrop {
-    z-index: 10040 !important;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    background-color: rgba(15, 23, 42, 0.55) !important;
-    transition: opacity 0.35s ease !important;
-}
-
-.contemporary-menu-offcanvas .offcanvas-header {
-    background: var(--nav-white);
-    border-bottom: 1px solid var(--nav-border) !important;
-    padding: 18px 32px !important;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-top-left-radius: 12px;
-    border-top-right-radius: 12px;
-}
-
-.contemporary-menu-offcanvas .offcanvas-title {
-    color: var(--nav-primary) !important;
-    font-size: 26px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.5px;
-    line-height: 1.25;
-    margin: 0;
-}
-
-.contemporary-menu-offcanvas .offcanvas-subtitle {
-    color: var(--nav-text-muted) !important;
-    font-size: 14px !important;
-    font-weight: 400;
-}
-
-.btn-close-contemporary {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: #f1f5f9;
-    border: 1px solid var(--nav-border);
-    color: var(--nav-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    flex-shrink: 0;
-}
-
-.btn-close-contemporary:hover {
-    background: var(--nav-secondary);
-    border-color: var(--nav-secondary);
-    color: #ffffff;
-    transform: rotate(90deg);
-}
-
-@media (max-width: 991px) {
-    .contemporary-menu-offcanvas .offcanvas-header {
-        padding: 16px 24px !important;
-    }
-    .contemporary-menu-offcanvas .offcanvas-title {
-        font-size: 24px !important;
-    }
-    .contemporary-menu-offcanvas .offcanvas-subtitle {
-        font-size: 14px !important;
-    }
-}
-
-@media (max-width: 576px) {
-    .contemporary-menu-offcanvas .offcanvas-header {
-        padding: 14px 18px !important;
-        border-top-left-radius: 10px;
-        border-top-right-radius: 10px;
-    }
-    .contemporary-menu-offcanvas .offcanvas-title {
-        font-size: 20px !important;
-    }
-    .contemporary-menu-offcanvas .offcanvas-subtitle {
-        font-size: 13px !important;
-    }
-}
-
-.contemporary-menu-offcanvas .offcanvas-body {
-    padding: 24px 32px 32px !important;
-    background: var(--nav-white);
-    overflow-y: auto !important;
-    flex-grow: 1;
-    border-bottom-left-radius: 12px;
-    border-bottom-right-radius: 12px;
-}
-
-@media (max-width: 768px) {
-    .contemporary-menu-offcanvas .offcanvas-body {
-        padding: 18px 20px 24px !important;
-    }
-}
-
-.custom-scrollbar::-webkit-scrollbar {
-    width: 6px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-track {
-    background: #f8fafc;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 4px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: var(--nav-secondary);
-}
-
-.mega-menu-banner-bar {
-    background: linear-gradient(135deg, rgba(245, 130, 32, 0.08) 0%, rgba(32, 38, 87, 0.04) 100%);
-    border: 1px solid rgba(245, 130, 32, 0.28);
-    border-radius: 10px;
-    padding: 12px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-bottom: 24px;
-    box-shadow: 0 2px 10px rgba(32, 38, 87, 0.03);
-}
-
-.mega-banner-title {
-    color: var(--nav-primary) !important;
-    font-weight: 700;
-}
-
-.mega-banner-sub {
-    color: var(--nav-text-muted) !important;
-}
-
-.pulse-indicator {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--nav-secondary);
-    box-shadow: 0 0 0 0 rgba(245, 130, 32, 0.7);
-    animation: menuPulse 1.8s infinite;
-}
-
-@keyframes menuPulse {
-    0% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(245, 130, 32, 0.7);
-    }
-    70% {
-        transform: scale(1);
-        box-shadow: 0 0 0 7px rgba(245, 130, 32, 0);
-    }
-    100% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(245, 130, 32, 0);
-    }
-}
-
-.mega-offcanvas-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.05fr 1.35fr 1.15fr;
-    gap: 28px;
-    margin-bottom: 24px;
-}
-
-@media (max-width: 1199px) {
-    .mega-offcanvas-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
-    }
-}
-
-@media (max-width: 767px) {
-    .mega-offcanvas-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-}
-
-.mega-col-title {
-    font-size: 0.8rem;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    color: var(--nav-primary);
-    margin-bottom: 14px;
-    text-transform: uppercase;
-    padding-bottom: 8px;
-    border-bottom: 2px solid rgba(245, 130, 32, 0.25);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.mega-col-title i {
-    color: var(--nav-secondary);
-}
-
-.mega-menu-link {
-    display: block;
-    padding: 7px 0;
-    color: var(--nav-primary) !important;
-    text-decoration: none !important;
-    font-size: 0.93rem;
-    font-weight: 500;
-    line-height: 1.4;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-    transition: color 0.22s ease, transform 0.22s ease;
-}
-
-.mega-menu-link:hover {
-    color: var(--nav-secondary) !important;
-    transform: translateX(4px);
-    background: transparent !important;
-}
-
-.mega-doc-link {
-    color: var(--nav-text-muted) !important;
-    display: inline-flex;
-    align-items: center;
-    font-size: 0.86rem;
-    padding: 5px 0;
-    transition: color 0.22s ease, transform 0.22s ease;
-    text-decoration: none;
-}
-
-.mega-doc-link:hover {
-    color: var(--nav-secondary) !important;
-    transform: translateX(4px);
-}
-
-.mega-link-card,
-.mega-program-item {
-    display: block !important;
-    padding: 7px 0 !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-    margin-bottom: 0 !important;
-    color: var(--nav-primary) !important;
-    text-decoration: none !important;
-    transition: color 0.22s ease, transform 0.22s ease !important;
-}
-
-.mega-link-card:hover,
-.mega-program-item:hover {
-    background: transparent !important;
-    border-color: transparent !important;
-    box-shadow: none !important;
-    transform: translateX(4px) !important;
-    color: var(--nav-secondary) !important;
-}
-
-.mega-link-text,
-.mega-program-title {
-    color: var(--nav-primary) !important;
-    font-size: 0.93rem !important;
-    font-weight: 500 !important;
-    display: inline-block;
-    transition: color 0.22s ease !important;
-}
-
-.mega-link-card:hover .mega-link-text,
-.mega-program-item:hover .mega-program-title {
-    color: var(--nav-secondary) !important;
-}
-
-.mega-link-card .mega-link-icon,
-.mega-link-card .mega-link-sub {
-    display: none !important;
-}
-
-.mega-admissions-box {
-    background: linear-gradient(145deg, #fff7ed 0%, #f0f4fa 100%);
-    border: 1px solid rgba(245, 130, 32, 0.35);
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 14px;
-    box-shadow: 0 4px 14px rgba(32, 38, 87, 0.04);
-}
-
-.mega-admissions-box h6 {
-    color: var(--nav-primary);
-    font-weight: 700;
-}
-
-.mega-admissions-box p {
-    color: var(--nav-text-dark);
-    font-size: 0.84rem;
-    margin-bottom: 10px;
-}
-
-.mega-contact-card {
-    background: var(--nav-white);
-    border: 1px solid var(--nav-border);
-    border-radius: 10px;
-    padding: 14px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-}
-
-.mega-contact-card .contact-title {
-    color: var(--nav-primary);
-    font-weight: 700;
-}
-
-.mega-contact-card a {
-    color: var(--nav-text-muted) !important;
-    text-decoration: none;
-    transition: color 0.22s ease;
-}
-
-.mega-contact-card a:hover {
-    color: var(--nav-secondary) !important;
-}
-
-.mega-social-link {
-    color: var(--nav-text-muted) !important;
-    transition: all 0.22s ease;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: #f8fafc;
-    border: 1px solid var(--nav-border);
-    text-decoration: none;
-}
-
-.mega-social-link:hover {
-    color: #ffffff !important;
-    background: var(--nav-secondary);
-    border-color: var(--nav-secondary);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(245, 130, 32, 0.35);
-}
-
-.mega-menu-bottom-bar {
-    border-top: 1px solid var(--nav-border);
-    padding-top: 16px;
-    margin-top: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.mega-bottom-links {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    flex-wrap: wrap;
-}
-
-.mega-bottom-link {
-    color: var(--nav-text-muted) !important;
-    font-size: 0.82rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.mega-bottom-link:hover {
-    color: var(--nav-secondary) !important;
-}
-
-.btn-primary-contemporary {
-    background: var(--nav-secondary);
-    color: #ffffff !important;
-    font-weight: 600;
-    border-radius: 6px;
-    border: none;
-    padding: 7px 16px;
-    text-decoration: none;
-    transition: all 0.25s ease;
-    box-shadow: 0 3px 10px rgba(245, 130, 32, 0.28);
-    display: inline-flex;
-    align-items: center;
-}
-
-.btn-primary-contemporary:hover {
-    background: #e06a06;
-    color: #ffffff !important;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(245, 130, 32, 0.4);
-}
-
-.btn-outline-contemporary {
-    background: #ffffff;
-    color: var(--nav-primary) !important;
-    border: 1px solid #cbd5e1;
-    font-weight: 600;
-    border-radius: 6px;
-    padding: 7px 16px;
-    text-decoration: none;
-    transition: all 0.25s ease;
-}
-
-.btn-outline-contemporary:hover {
-    background: var(--nav-primary);
-    color: #ffffff !important;
-    border-color: var(--nav-primary);
-    transform: translateY(-2px);
-}
+        .logo-color {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .bar-1,
+        .bar-3 {
+            width: 18px;
+        }
+
+        .bar-2 {
+            width: 12px;
+        }
+
+        .btn-close-contemporary {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            border: 1px solid var(--nav-border);
+            color: var(--nav-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-close-contemporary:hover {
+            background: var(--nav-secondary);
+            border-color: var(--nav-secondary);
+            color: #ffffff;
+            transform: rotate(90deg);
+        }
+
+        .enquiry {
+            background: #202657 !important;
+        }
+
+        .apply {
+            background: #F58220 !important;
+        }
+
+        .brochure {
+            background: #202657 !important;
+        }
+
+        img,
+        video,
+        iframe {
+            max-width: 100%;
+        }
+
+        .overview-image-wrap {
+            width: 100%;
+            height: 420px;
+            min-height: 320px;
+            max-height: 420px;
+            overflow: hidden;
+        }
+
+        .overview-image-wrap img {
+            width: 100%;
+            height: 100%;
+            min-height: 320px;
+            max-height: 420px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .program-hero {
+            position: relative;
+            padding: 130px 0 90px !important;
+            min-height: 390px;
+            display: flex;
+            align-items: center;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        .program-hero h1 {
+            color: #ffffff;
+            font-size: clamp(2rem, 3.4vw, 2.85rem) !important;
+            font-weight: 800 !important;
+            line-height: 1.2 !important;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+            margin-bottom: 12px;
+        }
+
+        .program-hero p {
+            line-height: 1.7;
+        }
+
+        .career-card-box:hover {
+            transform: none !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+            border-color: #eef2f6 !important;
+        }
+
+        .career-badge-list li:hover {
+            transform: none !important;
+            background: #f8fafd !important;
+            box-shadow: none !important;
+        }
+
+        /* ==========================================================
+           4. Footer & Floating Action Dock
+           ========================================================== */
 
         .floating-actions-dock {
             display: contents;
@@ -1524,116 +1427,49 @@
             border-radius: 10px 0 0 10px !important;
         }
 
-        .enquiry {
-            background: #202657 !important;
-        }
-
-        .apply {
-            background: #F58220 !important;
-        }
-
-        .brochure {
-            background: #202657 !important;
-        }
-
         .float-btn:hover {
             padding-right: 18px;
             filter: brightness(1.1);
             color: #fff !important;
         }
-
-        @media (max-width: 768px) {
-            .floating-actions-dock {
-                display: flex !important;
-                position: fixed !important;
-                bottom: 0 !important;
-                left: 0 !important;
-                right: 0 !important;
-                width: 100% !important;
-                z-index: 9999 !important;
-                background: rgba(16, 20, 56, 0.98) !important;
-                backdrop-filter: blur(16px);
-                -webkit-backdrop-filter: blur(16px);
-                border-top: 1px solid rgba(245, 130, 32, 0.4);
-                box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.35);
-                padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
-                gap: 8px !important;
-                align-items: center !important;
-                justify-content: space-between !important;
-            }
-
-            .floating-left,
-            .floating-right {
-                position: static !important;
-                top: auto !important;
-                left: auto !important;
-                right: auto !important;
-                width: auto !important;
-                transform: none !important;
-                display: flex !important;
-                flex-direction: row !important;
-                gap: 8px !important;
-                margin: 0 !important;
-                padding: 0 !important;
-            }
-
-            .floating-left {
-                flex: 1 1 33% !important;
-            }
-
-            .floating-right {
-                flex: 2 1 67% !important;
-            }
-
-            .float-btn {
-                writing-mode: horizontal-tb !important;
-                transform: none !important;
-                min-height: 44px !important;
-                height: 44px !important;
-                padding: 8px 6px !important;
-                border-radius: 8px !important;
-                font-size: 12.5px !important;
-                font-weight: 600 !important;
-                letter-spacing: 0.2px !important;
-                flex: 1 1 auto !important;
-                width: 100% !important;
-                justify-content: center !important;
-                text-align: center !important;
-                white-space: nowrap !important;
-                box-shadow: none !important;
-                display: inline-flex !important;
-                align-items: center !important;
-                gap: 6px !important;
-            }
-
-            .floating-left .float-btn {
-                border-radius: 8px !important;
-                border: 1px solid rgba(255, 255, 255, 0.2) !important;
-            }
-
-            .float-btn.enquiry {
-                border: 1px solid rgba(255, 255, 255, 0.2) !important;
-            }
-
-            .float-btn.apply {
-                box-shadow: 0 2px 10px rgba(245, 130, 32, 0.4) !important;
-                font-weight: 700 !important;
-            }
-
-            .float-btn i {
-                display: inline-block !important;
-                font-size: 13px !important;
-            }
-
-            .float-btn:hover {
-                padding-right: 6px !important;
-            }
-
-            body {
-                padding-bottom: 64px !important;
-            }
+        .accordion-faq .accordion-item {
+            border: 1px solid #edf2f7;
+            border-radius: 14px !important;
+            margin-bottom: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
         }
 
+        .accordion-faq .accordion-item:hover {
+            border-color: #cbd5e1;
+        }
+
+        .accordion-faq .accordion-button {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.05rem;
+            padding: 18px 24px;
+            background: #fff;
+            box-shadow: none !important;
+        }
+
+        .accordion-faq .accordion-button:not(.collapsed) {
+            background: rgba(32, 38, 87, 0.04);
+            color: var(--primary);
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .accordion-faq .accordion-button::after {
+            background-size: 1.1rem;
+        }
+
+        .accordion-faq .accordion-body {
+            padding: 20px 24px;
+            color: #555;
+            font-size: 0.98rem;
+            line-height: 1.7;
+        }
         .pk-footer {
             background: #202657;
             color: #fff;
@@ -1778,6 +1614,264 @@
             font-size: 12px;
         }
 
+        /* ==========================================================
+           5. Keyframe Animations
+           ========================================================== */
+
+        @keyframes menuPulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(245, 130, 32, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 7px rgba(245, 130, 32, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(245, 130, 32, 0);
+            }
+        }
+
+        /* ==========================================================
+           6. Responsive Media Queries
+           ========================================================== */
+
+        @media (max-width: 991px) {
+            .program-hero {
+                padding: 125px 0 85px;
+            }
+
+            .program-hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .program-hero {
+                padding: 115px 0 75px;
+                background-attachment: scroll;
+            }
+
+            .program-hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .program-acronym-pill {
+                margin-left: 0;
+                margin-top: 8px;
+                display: inline-block;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .snapshot-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .snapshot-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.85rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .objectives-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .contemporary-brand {
+                height: 40px;
+            }
+
+            .contemporary-logo {
+                height: 40px;
+            }
+
+            .contemporary-navbar.scrolled .contemporary-logo {
+                height: 36px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .contemporary-hamburger-btn {
+                padding: 6px 14px;
+                font-size: 12px;
+                gap: 7px;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .contemporary-menu-offcanvas {
+                width: 90vw !important;
+                height: 85vh !important;
+                max-height: 85vh !important;
+                border-radius: 12px !important;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .contemporary-menu-offcanvas {
+                width: 94vw !important;
+                height: 90vh !important;
+                max-height: 90vh !important;
+                border-radius: 10px !important;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .contemporary-menu-offcanvas .offcanvas-header {
+                padding: 16px 24px !important;
+            }
+
+            .contemporary-menu-offcanvas .offcanvas-title {
+                font-size: 24px !important;
+            }
+
+            .contemporary-menu-offcanvas .offcanvas-subtitle {
+                font-size: 14px !important;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .contemporary-menu-offcanvas .offcanvas-header {
+                padding: 14px 18px !important;
+                border-top-left-radius: 10px;
+                border-top-right-radius: 10px;
+            }
+
+            .contemporary-menu-offcanvas .offcanvas-title {
+                font-size: 20px !important;
+            }
+
+            .contemporary-menu-offcanvas .offcanvas-subtitle {
+                font-size: 13px !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contemporary-menu-offcanvas .offcanvas-body {
+                padding: 18px 20px 24px !important;
+            }
+        }
+
+        @media (max-width: 1199px) {
+            .mega-offcanvas-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .mega-offcanvas-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .floating-actions-dock {
+                display: flex !important;
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                width: 100% !important;
+                z-index: 9999 !important;
+                background: rgba(16, 20, 56, 0.98) !important;
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                border-top: 1px solid rgba(245, 130, 32, 0.4);
+                box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.35);
+                padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+                gap: 8px !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+            }
+
+            .floating-left,
+            .floating-right {
+                position: static !important;
+                top: auto !important;
+                left: auto !important;
+                right: auto !important;
+                width: auto !important;
+                transform: none !important;
+                display: flex !important;
+                flex-direction: row !important;
+                gap: 8px !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .floating-left {
+                flex: 1 1 33% !important;
+            }
+
+            .floating-right {
+                flex: 2 1 67% !important;
+            }
+
+            .float-btn {
+                writing-mode: horizontal-tb !important;
+                transform: none !important;
+                min-height: 44px !important;
+                height: 44px !important;
+                padding: 8px 6px !important;
+                border-radius: 8px !important;
+                font-size: 12.5px !important;
+                font-weight: 600 !important;
+                letter-spacing: 0.2px !important;
+                flex: 1 1 auto !important;
+                width: 100% !important;
+                justify-content: center !important;
+                text-align: center !important;
+                white-space: nowrap !important;
+                box-shadow: none !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                gap: 6px !important;
+            }
+
+            .floating-left .float-btn {
+                border-radius: 8px !important;
+                border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            }
+
+            .float-btn.enquiry {
+                border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            }
+
+            .float-btn.apply {
+                box-shadow: 0 2px 10px rgba(245, 130, 32, 0.4) !important;
+                font-weight: 700 !important;
+            }
+
+            .float-btn i {
+                display: inline-block !important;
+                font-size: 13px !important;
+            }
+
+            .float-btn:hover {
+                padding-right: 6px !important;
+            }
+
+            body {
+                padding-bottom: 64px !important;
+            }
+        }
+
         @media(max-width: 991px) {
             .pk-footer-main {
                 grid-template-columns: repeat(2, 1fr);
@@ -1819,508 +1913,499 @@
             }
         }
 
-html, body {
-    max-width: 100%;
-    overflow-x: clip;
-}
+        @media (max-width: 991px) {
+            .contemporary-navbar {
+                padding: 12px 0;
+            }
 
-img, video, iframe {
-    max-width: 100%;
-}
-
-@media (max-width: 991px) {
-    .contemporary-navbar {
-        padding: 12px 0;
-    }
-    .contemporary-navbar.scrolled {
-        padding: 8px 0 !important;
-    }
-}
-
-@media (max-width: 576px) {
-    .contemporary-navbar {
-        padding: 10px 0;
-    }
-    .contemporary-navbar .container {
-        gap: 8px;
-    }
-    .contemporary-brand {
-        height: 38px;
-        max-width: calc(100% - 115px);
-    }
-    .contemporary-logo {
-        height: 38px;
-        max-width: 100%;
-    }
-    .contemporary-navbar.scrolled .contemporary-logo {
-        height: 34px;
-    }
-    .contemporary-menu-offcanvas .offcanvas-header {
-        gap: 10px;
-    }
-    .contemporary-menu-offcanvas .offcanvas-header img {
-        height: 32px !important;
-        width: auto;
-    }
-    .contemporary-menu-offcanvas .offcanvas-title {
-        font-size: 18px !important;
-    }
-    .contemporary-menu-offcanvas .offcanvas-subtitle {
-        font-size: 12px !important;
-    }
-    .mega-menu-banner-bar {
-        padding: 12px 14px;
-        gap: 10px;
-        margin-bottom: 18px;
-    }
-    .mega-menu-bottom-bar {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-    .mega-bottom-links {
-        gap: 10px 14px;
-    }
-    .pk-footer .footer-logo {
-        max-width: 210px;
-        width: 100%;
-        height: auto;
-    }
-    .pk-footer-cta .pk-apply-btn {
-        width: 100%;
-        text-align: center;
-    }
-    .pk-footer-bottom div {
-        flex-wrap: wrap;
-        gap: 10px 16px;
-        justify-content: center;
-    }
-}
-
-@media (max-width: 480px) {
-    .mega-menu-banner-bar > div:last-child {
-        width: 100%;
-        flex-wrap: wrap;
-    }
-    .mega-menu-banner-bar .btn {
-        flex: 1 1 120px;
-        justify-content: center;
-    }
-}
-
-@media (max-width: 420px) {
-    .contemporary-menu-offcanvas .offcanvas-body {
-        padding: 16px 14px 22px !important;
-    }
-    .contemporary-menu-offcanvas .offcanvas-header {
-        padding: 12px 14px !important;
-    }
-}
-
-@media (max-width: 390px) {
-    .contemporary-brand {
-        height: 32px;
-        max-width: calc(100% - 102px);
-    }
-    .contemporary-logo {
-        height: 32px;
-    }
-    .contemporary-navbar.scrolled .contemporary-logo {
-        height: 30px;
-    }
-    .contemporary-hamburger-btn {
-        padding: 5px 11px;
-        font-size: 11px;
-        gap: 6px;
-        letter-spacing: 0.6px;
-    }
-    .hamburger-bars {
-        width: 15px;
-    }
-    .bar-1, .bar-3 {
-        width: 15px;
-    }
-    .bar-2 {
-        width: 10px;
-    }
-    .contemporary-menu-offcanvas .offcanvas-header img {
-        height: 28px !important;
-    }
-    .contemporary-menu-offcanvas .offcanvas-title {
-        font-size: 16px !important;
-    }
-    .floating-actions-dock {
-        padding: 7px 6px calc(7px + env(safe-area-inset-bottom, 0px)) !important;
-        gap: 5px !important;
-    }
-    .floating-left,
-    .floating-right {
-        gap: 5px !important;
-    }
-    .float-btn {
-        font-size: 11px !important;
-        padding: 6px 4px !important;
-        gap: 4px !important;
-        height: 40px !important;
-        min-height: 40px !important;
-    }
-    .float-btn i {
-        font-size: 11.5px !important;
-    }
-}
-
-@media (max-width: 340px) {
-    .float-btn {
-        font-size: 10.5px !important;
-        padding: 5px 3px !important;
-        gap: 3px !important;
-    }
-    .float-btn i {
-        font-size: 10.5px !important;
-    }
-}
-
-@media (max-width: 768px) {
-    .pk-footer {
-        padding-bottom: 18px;
-    }
-}
-
-.admissions-cta-banner,
-.future-cta-box {
-    overflow: hidden;
-}
-
-@media (max-width: 991px) {
-    .program-hero {
-        padding: 122px 0 82px;
-        background-attachment: scroll;
-    }
-    .vm-section,
-    .objectives-section,
-    .why-section,
-    .careers-section,
-    .advantages-section,
-    .future-cta-section {
-        padding: 68px 0;
-    }
-    .vision-card,
-    .mission-wrap,
-    .career-card-box {
-        padding: 30px 26px;
-    }
-}
-
-@media (max-width: 768px) {
-    .program-hero {
-        padding: 102px 0 64px;
-        background-attachment: scroll;
-    }
-    .hero-institution {
-        font-size: 1.02rem;
-        line-height: 1.4;
-        margin-top: 10px;
-    }
-    .hero-category-tag {
-        font-size: 0.76rem;
-        padding: 5px 10px;
-        line-height: 1.45;
-    }
-    .program-hero h1 {
-        font-size: 1.7rem;
-        line-height: 1.25;
-    }
-    .program-hero .btn-lg {
-        font-size: 0.92rem;
-        padding: 11px 22px !important;
-        width: 100%;
-        justify-content: center;
-        display: inline-flex;
-        align-items: center;
-    }
-    .snapshot-ribbon {
-        margin-top: -28px;
-        padding: 18px 16px;
-        border-radius: 14px;
-    }
-    .snapshot-grid {
-        gap: 14px;
-    }
-    .snapshot-icon {
-        width: 42px;
-        height: 42px;
-        font-size: 1.2rem;
-    }
-    .snapshot-meta strong {
-        font-size: 0.92rem;
-    }
-    .section-title {
-        font-size: 1.52rem;
-        line-height: 1.3;
-        margin-bottom: 12px;
-    }
-    #overview {
-        padding-top: 2.2rem !important;
-        padding-bottom: 2.2rem !important;
-        margin-top: 0.5rem !important;
-    }
-    #overview .container {
-        padding-top: 0.5rem !important;
-        padding-bottom: 0.5rem !important;
-    }
-    #overview .row {
-        --bs-gutter-y: 1.75rem;
-    }
-    #overview img {
-        min-height: 220px !important;
-        max-height: 280px;
-    }
-    [style*="text-align: justify"] {
-        text-align: left !important;
-    }
-    .vm-section,
-    .objectives-section,
-    .why-section,
-    .careers-section,
-    .advantages-section,
-    .future-cta-section {
-        padding: 50px 0;
-    }
-    .vision-card,
-    .mission-wrap,
-    .career-card-box,
-    .advantage-card,
-    .future-cta-box,
-    .admissions-cta-banner {
-        padding: 24px 18px;
-        border-radius: 16px;
-    }
-    .vision-card h3,
-    .mission-wrap h3 {
-        font-size: 1.32rem;
-        margin-bottom: 14px;
-    }
-    .vision-card p {
-        font-size: 0.94rem;
-        line-height: 1.7;
-    }
-    .mission-list {
-        gap: 14px;
-    }
-    .mission-badge {
-        width: 32px;
-        height: 32px;
-        font-size: 0.78rem;
-    }
-    .objectives-grid {
-        gap: 14px;
-        margin-top: 24px;
-    }
-    .objective-card {
-        padding: 18px 16px;
-        gap: 14px;
-        border-radius: 14px;
-    }
-    .objective-num {
-        width: 38px;
-        height: 38px;
-        font-size: 1.1rem;
-        border-radius: 10px;
-    }
-    .objective-body h4 {
-        font-size: 0.98rem;
-        margin-bottom: 5px;
-    }
-    .objective-body p {
-        font-size: 0.86rem;
-    }
-    .why-card {
-        padding: 22px 18px;
-        border-radius: 14px;
-    }
-    .why-icon-box {
-        width: 42px;
-        height: 42px;
-        font-size: 1.15rem;
-        margin-bottom: 14px;
-    }
-    .why-card h4 {
-        font-size: 0.98rem;
-    }
-    .why-card p {
-        font-size: 0.86rem;
-        text-align: left;
-    }
-    .career-card-header {
-        gap: 12px;
-        margin-bottom: 18px;
-        padding-bottom: 14px;
-    }
-    .career-header-icon {
-        width: 42px;
-        height: 42px;
-        font-size: 1.25rem;
-        border-radius: 10px;
-        flex-shrink: 0;
-    }
-    .career-card-header h3 {
-        font-size: 1.18rem;
-    }
-    .career-badge-list {
-        gap: 9px;
-    }
-    .career-badge-list li {
-        padding: 11px 14px;
-        font-size: 0.88rem;
-    }
-    .sector-tag {
-        padding: 10px 22px;
-        font-size: 0.88rem;
-    }
-}
-
-@media (max-width: 420px) {
-    .program-hero {
-        padding: 90px 0 54px;
-    }
-    .hero-institution {
-        font-size: 0.92rem;
-    }
-    .program-hero h1 {
-        font-size: 1.46rem;
-    }
-    .section-title {
-        font-size: 1.34rem;
-    }
-    .vision-card,
-    .mission-wrap,
-    .career-card-box,
-    .advantage-card,
-    .future-cta-box,
-    .admissions-cta-banner {
-        padding: 20px 14px;
-    }
-    .sector-tag {
-        padding: 8px 16px;
-        font-size: 0.83rem;
-    }
-}
-    
-        .overview-image-wrap {
-            width: 100%;
-            height: 420px;
-            min-height: 320px;
-            max-height: 420px;
-            overflow: hidden;
+            .contemporary-navbar.scrolled {
+                padding: 8px 0 !important;
+            }
         }
-        .overview-image-wrap img {
-            width: 100%;
-            height: 100%;
-            min-height: 320px;
-            max-height: 420px;
-            object-fit: cover;
-            object-position: center;
-            display: block;
+
+        @media (max-width: 576px) {
+            .contemporary-navbar {
+                padding: 10px 0;
+            }
+
+            .contemporary-navbar .container {
+                gap: 8px;
+            }
+
+            .contemporary-brand {
+                height: 38px;
+                max-width: calc(100% - 115px);
+            }
+
+            .contemporary-logo {
+                height: 38px;
+                max-width: 100%;
+            }
+
+            .contemporary-navbar.scrolled .contemporary-logo {
+                height: 34px;
+            }
+
+            .contemporary-menu-offcanvas .offcanvas-header {
+                gap: 10px;
+            }
+
+            .contemporary-menu-offcanvas .offcanvas-header img {
+                height: 32px !important;
+                width: auto;
+            }
+
+            .contemporary-menu-offcanvas .offcanvas-title {
+                font-size: 18px !important;
+            }
+
+            .contemporary-menu-offcanvas .offcanvas-subtitle {
+                font-size: 12px !important;
+            }
+
+            .mega-menu-banner-bar {
+                padding: 12px 14px;
+                gap: 10px;
+                margin-bottom: 18px;
+            }
+
+            .mega-menu-bottom-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .mega-bottom-links {
+                gap: 10px 14px;
+            }
+
+            .pk-footer .footer-logo {
+                max-width: 210px;
+                width: 100%;
+                height: auto;
+            }
+
+            .pk-footer-cta .pk-apply-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .pk-footer-bottom div {
+                flex-wrap: wrap;
+                gap: 10px 16px;
+                justify-content: center;
+            }
         }
+
+        @media (max-width: 480px) {
+            .mega-menu-banner-bar > div:last-child {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .mega-menu-banner-bar .btn {
+                flex: 1 1 120px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .contemporary-menu-offcanvas .offcanvas-body {
+                padding: 16px 14px 22px !important;
+            }
+
+            .contemporary-menu-offcanvas .offcanvas-header {
+                padding: 12px 14px !important;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .contemporary-brand {
+                height: 32px;
+                max-width: calc(100% - 102px);
+            }
+
+            .contemporary-logo {
+                height: 32px;
+            }
+
+            .contemporary-navbar.scrolled .contemporary-logo {
+                height: 30px;
+            }
+
+            .contemporary-hamburger-btn {
+                padding: 5px 11px;
+                font-size: 11px;
+                gap: 6px;
+                letter-spacing: 0.6px;
+            }
+
+            .hamburger-bars {
+                width: 15px;
+            }
+
+            .bar-1,
+            .bar-3 {
+                width: 15px;
+            }
+
+            .bar-2 {
+                width: 10px;
+            }
+
+            .contemporary-menu-offcanvas .offcanvas-header img {
+                height: 28px !important;
+            }
+
+            .contemporary-menu-offcanvas .offcanvas-title {
+                font-size: 16px !important;
+            }
+
+            .floating-actions-dock {
+                padding: 7px 6px calc(7px + env(safe-area-inset-bottom, 0px)) !important;
+                gap: 5px !important;
+            }
+
+            .floating-left,
+            .floating-right {
+                gap: 5px !important;
+            }
+
+            .float-btn {
+                font-size: 11px !important;
+                padding: 6px 4px !important;
+                gap: 4px !important;
+                height: 40px !important;
+                min-height: 40px !important;
+            }
+
+            .float-btn i {
+                font-size: 11.5px !important;
+            }
+        }
+
+        @media (max-width: 340px) {
+            .float-btn {
+                font-size: 10.5px !important;
+                padding: 5px 3px !important;
+                gap: 3px !important;
+            }
+
+            .float-btn i {
+                font-size: 10.5px !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .pk-footer {
+                padding-bottom: 18px;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .program-hero {
+                padding: 122px 0 82px;
+                background-attachment: scroll;
+            }
+
+            .vm-section,
+            .objectives-section,
+            .why-section,
+            .careers-section {
+                padding: 68px 0;
+            }
+
+            .vision-card,
+            .mission-wrap,
+            .career-card-box {
+                padding: 30px 26px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .program-hero {
+                padding: 102px 0 64px;
+                background-attachment: scroll;
+            }
+
+            .hero-institution {
+                font-size: 1.02rem;
+                line-height: 1.4;
+                margin-top: 10px;
+            }
+
+            .hero-category-tag {
+                font-size: 0.76rem;
+                padding: 5px 10px;
+                line-height: 1.45;
+            }
+
+            .program-hero h1 {
+                font-size: 1.7rem;
+                line-height: 1.25;
+            }
+
+            .program-hero .btn-lg {
+                font-size: 0.92rem;
+                padding: 11px 22px !important;
+                width: 100%;
+                justify-content: center;
+                display: inline-flex;
+                align-items: center;
+            }
+
+            .snapshot-ribbon {
+                margin-top: -28px;
+                padding: 18px 16px;
+                border-radius: 14px;
+            }
+
+            .snapshot-grid {
+                gap: 14px;
+            }
+
+            .snapshot-icon {
+                width: 42px;
+                height: 42px;
+                font-size: 1.2rem;
+            }
+
+            .snapshot-meta strong {
+                font-size: 0.92rem;
+            }
+
+            .section-title {
+                font-size: 1.52rem;
+                line-height: 1.3;
+                margin-bottom: 12px;
+            }
+
+            #overview {
+                padding-top: 2.2rem !important;
+                padding-bottom: 2.2rem !important;
+                margin-top: 0.5rem !important;
+            }
+
+            #overview .container {
+                padding-top: 0.5rem !important;
+                padding-bottom: 0.5rem !important;
+            }
+
+            #overview .row {
+                --bs-gutter-y: 1.75rem;
+            }
+
+            #overview img {
+                min-height: 220px !important;
+                max-height: 280px;
+            }
+
+            [style*="text-align: justify"] {
+                text-align: left !important;
+            }
+
+            .vm-section,
+            .objectives-section,
+            .why-section,
+            .careers-section {
+                padding: 50px 0;
+            }
+
+            .vision-card,
+            .mission-wrap,
+            .career-card-box {
+                padding: 24px 18px;
+                border-radius: 16px;
+            }
+
+            .vision-card h3,
+            .mission-wrap h3 {
+                font-size: 1.32rem;
+                margin-bottom: 14px;
+            }
+
+            .vision-card p {
+                font-size: 0.94rem;
+                line-height: 1.7;
+            }
+
+            .mission-list {
+                gap: 14px;
+            }
+
+            .mission-badge {
+                width: 32px;
+                height: 32px;
+                font-size: 0.78rem;
+            }
+
+            .objectives-grid {
+                gap: 14px;
+                margin-top: 24px;
+            }
+
+            .objective-card {
+                padding: 18px 16px;
+                gap: 14px;
+                border-radius: 14px;
+            }
+
+            .objective-num {
+                width: 38px;
+                height: 38px;
+                font-size: 1.1rem;
+                border-radius: 10px;
+            }
+
+            .objective-body h4 {
+                font-size: 0.98rem;
+                margin-bottom: 5px;
+            }
+
+            .objective-body p {
+                font-size: 0.86rem;
+            }
+
+            .why-card {
+                padding: 22px 18px;
+                border-radius: 14px;
+            }
+
+            .why-icon-box {
+                width: 42px;
+                height: 42px;
+                font-size: 1.15rem;
+                margin-bottom: 14px;
+            }
+
+            .why-card h4 {
+                font-size: 0.98rem;
+            }
+
+            .why-card p {
+                font-size: 0.86rem;
+                text-align: left;
+            }
+
+            .career-card-header {
+                gap: 12px;
+                margin-bottom: 18px;
+                padding-bottom: 14px;
+            }
+
+            .career-header-icon {
+                width: 42px;
+                height: 42px;
+                font-size: 1.25rem;
+                border-radius: 10px;
+                flex-shrink: 0;
+            }
+
+            .career-card-header h3 {
+                font-size: 1.18rem;
+            }
+
+            .career-badge-list {
+                gap: 9px;
+            }
+
+            .career-badge-list li {
+                padding: 11px 14px;
+                font-size: 0.88rem;
+            }
+
+            .sector-tag {
+                padding: 10px 22px;
+                font-size: 0.88rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .program-hero {
+                padding: 90px 0 54px;
+            }
+
+            .hero-institution {
+                font-size: 0.92rem;
+            }
+
+            .program-hero h1 {
+                font-size: 1.46rem;
+            }
+
+            .section-title {
+                font-size: 1.34rem;
+            }
+
+            .vision-card,
+            .mission-wrap,
+            .career-card-box {
+                padding: 20px 14px;
+            }
+
+            .sector-tag {
+                padding: 8px 16px;
+                font-size: 0.83rem;
+            }
+        }
+
         @media (max-width: 767.98px) {
             .overview-image-wrap {
                 height: 320px;
                 min-height: 260px;
                 max-height: 320px;
             }
+
             .overview-image-wrap img {
                 min-height: 260px;
                 max-height: 320px;
             }
         }
 
-    
-        /* === UNIFIED HERO & TYPOGRAPHY STANDARD === */
-        :root {
-            --primary: #202657;
-            --secondary: #F58220;
-            --nav-primary: #202657;
-            --nav-secondary: #F58220;
-            --nav-white: #FFFFFF;
-        }
-        body {
-            font-family: 'Poppins', sans-serif;
-            font-size: 15.5px;
-            line-height: 1.65;
-            overflow-x: hidden;
-        }
-        .program-hero {
-            position: relative;
-            padding: 130px 0 90px !important;
-            min-height: 390px;
-            display: flex;
-            align-items: center;
-            color: #ffffff;
-            overflow: hidden;
-        }
-        .program-hero h1 {
-            color: #ffffff;
-            font-size: clamp(2rem, 3.4vw, 2.85rem) !important;
-            font-weight: 800 !important;
-            line-height: 1.2 !important;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-            margin-bottom: 12px;
-        }
-        .program-hero p {
-            line-height: 1.7;
-        }
-        .contemporary-navbar.scrolled {
-            background: #FFFFFF !important;
-            background: var(--nav-white) !important;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
-        }
         @media (max-width: 991.98px) {
             .program-hero {
                 padding: 112px 0 72px !important;
                 min-height: 320px;
                 background-attachment: scroll !important;
             }
+
             .program-hero h1 {
                 font-size: 2.1rem !important;
             }
         }
+
         @media (max-width: 767.98px) {
             .program-hero {
                 padding: 98px 0 58px !important;
                 min-height: auto;
             }
+
             .program-hero h1 {
                 font-size: 1.72rem !important;
                 line-height: 1.25 !important;
             }
         }
+
         @media (max-width: 575.98px) {
             .program-hero {
                 padding: 90px 0 50px !important;
             }
+
             .program-hero h1 {
                 font-size: 1.5rem !important;
             }
         }
-        /* === END UNIFIED STANDARD === */
-    
-        /* Disable hover on Job Opportunities & Employment Sectors */
-        .career-card-box:hover {
-            transform: none !important;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
-            border-color: #eef2f6 !important;
-        }
-        .career-badge-list li:hover {
-            transform: none !important;
-            background: #f8fafd !important;
-            box-shadow: none !important;
-        }
 
+        @media (max-width: 1199.98px) {
+            .ap-mega-dropdown {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 
 <body>
-        <nav class="navbar navbar-expand-lg contemporary-navbar fixed-top">
+    <nav class="navbar navbar-expand-lg contemporary-navbar fixed-top">
         <div class="container d-flex align-items-center justify-content-between">
             <a class="navbar-brand contemporary-brand py-0 me-2 me-lg-4" href="../index.html">
                 <img src="https://pkdasuniversity.ac.in/assets/images/home/pk-das-logo-white.png" alt="P K DAS University"
@@ -2329,23 +2414,36 @@ img, video, iframe {
             </a>
 
             <ul class="navbar-nav mx-auto align-items-center d-none d-xl-flex contemporary-quick-nav">
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">Home</a>
-                </li>
+
                 <li class="nav-item">
                     <a class="nav-link" href="https://pkdasuniversity.ac.in/about-us">About Us</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html#school_categories">Schools</a>
+                <li class="nav-item" data-ap-target="schools">
+                    <a class="nav-link ap-nav-trigger" href="../index.html#school_categories" aria-expanded="false" aria-controls="ap-panel-schools">
+                        Schools <i class="bi bi-chevron-down ap-chevron"></i>
+                    </a>
+                </li>
+                <li class="nav-item" data-ap-target="academics">
+                    <a class="nav-link ap-nav-trigger" href="../Documents/curriculum-frameworks.html" aria-expanded="false" aria-controls="ap-panel-academics">
+                        Academics <i class="bi bi-chevron-down ap-chevron"></i>
+                    </a>
+                </li>
+                <li class="nav-item" data-ap-target="policies">
+                    <a class="nav-link ap-nav-trigger" href="../policies/academic.html" aria-expanded="false" aria-controls="ap-panel-policies">
+                        Policies <i class="bi bi-chevron-down ap-chevron"></i>
+                    </a>
+                </li>
+                <li class="nav-item" data-ap-target="administration">
+                    <a class="nav-link ap-nav-trigger" href="../index.html#leadership" aria-expanded="false" aria-controls="ap-panel-administration">
+                        Administration <i class="bi bi-chevron-down ap-chevron"></i>
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="faculty.html">Faculty</a>
+                    <a class="nav-link" href="../faculty.html">Faculty</a>
                 </li>
+
                 <li class="nav-item">
-                    <a class="nav-link" href="https://pkdasuniversity.ac.in/campus">Campus</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="https://pkdasuniversity.ac.in/careers">Careers</a>
+                    <a class="nav-link" href="../gallery.html">Gallery</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="https://pkdasuniversity.ac.in/contacts">Contact</a>
@@ -2364,6 +2462,138 @@ img, video, iframe {
                 </button>
             </div>
         </div>
+    
+        <div class="ap-mega-dropdown" id="apMegaDropdown" aria-label="Academics and Policies Navigation">
+            <div class="container">
+
+                <div class="ap-mega-panel" id="ap-panel-schools" data-ap-panel="schools">
+                    <div class="ap-grid-3">
+                        <div class="mega-col">
+                            <div class="mega-col-title">
+                                <span>ENGINEERING &amp; TECH</span>
+                                <i class="bi bi-cpu"></i>
+                            </div>
+                            <div class="mega-links-wrap">
+                                <a href="../School-of-Tech.html" class="mega-menu-link fw-bold">School of Engineering and Technology</a>
+                                <a href="../programs/btech-avionics-drone.html" class="mega-menu-link">B.Tech. Avionic and Drone Engineering</a>
+                                <a href="../programs/AI&amp;MI.html" class="mega-menu-link">B.Tech. Artificial Intelligence and Medical Imaging</a>
+                            </div>
+                        </div>
+
+                        <div class="mega-col">
+                            <div class="mega-col-title">
+                                <span>HEALTH SCIENCES</span>
+                                <i class="bi bi-heart-pulse"></i>
+                            </div>
+                            <div class="mega-links-wrap">
+                                <a href="../School-of-medical.html" class="mega-menu-link fw-bold">School of Health Sciences</a>
+                                <a href="../programs/medical-Radiology.html" class="mega-menu-link">Bachelor of Medical Radiology and Imaging Technology</a>
+                                <a href="../programs/Anaesthesia.html" class="mega-menu-link">Bachelor of Anaesthesia and Operation Theatre Technology</a>
+                            </div>
+                        </div>
+
+                        <div class="mega-col">
+                            <div class="mega-col-title">
+                                <span>SOCIAL SCIENCES</span>
+                                <i class="bi bi-bank"></i>
+                            </div>
+                            <div class="mega-links-wrap">
+                                <a href="../School-of-arts.html" class="mega-menu-link fw-bold">School of Social Sciences</a>
+                                <a href="../programs/Arts.html" class="mega-menu-link">BA Performing Arts (Hons.)</a>
+                                <a href="../programs/Indology.html" class="mega-menu-link">B.Sc. Indology (Hons.)</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ap-mega-panel" id="ap-panel-academics" data-ap-panel="academics">
+                    <div class="ap-grid-2">
+                        <div class="mega-col">
+                            <div class="mega-col-title">
+                                <span>ACADEMIC DOCUMENTS</span>
+                                <i class="bi bi-journal-bookmark-fill"></i>
+                            </div>
+                            <div class="mega-links-wrap">
+                                <a href="../Assets/Documents/Curriculum Framework for UG programme (1).pdf" class="mega-menu-link">Curriculum Frameworks For UG Programs</a>
+                                <a href="../Assets/Documents/PKDDU Curriculum Framework as per NEP.pdf" class="mega-menu-link">PKDDU Curriculum Framework as Per NEP</a>
+                                <a href="../under-construction.html" class="mega-menu-link" target="_blank">Syllabus</a>
+                                <a href="../under-construction.html" class="mega-menu-link" target="_blank">Academic Calendar</a>
+                            </div>
+                        </div>
+
+                        <div class="mega-col">
+                            <div class="mega-col-title">
+                                <span>UGC &amp; REGULATORY DOCUMENTS</span>
+                                <i class="bi bi-file-earmark-text-fill"></i>
+                            </div>
+                            <div class="mega-links-wrap">
+                                <a href="../Assets/Documents/UGC Notification_PK Das Deemed to be University.pdf" class="mega-menu-link" target="_blank">UGC Notifications</a>
+                                <a href="../Assets/Documents/UGC Gazette-6th June 2026.pdf" class="mega-menu-link" target="_blank">UGC Gazette Notifications</a>
+                                <a href="../Assets/Documents/Final MOA-PKDDU.pdf" class="mega-menu-link" target="_blank">Memorandum of Agreement (MoA)</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ap-mega-panel" id="ap-panel-policies" data-ap-panel="policies">
+                    <div class="ap-grid-2">
+                        <div class="mega-col">
+                            <div class="mega-col-title">
+                                <span>ACADEMIC &amp; STUDENT POLICIES</span>
+                                <i class="bi bi-mortarboard-fill"></i>
+                            </div>
+                            <div class="mega-links-wrap">
+                                <a href="../under-construction.html" class="mega-menu-link" target="_blank">Academic Policies</a>
+                                <a href="../under-construction.html" class="mega-menu-link" target="_blank">Student Welfare Policies</a>
+                                <a href="../under-construction.html" class="mega-menu-link" target="_blank">Faculty &amp; Staff Policies</a>
+                            </div>
+                        </div>
+
+                        <div class="mega-col">
+                            <div class="mega-col-title">
+                                <span>INSTITUTIONAL &amp; RESEARCH POLICIES</span>
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <div class="mega-links-wrap">
+                                <a href="../under-construction.html" class="mega-menu-link" target="_blank">Research Policies</a>
+                                <a href="../under-construction.html" class="mega-menu-link" target="_blank">Administration Policies</a>
+                                <a href="../under-construction.html" class="mega-menu-link" target="_blank">Quality Assurance Policies</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ap-mega-panel" id="ap-panel-administration" data-ap-panel="administration">
+                    <div class="ap-grid-2">
+                        <div class="mega-col">
+                            <div class="mega-col-title">
+                                <span>EXECUTIVE LEADERSHIP</span>
+                                <i class="bi bi-person-badge-fill"></i>
+                            </div>
+                            <div class="mega-links-wrap">
+                                <a href="https://pkdasuniversity.ac.in/about/founder-chairman" class="mega-menu-link">Founder Chairman</a>
+                                <a href="https://pkdasuniversity.ac.in/about/chancellor" class="mega-menu-link">Chancellor</a>
+                                <a href="../under-construction.html?page=Pro+Chancellor" class="mega-menu-link">Pro Chancellor</a>
+                                <a href="https://pkdasuniversity.ac.in/about/vice-chancellor" class="mega-menu-link">Vice Chancellor</a>
+                                <a href="../administration/registrar.html" class="mega-menu-link">Registrar</a>
+                            </div>
+                        </div>
+
+                        <div class="mega-col">
+                            <div class="mega-col-title">
+                                <span>ACADEMIC &amp; EXAMINATION GOVERNANCE</span>
+                                <i class="bi bi-building-gear"></i>
+                            </div>
+                            <div class="mega-links-wrap">
+                                <a href="../administration/controller-of-examinations.html" class="mega-menu-link">Controller of Examinations</a>
+                                <a href="../administration/heads-of-departments.html" class="mega-menu-link">Heads of Departments</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
     </nav>
 
     <div class="offcanvas contemporary-menu-offcanvas" tabindex="-1" id="siteMenuOffcanvas"
@@ -2376,7 +2606,8 @@ img, video, iframe {
                     <h6 class="offcanvas-title" id="siteMenuOffcanvasLabel">
                         P K DAS DEEMED TO BE UNIVERSITY
                     </h6>
-                    <small class="offcanvas-subtitle">Under Section 3 of UGC Act, 1956 &bull; Coimbatore, Tamil Nadu</small>
+                    <small class="offcanvas-subtitle">Under Section 3 of UGC Act, 1956 &bull; Coimbatore, Tamil
+                        Nadu</small>
                 </div>
             </div>
             <button type="button" class="btn-close-contemporary" data-bs-dismiss="offcanvas" aria-label="Close">
@@ -2390,14 +2621,15 @@ img, video, iframe {
                 <div class="d-flex align-items-center gap-2">
                     <span class="pulse-indicator"></span>
                     <span class="mega-banner-title small">ADMISSIONS OPEN 2027-2028:</span>
-                    <span class="mega-banner-sub small d-none d-md-inline">Undergraduate, Postgraduate &amp; Multidisciplinary Research</span>
+                    <span class="mega-banner-sub small d-none d-md-inline">Undergraduate, Postgraduate &amp;
+                        Multidisciplinary Research</span>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <a href="https://applynow.pkdasuniversity.net" target="_blank" rel="noopener noreferrer"
                         class="btn btn-sm btn-primary-contemporary px-3 py-1">
                         Apply Online <i class="bi bi-arrow-right ms-1"></i>
                     </a>
-                    <a href="#admission-form"
+                    <a href="../under-construction.html"
                         class="btn btn-sm btn-outline-contemporary px-3 py-1 npfWidgetButton npfWidget-14a27886d392b2febe0c08280439adfd">
                         Brochure
                     </a>
@@ -2405,7 +2637,6 @@ img, video, iframe {
             </div>
 
             <div class="mega-offcanvas-grid">
-
                 <div class="mega-col">
                     <div class="mega-col-title">
                         <span>ABOUT &amp; LEGACY</span>
@@ -2413,28 +2644,12 @@ img, video, iframe {
                     </div>
                     <div class="mega-links-wrap">
                         <a href="https://pkdasuniversity.ac.in/about-us" class="mega-menu-link">About P K DAS</a>
-                        <a href="https://pkdasuniversity.ac.in/about/founder-chairman" class="mega-menu-link">Guiding Leadership</a>
+                        <a href="https://pkdasuniversity.ac.in/about/founder-chairman" class="mega-menu-link">Guiding
+                            Leadership</a>
                         <a href="../index.html#leadership" class="mega-menu-link">Faculties</a>
-                        <a href="https://pkdasuniversity.ac.in/campus" class="mega-menu-link">Campus &amp; Facilities</a>
-                        <a href="../index.html#events" class="mega-menu-link">Conclaves &amp; News</a>
-                        <div class="pt-2">
-                            <a href="https://pkdasuniversity.ac.in/uploads/2026/11/code-of-conduct-students.pdf"
-                                target="_blank" rel="noopener noreferrer" class="mega-doc-link">
-                                <i class="bi bi-file-earmark-pdf me-2" style="color: var(--nav-secondary);"></i>UGC Notification
-                            </a>
-                        </div>
-                        <div>
-                            <a href="https://pkdasuniversity.ac.in/uploads/2026/11/Memorandum-of-Association.pdf"
-                                target="_blank" rel="noopener noreferrer" class="mega-doc-link">
-                                <i class="bi bi-file-earmark-pdf me-2" style="color: var(--nav-secondary);"></i>Memorandum of Association
-                            </a>
-                        </div>
-                        <div>
-                            <a href="https://pkdasuniversity.ac.in/uploads/2026/11/Memorandum-of-Association.pdf"
-                                target="_blank" rel="noopener noreferrer" class="mega-doc-link">
-                                <i class="bi bi-file-earmark-pdf me-2" style="color: var(--nav-secondary);"></i>India Gazette
-                            </a>
-                        </div>
+                        <a href="../gallery.html" class="mega-menu-link">Campus &amp;
+                            Facilities</a>
+                        <a href="https://pkdasuniversity.ac.in/events" class="mega-menu-link">Conclaves &amp; News</a>
                     </div>
                 </div>
 
@@ -2456,11 +2671,16 @@ img, video, iframe {
                         <i class="bi bi-mortarboard"></i>
                     </div>
                     <div class="mega-links-wrap">
-                        <a href="../programs/btech-avionics-drone.html" class="mega-menu-link">B.Tech. Avionic and Drone Engineering</a>
-                        <a href="../programs/AI&amp;MI.html" class="mega-menu-link">B.Tech. Artificial Intelligence and Medical Imaging</a>
-                        <a href="../programs/medical-Radiology.html" class="mega-menu-link">Bachelor of Medical Radiology and Imaging Technology</a>
-                        <a href="../School-of-medical.html" class="mega-menu-link">Bachelor of Medical Laboratory Science</a>
-                        <a href="../programs/Anaesthesia.html" class="mega-menu-link">Bachelor of Anaesthesia and Operation Theatre Technology</a>
+                        <a href="../programs/btech-avionics-drone.html" class="mega-menu-link">B.Tech. Avionic and Drone
+                            Engineering</a>
+                        <a href="../programs/AI&amp;MI.html" class="mega-menu-link">B.Tech. Artificial Intelligence and
+                            Medical Imaging</a>
+                        <a href="../programs/medical-Radiology.html" class="mega-menu-link">Bachelor of Medical Radiology
+                            and Imaging Technology</a>
+                        <a href="../School-of-medical.html" class="mega-menu-link">Bachelor of Medical Laboratory
+                            Science</a>
+                        <a href="../programs/Anaesthesia.html" class="mega-menu-link">Bachelor of Anaesthesia and Operation
+                            Theatre Technology</a>
                         <a href="../School-of-arts.html" class="mega-menu-link">BA Performing Arts (Hons.)</a>
                         <a href="../School-of-arts.html" class="mega-menu-link">B.Sc. Indology (Hons.)</a>
                     </div>
@@ -2474,8 +2694,9 @@ img, video, iframe {
 
                     <div class="mega-admissions-box">
                         <span class="badge bg-warning text-dark fw-bold mb-2">APPLY TODAY</span>
-                        <h6 class="fw-bold mb-1">Admissions Open 2027-2028</h6>
-                        <p class="small mb-3">Begin your journey in Multidisciplinary Domain through This Distinct Deemed university.</p>
+                        <h6 class="fw-bold mb-1"> Admissions Open 2027-2028</h6>
+                        <p class="small mb-3">Begin your journey in Multidisciplinary Domain through This Distinct
+                            Deemed university.</p>
                         <a href="https://applynow.pkdasuniversity.net/application-form" target="_blank"
                             rel="noopener noreferrer" class="btn btn-sm btn-primary-contemporary w-100 py-2 fw-bold">
                             Online Application Form <i class="bi bi-arrow-right ms-1"></i>
@@ -2496,28 +2717,79 @@ img, video, iframe {
 
             </div>
 
+            <div class="offcanvas-ap-section">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
+                            <span><i class="bi bi-journal-bookmark-fill me-2" style="color: var(--nav-secondary);"></i>ACADEMICS</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div class="ap-mobile-acc-body">
+                            <div class="mega-links-wrap">
+                                <a href="../Assets/Documents/Curriculum Framework for UG programme (1).pdf" class="mega-menu-link">Curriculum Frameworks For UG Programs</a>
+                                <a href="../Assets/Documents/PKDDU Curriculum Framework as per NEP.pdf" class="mega-menu-link">PKDDU Curriculum Framework as Per NEP</a>
+
+                                <a href="../Assets/Documents/UGC Notification_PK Das Deemed to be University.pdf" class="mega-menu-link">UGC Notifications</a>
+                                <a href="../Assets/Documents/Final MOA-PKDDU.pdf" class="mega-menu-link">Memorandum of Agreement (MoA)</a>
+                                <a href="../Assets/Documents/UGC Gazette-6th June 2026.pdf" class="mega-menu-link">UGC Gazette Notifications</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
+                            <span><i class="bi bi-shield-check me-2" style="color: var(--nav-secondary);"></i>POLICIES</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div class="ap-mobile-acc-body">
+                            <div class="mega-links-wrap">
+                                <a href="../under-construction.html" class="mega-menu-link">Academic Policies</a>
+                                <a href="../under-construction.html" class="mega-menu-link">Student Welfare Policies</a>
+                                <a href="../under-construction.html" class="mega-menu-link">Faculty &amp; Staff Policies</a>
+                                <a href="../under-construction.html" class="mega-menu-link">Research Policies</a>
+                                <a href="../under-construction.html" class="mega-menu-link">Administration Policies</a>
+                                <a href="../under-construction.html" class="mega-menu-link">Quality Assurance Policies</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
+                            <span><i class="bi bi-person-badge-fill me-2" style="color: var(--nav-secondary);"></i>ADMINISTRATION</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div class="ap-mobile-acc-body">
+                            <div class="mega-links-wrap">
+                                <a href="https://pkdasuniversity.ac.in/about/chancellor" class="mega-menu-link">Founder</a>
+                                <a href="https://pkdasuniversity.ac.in/about/chancellor" class="mega-menu-link">Pro Chancellor</a>
+                                <a href="https://pkdasuniversity.ac.in/about/chancellor" class="mega-menu-link">Chancellor</a>
+                                <a href="https://pkdasuniversity.ac.in/about/vice-chancellor" class="mega-menu-link">Vice Chancellor</a>
+                                <a href="../administration/registrar.html" class="mega-menu-link">Registrar</a>
+                                <a href="../administration/controller-of-examinations.html" class="mega-menu-link">Controller of Examinations</a>
+                                <a href="../administration/heads-of-departments.html" class="mega-menu-link">Heads of Departments</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="mega-menu-bottom-bar">
                 <div class="mega-bottom-links">
                     <a href="https://pkdasuniversity.ac.in/" class="mega-bottom-link"><i class="bi bi-shield-check me-1"
                             style="color: var(--nav-secondary);"></i>Mandatory Disclosures</a>
-                    <a href="../under-construction.html?page=Student+ERP+Portal" class="mega-bottom-link"><i class="bi bi-person-workspace me-1"
-                            style="color: var(--nav-secondary);"></i>Student ERP Portal</a>
                     <a href="../under-construction.html?page=Anti-Ragging+Helpline" class="mega-bottom-link"><i class="bi bi-telephone-inbound me-1"
                             style="color: var(--nav-secondary);"></i>Anti-Ragging Helpline</a>
-                    <a href="https://pkdasuniversity.ac.in/campus" class="mega-bottom-link"><i
-                            class="bi bi-geo-alt me-1" style="color: var(--nav-secondary);"></i>Campus Virtual Tour</a>
+                    <a href="../gallery.html" class="mega-bottom-link"><i class="bi bi-images me-1" style="color: var(--nav-secondary);"></i>University Gallery</a>
+
                     <a href="https://pkdasuniversity.ac.in/careers" class="mega-bottom-link"><i
                             class="bi bi-briefcase me-1" style="color: var(--nav-secondary);"></i>Careers at P K DAS</a>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <span class="small text-muted d-none d-lg-inline">Connect:</span>
-                    <a href="#" class="mega-social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-                    <a href="#" class="mega-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                    <a href="#" class="mega-social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
-                    <a href="#" class="mega-social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    <a href="https://www.instagram.com/pkdas_university/" class="mega-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.youtube.com/@NehruGroupofInstitutions" class="mega-social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
                 </div>
             </div>
-
         </div>
     </div>
 
@@ -3012,7 +3284,132 @@ img, video, iframe {
             </div>
         </div>
     </section>
+    <section class="py-5" style="background-color: var(--light-canvas);" id="faq">
+        <div class="container py-lg-4">
+            <div class="text-center mb-5">
+                <h2 class="section-title">
+                    Frequently Asked Questions
+                </h2>
+                <div class="section-divider mx-auto"></div>
+                <p class="text-muted mx-auto" style="max-width: 720px; font-size: 1rem;">
+                    Find clear answers to common questions about the Bachelor of Medical Radiology and Imaging Technology programme, eligibility, and career scope.
+                </p>
+            </div>
 
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="accordion accordion-faq" id="faqAccordion">
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    What is Bachelor of Medical Radiology and Imaging Technology?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show"
+                                aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    It is a healthcare-related programme focused on medical imaging principles, imaging technology, equipment and associated professional practices.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    What is BMRIT?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse"
+                                aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    BMRIT is a commonly used abbreviation for Bachelor of Medical Radiology and Imaging Technology. The exact programme title and abbreviation should be confirmed against the university's approved nomenclature.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    What can I study after 12th to enter medical imaging?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse"
+                                aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Students may consider medical imaging or radiology-related undergraduate programmes after completing the required qualifying examination, subject to the institution's eligibility criteria.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    What are the career opportunities after medical imaging?
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse"
+                                aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Depending on qualifications and professional requirements, graduates may explore medical imaging technology, CT, MRI, healthcare technology and further-study pathways.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    Is medical imaging the same as radiology?
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse"
+                                aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Radiology is a medical specialty involving the interpretation of medical images by qualified medical professionals. Medical imaging technology focuses on the technical processes involved in producing and managing medical images. The two fields work closely together.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingSix">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                                    Does this programme make me a radiologist?
+                                </button>
+                            </h2>
+                            <div id="collapseSix" class="accordion-collapse collapse"
+                                aria-labelledby="headingSix" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    No. Becoming a radiologist requires medical education, postgraduate radiology training and the relevant professional qualifications. A medical imaging technology degree is a different educational pathway.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingSeven">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
+                                    How can I apply to PK DAS University?
+                                </button>
+                            </h2>
+                            <div id="collapseSeven" class="accordion-collapse collapse"
+                                aria-labelledby="headingSeven" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Visit the official programme page or contact the admissions team to confirm current eligibility, course details, fees and admission procedures.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
         <footer class="pk-footer">
         <div class="container">
             <div class="pk-footer-main">
@@ -3030,10 +3427,8 @@ img, video, iframe {
                     </p>
 
                     <div class="pk-social">
-                        <a href="#" aria-label="Facebook">f</a>
-                        <a href="#" aria-label="Instagram">in</a>
-                        <a href="#" aria-label="YouTube">▶</a>
-                        <a href="#" aria-label="LinkedIn">Li</a>
+                        <a href="https://www.instagram.com/pkdas_university/" class="mega-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="https://www.youtube.com/@NehruGroupofInstitutions" class="mega-social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
                     </div>
                 </div>
 
@@ -3235,6 +3630,104 @@ img, video, iframe {
                 document.addEventListener('DOMContentLoaded', initNavbar);
             } else {
                 initNavbar();
+            }
+        })();
+    </script>
+    <script>
+        (function () {
+            function initAcademicsPoliciesMenu() {
+                const navbar = document.querySelector('.contemporary-navbar');
+                const dropdown = document.getElementById('apMegaDropdown');
+                const triggers = document.querySelectorAll('.contemporary-quick-nav .nav-item[data-ap-target]');
+                const panels = document.querySelectorAll('#apMegaDropdown .ap-mega-panel[data-ap-panel]');
+                let closeTimer = null;
+                let activeTarget = null;
+
+                function openPanel(target) {
+                    if (!navbar || !dropdown) return;
+                    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+                    activeTarget = target;
+                    navbar.classList.add('ap-mega-open');
+                    dropdown.classList.add('is-open');
+                    triggers.forEach(item => {
+                        const match = item.getAttribute('data-ap-target') === target;
+                        item.classList.toggle('ap-active', match);
+                        const a = item.querySelector('.ap-nav-trigger');
+                        if (a) a.setAttribute('aria-expanded', match ? 'true' : 'false');
+                    });
+                    panels.forEach(p => p.classList.toggle('is-active', p.getAttribute('data-ap-panel') === target));
+                }
+
+                function scheduleClose() {
+                    if (closeTimer) clearTimeout(closeTimer);
+                    closeTimer = setTimeout(closeAll, 140);
+                }
+
+                function closeAll() {
+                    if (!navbar || !dropdown) return;
+                    activeTarget = null;
+                    navbar.classList.remove('ap-mega-open');
+                    dropdown.classList.remove('is-open');
+                    triggers.forEach(item => {
+                        item.classList.remove('ap-active');
+                        const a = item.querySelector('.ap-nav-trigger');
+                        if (a) a.setAttribute('aria-expanded', 'false');
+                    });
+                    panels.forEach(p => p.classList.remove('is-active'));
+                }
+
+                triggers.forEach(item => {
+                    const target = item.getAttribute('data-ap-target');
+                    const link = item.querySelector('.ap-nav-trigger');
+                    item.addEventListener('mouseenter', function () {
+                        if (window.innerWidth >= 1200) openPanel(target);
+                    });
+                    item.addEventListener('mouseleave', function () {
+                        if (window.innerWidth >= 1200) scheduleClose();
+                    });
+                    if (link) {
+                        link.addEventListener('focus', function () { openPanel(target); });
+                        link.addEventListener('click', function (e) {
+                            if (window.innerWidth >= 1200 && !window.matchMedia('(hover: hover)').matches) {
+                                if (activeTarget !== target) {
+                                    e.preventDefault();
+                                    openPanel(target);
+                                }
+                            }
+                        });
+                    }
+                });
+
+                if (dropdown) {
+                    dropdown.addEventListener('mouseenter', function () {
+                        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+                    });
+                    dropdown.addEventListener('mouseleave', function () {
+                        if (window.innerWidth >= 1200) scheduleClose();
+                    });
+                }
+
+                document.addEventListener('click', function (e) {
+                    if (navbar && !navbar.contains(e.target)) closeAll();
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') closeAll();
+                });
+
+                document.querySelectorAll('.ap-mobile-acc-btn').forEach(btn => {
+                    btn.addEventListener('click', function () {
+                        const expanded = btn.getAttribute('aria-expanded') === 'true';
+                        btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+                        const body = btn.nextElementSibling;
+                        if (body) body.classList.toggle('is-open', !expanded);
+                    });
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initAcademicsPoliciesMenu);
+            } else {
+                initAcademicsPoliciesMenu();
             }
         })();
     </script>
