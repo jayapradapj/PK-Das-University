@@ -1037,16 +1037,20 @@
         }
 
         .event-template-card {
-            border: none;
-            background: transparent;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
             text-decoration: none;
             display: block;
-            transition: transform 0.3s ease;
-            height: auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
         }
 
         .event-template-card:hover {
             transform: translateY(-4px);
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
         }
 
         .event-template-img {
@@ -2736,7 +2740,8 @@
     <nav class="navbar navbar-expand-lg contemporary-navbar fixed-top">
         <div class="container d-flex align-items-center justify-content-between">
             <a class="navbar-brand contemporary-brand py-0 me-2 me-lg-4" href="index.html">
-                <img src="https://pkdasuniversity.ac.in/assets/images/home/pk-das-logo-white.png" alt="P K DAS University"
+                <img src="https://pkdasuniversity.ac.in/assets/images/home/pk-das-logo-white.png"
+                    onerror="this.onerror=null;this.src='img/logo.png';" alt="P K DAS University"
                     class="contemporary-logo logo-white">
                 <img src="img/logo.png" alt="P K DAS University" class="contemporary-logo logo-color">
             </a>
@@ -2756,11 +2761,11 @@
                         Academics <i class="bi bi-chevron-down ap-chevron"></i>
                     </a>
                 </li>
-<!--                 <li class="nav-item" data-ap-target="policies">
+                <li class="nav-item" data-ap-target="policies">
                     <a class="nav-link ap-nav-trigger" href="policies/academic.html" aria-expanded="false" aria-controls="ap-panel-policies">
                         Policies <i class="bi bi-chevron-down ap-chevron"></i>
                     </a>
-                </li> -->
+                </li> 
                 <li class="nav-item" data-ap-target="administration">
                     <a class="nav-link ap-nav-trigger" href="#leadership" aria-expanded="false" aria-controls="ap-panel-administration">
                         Administration <i class="bi bi-chevron-down ap-chevron"></i>
@@ -2844,27 +2849,26 @@
                             <div class="mega-links-wrap">
                                 <a href="Assets/Documents/Curriculum Framework for UG programme (1).pdf" class="mega-menu-link">Curriculum Frameworks For UG Programs</a>
                                 <a href="Assets/Documents/PKDDU Curriculum Framework as per NEP.pdf" class="mega-menu-link">PKDDU Curriculum Framework as Per NEP</a>
-                                <a href="under-construction.html" class="mega-menu-link" target="_blank">Syllabus</a>
-                                <a href="under-construction.html" class="mega-menu-link" target="_blank">Academic Calendar</a>
+                                <a href="Assets/Documents/Academic Calendar Jul-Dec 2026 10.08.2026.pdf" class="mega-menu-link" target="_blank">Academic Calendar</a>
                                 <a href="Assets/Documents/PK Das University Service Rules 20.11.2026.pdf" class="mega-menu-link" target="_blank" rel="noopener noreferrer">Service Rules</a>
                             </div>
                         </div>
 
                         <div class="mega-col">
                             <div class="mega-col-title">
-                                <span>UGC &amp; REGULATORY DOCUMENTS</span>
-                                <i class="bi bi-file-earmark-text-fill"></i>
+                                <span>ACADEMIC &amp; EXAMINATION GOVERNANCE</span>
+                                <i class="bi bi-building-gear"></i>
                             </div>
                             <div class="mega-links-wrap">
-                                <a href="Assets/Documents/UGC Notification_PK Das Deemed to be University.pdf" class="mega-menu-link" target="_blank">UGC Notifications</a>
-                                <a href="Assets/Documents/UGC Gazette-6th June 2026.pdf" class="mega-menu-link" target="_blank">UGC Gazette Notifications</a>
-                                <a href="Assets/Documents/Final MOA-PKDDU.pdf" class="mega-menu-link" target="_blank">Memorandum of Agreement (MoA)</a>
+                                <a href="administration/controller-of-examinations.html" class="mega-menu-link">Controller of Examinations</a>
+                                <a href="administration/heads-of-departments.html" class="mega-menu-link">Heads of Departments</a>
                             </div>
                         </div>
                     </div>
                 </div>
 
-<!--                 <div class="ap-mega-panel" id="ap-panel-policies" data-ap-panel="policies">
+
+             <div class="ap-mega-panel" id="ap-panel-policies" data-ap-panel="policies">
                     <div class="ap-grid-2">
                         <div class="mega-col">
                             <div class="mega-col-title">
@@ -2875,6 +2879,7 @@
                                 <a href="under-construction.html" class="mega-menu-link" target="_blank">Academic Policies</a>
                                 <a href="under-construction.html" class="mega-menu-link" target="_blank">Student Welfare Policies</a>
                                 <a href="under-construction.html" class="mega-menu-link" target="_blank">Faculty &amp; Staff Policies</a>
+                                <a href="under-construction.html" class="mega-menu-link" target="_blank">Anti Ragging Policies</a> 
                             </div>
                         </div>
 
@@ -2886,11 +2891,10 @@
                             <div class="mega-links-wrap">
                                 <a href="under-construction.html" class="mega-menu-link" target="_blank">Research Policies</a>
                                 <a href="under-construction.html" class="mega-menu-link" target="_blank">Administration Policies</a>
-                                <a href="under-construction.html" class="mega-menu-link" target="_blank">Quality Assurance Policies</a>
                             </div>
                         </div>
                     </div>
-                </div> -->
+                </div> 
 
                 <div class="ap-mega-panel" id="ap-panel-administration" data-ap-panel="administration">
                     <div class="ap-grid-2">
@@ -2907,15 +2911,15 @@
                                 <a href="administration/registrar.html" class="mega-menu-link">Registrar</a>
                             </div>
                         </div>
-
                         <div class="mega-col">
                             <div class="mega-col-title">
-                                <span>ACADEMIC &amp; EXAMINATION GOVERNANCE</span>
-                                <i class="bi bi-building-gear"></i>
+                                <span>UGC &amp; REGULATORY DOCUMENTS</span>
+                                <i class="bi bi-file-earmark-text-fill"></i>
                             </div>
                             <div class="mega-links-wrap">
-                                <a href="administration/controller-of-examinations.html" class="mega-menu-link">Controller of Examinations</a>
-                                <a href="administration/heads-of-departments.html" class="mega-menu-link">Heads of Departments</a>
+                                <a href="Assets/Documents/UGC Notification_PK Das Deemed to be University.pdf" class="mega-menu-link" target="_blank">UGC Notifications</a>
+                                <a href="Assets/Documents/UGC Gazette-6th June 2026.pdf" class="mega-menu-link" target="_blank">UGC Gazette Notifications</a>
+                                <a href="Assets/Documents/Final MOA-PKDDU.pdf" class="mega-menu-link" target="_blank">Memorandum of Agreement (MoA)</a>
                             </div>
                         </div>
                     </div>
@@ -3062,6 +3066,7 @@
                                 <a href="Assets/Documents/Final MOA-PKDDU.pdf" class="mega-menu-link">Memorandum of Agreement (MoA)</a>
                                 <a href="Assets/Documents/UGC Gazette-6th June 2026.pdf" class="mega-menu-link">UGC Gazette Notifications</a>
                                 <a href="Assets/Documents/PK Das University Service Rules 20.11.2026.pdf" class="mega-menu-link" target="_blank" rel="noopener noreferrer">Service Rules</a>
+                                <a href="Assets/Documents/Academic Calendar Jul-Dec 2026 10.08.2026.pdf" class="mega-menu-link" target="_blank" rel="noopener noreferrer">Academic Calendar</a>
                             </div>
                         </div>
                     </div>
@@ -3082,6 +3087,18 @@
                             </div>
                         </div>
                     </div> -->
+
+                    <div class="col-md-6">
+                        <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
+                            <span><i class="bi bi-journal-text me-2" style="color: var(--nav-secondary);"></i>RESEARCH</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div class="ap-mobile-acc-body">
+                            <div class="mega-links-wrap">
+                                <a href="Assets/Documents/PK DDU- Ph.d Regulations  .pdf" class="mega-menu-link" target="_blank" rel="noopener noreferrer">Ph.D Regulations</a>
+                            </div>
+                        </div>
+                    </div>
 
                     <div class="col-md-12">
                         <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
@@ -3253,7 +3270,7 @@
             </div>
             <div class="school-categories">
                 <div class="image-wrapper aos-init aos-animate" data-aos="fade-up">
-                    <img src="https://images.unsplash.com/photo-1597733336794-12d05021d510?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
                         alt="School of Engineering and Technology">
                     <div class="overlay-content">
                         <h2>School of Engineering and Technology</h2>
@@ -3262,7 +3279,7 @@
                     </div>
                 </div>
                 <div class="image-wrapper aos-init aos-animate" data-aos="fade-up" data-aos-delay="300">
-                    <img src="https://images.unsplash.com/photo-1576319155264-99536e0be1ee?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    <img src="https://images.unsplash.com/photo-1559000357-f6b52ddfbe37?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
                         alt="School of Health Sciences">
                     <div class="overlay-content">
                         <h2>School of Health Sciences</h2>
@@ -3271,7 +3288,7 @@
                     </div>
                 </div>
                 <div class="image-wrapper aos-init aos-animate" data-aos="fade-up" data-aos-delay="300">
-                    <img src="https://plus.unsplash.com/premium_photo-1697730399235-bcca956cc6d7?q=80&w=1025&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    <img src="https://plus.unsplash.com/premium_photo-1691031428855-894fb0e98c69?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
                         alt="School of Health Sciences">
                     <div class="overlay-content">
                         <h2> School of Social Sciences</h2>
@@ -3283,223 +3300,700 @@
         </div>
     </section>
 
-    <section class="events-carousel-section position-relative overflow-hidden" id="events">
-        <div class="container position-relative" style="z-index: 2;">
+<section class="pb-5 events-carousel-section" id="events">
+    <div class="container py-4">
 
-            <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-4">
-                <div>
-                    <h2 class="display-6 fw-bold mb-0" style="color: #111827;">Events & News</h2>
-                </div>
-                <div class="d-flex align-items-center gap-2">
-                    <button class="carousel-control-btn" id="prevEventBtn" type="button" aria-label="Scroll Left">
-                        <i class="bi bi-chevron-left fs-5"></i>
-                    </button>
-                    <button class="carousel-control-btn" id="nextEventBtn" type="button" aria-label="Scroll Right">
-                        <i class="bi bi-chevron-right fs-5"></i>
-                    </button>
-                </div>
+        <!-- Section Header with Navigation Controls -->
+        <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-4">
+            <div>
+                <span class="badge text-uppercase mb-2 px-3 py-2" style="background-color: rgba(245, 130, 32, 0.14); color: #F58220; letter-spacing: 0.7px;">
+                    </i> Campus Hightlights
+                </span>
+                <h2 class="display-6 fw-bold mb-0" style="color: var(--primary);"> Events & News</h2>
             </div>
+            <div class="d-flex align-items-center gap-2">
+                <button class="carousel-control-btn" id="prevEventBtn" type="button" aria-label="Scroll Left">
+                    <i class="bi bi-chevron-left fs-5"></i>
+                </button>
+                <button class="carousel-control-btn" id="nextEventBtn" type="button" aria-label="Scroll Right">
+                    <i class="bi bi-chevron-right fs-5"></i>
+                </button>
+            </div>
+        </div>
 
-            <div class="events-scroll-container" id="eventsScrollDeck">
+        <!-- Mouse Drag & Scrollable Cards Deck Container -->
+        <div class="events-scroll-container" id="eventsScrollDeck">
+                            <!-- Card 1: Mou Signing 2026 -->
                 <div class="event-scroll-item">
-                    <a href="https://pkdasuniversity.ac.in/events/pk-das-deemed-to-be-university-featured-in-the-times-of-india" target="_blank" rel="noopener noreferrer" class="event-template-card">
+                    <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <div class="event-badge-date">
-                                <div class="day">29</div>
-                                <div class="month">OCT</div>
+                            <!-- <div class="event-badge-date">
+                            <div class="day">24</div>
+                            <div class="month">SEP</div>
+                        </div> -->
+                            <img src="https://pkdasuniversity.ac.in/appdata/events/19/BI-Vision_(2).jpeg" alt="LIVING THE LEGACY" loading="lazy"
+                                draggable="false">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge rounded-pill px-3 py-2"
+                                    style="background: rgba(32, 38, 87, 0.15); color: #202657; font-weight: 600;">Events</span>
+
+                                <small class="text-muted"><i class="bi bi-clock me-1 text-primary"></i> 07-12-2026</small>
+
                             </div>
-                            <img src="https://pkdasuniversity.ac.in/appdata/events/14/News.png" alt="LIVING THE LEGACY" loading="lazy" draggable="false">
+                            <h5 class="fw-bold mb-3"
+                                style="color: var(--primary); font-size: 1.15rem; line-height: 1.4;">
+                                BIOVISION AI SUMMIT 2026 & AWARD CEREMONY                            </h5>
+                            <p class="text-muted small mb-4 flex-grow-1" style="text-align: justify;">
+                                PK Das Institute of Social Sciences, Health Sciences and Technology (Deemed to be University – Distinct Category) and School of Life Sciences, Nehru Arts and Science College (Autonomous), Coimbatore, Tamil Nadu, successfully organised BIOVISION AI SUMMIT 2026 &amp; AWARD CEREMONYSummit Theme:"Life...                            </p>
+                            <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
+                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
+                                Memorial Auditorium</small> -->
+                                <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
+                                    style="background: var(--primary);"
+                                    href="https://pkdasuniversity.ac.in/events/biovision-ai-summit-2026-award-ceremony" target="_blank">
+                                    View Details <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
                         </div>
-                        <div class="event-card-body">
-                            <h3 class="event-card-title">P K DAS Deemed-to-be University Featured in The Times of India</h3>
-                            <p class="event-card-excerpt">P K DAS Deemed-to-be University, Nehru Group of Institutions, was featured in The Times of India, Coimbatore edition, highlighting the university&#x27;s formal launch and inaugural conclave.</p>
-                        </div>
-                    </a>
+                    </div>
                 </div>
+                            <!-- Card 1: Mou Signing 2026 -->
                 <div class="event-scroll-item">
-                    <a href="https://pkdasuniversity.ac.in/events/edu-icons-award" target="_blank" rel="noopener noreferrer" class="event-template-card">
+                    <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <div class="event-badge-date">
-                                <div class="day">29</div>
-                                <div class="month">JUL</div>
+                            <!-- <div class="event-badge-date">
+                            <div class="day">24</div>
+                            <div class="month">SEP</div>
+                        </div> -->
+                            <img src="https://pkdasuniversity.ac.in/appdata/events/18/AI-Driven-Rural-Healthcare_(7).jpeg" alt="LIVING THE LEGACY" loading="lazy"
+                                draggable="false">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge rounded-pill px-3 py-2"
+                                    style="background: rgba(32, 38, 87, 0.15); color: #202657; font-weight: 600;">Events</span>
+
+                                <small class="text-muted"><i class="bi bi-clock me-1 text-primary"></i> 19-11-2026</small>
+
                             </div>
-                            <img src="https://pkdasuniversity.ac.in/appdata/events/1/edu-icons.png" alt="LIVING THE LEGACY" loading="lazy" draggable="false">
+                            <h5 class="fw-bold mb-3"
+                                style="color: var(--primary); font-size: 1.15rem; line-height: 1.4;">
+                                AI-Driven Digital Innovation For Rural Healthcare                            </h5>
+                            <p class="text-muted small mb-4 flex-grow-1" style="text-align: justify;">
+                                P K Das Institute of Social Sciences, Health Sciences and Technology, in association with Nehru Institute of Technology (Autonomous), successfully hosted TECHNOLOGY CONCLAVE 2026 – “AI-Driven Digital Innovation for Rural Healthcare” on 19th November 2026 at Nethaji Hall, Nehru Gardens, Coimbat...                            </p>
+                            <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
+                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
+                                Memorial Auditorium</small> -->
+                                <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
+                                    style="background: var(--primary);"
+                                    href="https://pkdasuniversity.ac.in/events/ai-driven-digital-innovation-for-rural-healthcare" target="_blank">
+                                    View Details <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
                         </div>
-                        <div class="event-card-body">
-                            <h3 class="event-card-title">EDU ICONS Award</h3>
-                            <p class="event-card-excerpt">Honouring visionary academic leadership and institutional excellence in higher education at the prestigious EDU ICONS Award ceremony.</p>
-                        </div>
-                    </a>
+                    </div>
                 </div>
+                            <!-- Card 1: Mou Signing 2026 -->
                 <div class="event-scroll-item">
-                    <a href="https://pkdasuniversity.ac.in/events/national-aerospace-defence-startup-summit-2026" target="_blank" rel="noopener noreferrer" class="event-template-card">
+                    <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <div class="event-badge-date">
-                                <div class="day">27</div>
-                                <div class="month">OCT</div>
+                            <!-- <div class="event-badge-date">
+                            <div class="day">24</div>
+                            <div class="month">SEP</div>
+                        </div> -->
+                            <img src="https://pkdasuniversity.ac.in/appdata/events/17/AI-Fusion_(5).jpeg" alt="LIVING THE LEGACY" loading="lazy"
+                                draggable="false">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge rounded-pill px-3 py-2"
+                                    style="background: rgba(32, 38, 87, 0.15); color: #202657; font-weight: 600;">Events</span>
+
+                                <small class="text-muted"><i class="bi bi-clock me-1 text-primary"></i> 18-11-2026</small>
+
                             </div>
-                            <img src="https://pkdasuniversity.ac.in/appdata/events/10/National-Aerospace_(2).jpeg" alt="LIVING THE LEGACY" loading="lazy" draggable="false">
+                            <h5 class="fw-bold mb-3"
+                                style="color: var(--primary); font-size: 1.15rem; line-height: 1.4;">
+                                AI FUTURE VISION TECHNOLOGY & INDUSTRY CONCLAVE                            </h5>
+                            <p class="text-muted small mb-4 flex-grow-1" style="text-align: justify;">
+                                P K Das Institute of Social Sciences, Health Sciences and Technology, in association with Nehru Institute of Engineering and Technology (Autonomous), successfully hosted the AI Future Vision – Technology &amp; Industry Conclave 2026 on 18th November 2026 at Nethaji Hall, Coimbatore.Themed “From ...                            </p>
+                            <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
+                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
+                                Memorial Auditorium</small> -->
+                                <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
+                                    style="background: var(--primary);"
+                                    href="https://pkdasuniversity.ac.in/events/ai-future-vision-technology-industry-conclave" target="_blank">
+                                    View Details <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
                         </div>
-                        <div class="event-card-body">
-                            <h3 class="event-card-title">NATIONAL AEROSPACE & DEFENCE STARTUP SUMMIT 2026</h3>
-                            <p class="event-card-excerpt">Bringing together aerospace pioneers, defence innovators, and emerging startups to advance indigenous aviation and drone technology.</p>
-                        </div>
-                    </a>
+                    </div>
                 </div>
+                            <!-- Card 1: Mou Signing 2026 -->
                 <div class="event-scroll-item">
-                    <a href="https://pkdasuniversity.ac.in/events/edtech-conclave-award-ceremony-2026" target="_blank" rel="noopener noreferrer" class="event-template-card">
+                    <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <div class="event-badge-date">
-                                <div class="day">26</div>
-                                <div class="month">OCT</div>
+                            <!-- <div class="event-badge-date">
+                            <div class="day">24</div>
+                            <div class="month">SEP</div>
+                        </div> -->
+                            <img src="https://pkdasuniversity.ac.in/appdata/events/16/INDUSTRY_DRIVEN_SUMMIT_(1).jpeg" alt="LIVING THE LEGACY" loading="lazy"
+                                draggable="false">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge rounded-pill px-3 py-2"
+                                    style="background: rgba(32, 38, 87, 0.15); color: #202657; font-weight: 600;">Events</span>
+
+                                <small class="text-muted"><i class="bi bi-clock me-1 text-primary"></i> 13-11-2026</small>
+
                             </div>
-                            <img src="https://pkdasuniversity.ac.in/appdata/events/5/EDTECH-CONCLAVE-2026-3.jpg" alt="LIVING THE LEGACY" loading="lazy" draggable="false">
+                            <h5 class="fw-bold mb-3"
+                                style="color: var(--primary); font-size: 1.15rem; line-height: 1.4;">
+                                INDUSTRY DRIVEN SUMMIT ON FRONTIERS OF AI (EXPLORING AGENTIC AI)                            </h5>
+                            <p class="text-muted small mb-4 flex-grow-1" style="text-align: justify;">
+                                PK Das Deemed-to-be University, in association with Nehru Institute of Engineering and Technology (Autonomous), successfully hosted an Industry Driven Summit on “Frontiers of AI – Exploring Agentic AI” on 13th November 2026 at Nethaji Hall, Nehru Gardens, T. M. Palayam, Coimbatore.The summit b...                            </p>
+                            <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
+                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
+                                Memorial Auditorium</small> -->
+                                <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
+                                    style="background: var(--primary);"
+                                    href="https://pkdasuniversity.ac.in/events/industry-driven-summit-on-frontiers-of-ai-exploring-agentic-ai" target="_blank">
+                                    View Details <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
                         </div>
-                        <div class="event-card-body">
-                            <h3 class="event-card-title">EDTECH CONCLAVE & AWARD CEREMONY 2026</h3>
-                            <p class="event-card-excerpt">Celebrating digital transformation in education, smart learning ecosystems, and academic innovation at the EdTech Conclave &amp; Award Ceremony 2026.</p>
-                        </div>
-                    </a>
+                    </div>
                 </div>
+                            <!-- Card 1: Mou Signing 2026 -->
                 <div class="event-scroll-item">
-                    <a href="https://pkdasuniversity.ac.in/events/a-new-milestone-in-engineering-education" target="_blank" rel="noopener noreferrer" class="event-template-card">
+                    <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <div class="event-badge-date">
-                                <div class="day">26</div>
-                                <div class="month">JUL</div>
+                            <!-- <div class="event-badge-date">
+                            <div class="day">24</div>
+                            <div class="month">SEP</div>
+                        </div> -->
+                            <img src="https://pkdasuniversity.ac.in/appdata/events/14/News.png" alt="LIVING THE LEGACY" loading="lazy"
+                                draggable="false">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge rounded-pill px-3 py-2"
+                                    style="background: rgba(32, 38, 87, 0.15); color: #202657; font-weight: 600;">Events</span>
+
+                                <small class="text-muted"><i class="bi bi-clock me-1 text-primary"></i> 29-10-2026</small>
+
                             </div>
-                            <img src="https://pkdasuniversity.ac.in/appdata/events/4/pk-das-event14.jpeg" alt="LIVING THE LEGACY" loading="lazy" draggable="false">
+                            <h5 class="fw-bold mb-3"
+                                style="color: var(--primary); font-size: 1.15rem; line-height: 1.4;">
+                                PK Das Deemed-to-be University Featured in The Times of India                            </h5>
+                            <p class="text-muted small mb-4 flex-grow-1" style="text-align: justify;">
+                                PK Das Deemed-to-be University, Nehru Group of Institutions, was featured in *The Times of India*, Coimbatore edition, on October 29, 2026. The article highlights the university’s formal launch, the arrival of its first batch of students, and its inaugural conclave, marking the beginning of an exc...                            </p>
+                            <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
+                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
+                                Memorial Auditorium</small> -->
+                                <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
+                                    style="background: var(--primary);"
+                                    href="https://pkdasuniversity.ac.in/events/pk-das-deemed-to-be-university-featured-in-the-times-of-india" target="_blank">
+                                    View Details <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
                         </div>
-                        <div class="event-card-body">
-                            <h3 class="event-card-title">A New Milestone in Engineering Education!</h3>
-                            <p class="event-card-excerpt">Marking a landmark step in multidisciplinary engineering education, research infrastructure, and industry-aligned academic programmes.</p>
-                        </div>
-                    </a>
+                    </div>
                 </div>
+                            <!-- Card 1: Mou Signing 2026 -->
                 <div class="event-scroll-item">
-                    <a href="https://pkdasuniversity.ac.in/events/first-governing-council-meeting" target="_blank" rel="noopener noreferrer" class="event-template-card">
+                    <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <div class="event-badge-date">
-                                <div class="day">25</div>
-                                <div class="month">JUL</div>
+                            <!-- <div class="event-badge-date">
+                            <div class="day">24</div>
+                            <div class="month">SEP</div>
+                        </div> -->
+                            <img src="https://pkdasuniversity.ac.in/appdata/events/10/National-Aerospace_(2).jpeg" alt="LIVING THE LEGACY" loading="lazy"
+                                draggable="false">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge rounded-pill px-3 py-2"
+                                    style="background: rgba(32, 38, 87, 0.15); color: #202657; font-weight: 600;">Events</span>
+
+                                <small class="text-muted"><i class="bi bi-clock me-1 text-primary"></i> 27-10-2026</small>
+
                             </div>
-                            <img src="https://pkdasuniversity.ac.in/appdata/events/2/pk-das-event6.jpeg" alt="LIVING THE LEGACY" loading="lazy" draggable="false">
+                            <h5 class="fw-bold mb-3"
+                                style="color: var(--primary); font-size: 1.15rem; line-height: 1.4;">
+                                 NATIONAL AEROSPACE & DEFENCE STARTUP SUMMIT 2026                            </h5>
+                            <p class="text-muted small mb-4 flex-grow-1" style="text-align: justify;">
+                                P K Das Deemed-to-be University, in association with the Institute of Aeronautics, Astronautics and Aviation (IAAA) and StartupTN, Government of Tamil Nadu, successfully hosted the National Aerospace &amp; Defence Startup Summit 2026 on 27th October 2026 at Nethaji Hall, Nehru Gardens, Coimbatore. T...                            </p>
+                            <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
+                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
+                                Memorial Auditorium</small> -->
+                                <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
+                                    style="background: var(--primary);"
+                                    href="https://pkdasuniversity.ac.in/events/national-aerospace-defence-startup-summit-2026" target="_blank">
+                                    View Details <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
                         </div>
-                        <div class="event-card-body">
-                            <h3 class="event-card-title">First Governing Council Meeting</h3>
-                            <p class="event-card-excerpt">The inaugural Governing Council Meeting charted strategic academic governance, quality benchmarks, and global research collaborations.</p>
-                        </div>
-                    </a>
+                    </div>
                 </div>
+                            <!-- Card 1: Mou Signing 2026 -->
                 <div class="event-scroll-item">
-                    <a href="https://pkdasuniversity.ac.in/events/national-aerospace-defence-startup-summit-2026-1" target="_blank" rel="noopener noreferrer" class="event-template-card">
+                    <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <div class="event-badge-date">
-                                <div class="day">24</div>
-                                <div class="month">OCT</div>
+                            <!-- <div class="event-badge-date">
+                            <div class="day">24</div>
+                            <div class="month">SEP</div>
+                        </div> -->
+                            <img src="https://pkdasuniversity.ac.in/appdata/events/5/EDTECH-CONCLAVE-2026-3.jpg" alt="LIVING THE LEGACY" loading="lazy"
+                                draggable="false">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge rounded-pill px-3 py-2"
+                                    style="background: rgba(32, 38, 87, 0.15); color: #202657; font-weight: 600;">Events</span>
+
+                                <small class="text-muted"><i class="bi bi-clock me-1 text-primary"></i> 26-10-2026</small>
+
                             </div>
-                            <img src="https://pkdasuniversity.ac.in/appdata/events/12/Aerospace-defence-summit_(4).jpeg" alt="LIVING THE LEGACY" loading="lazy" draggable="false">
+                            <h5 class="fw-bold mb-3"
+                                style="color: var(--primary); font-size: 1.15rem; line-height: 1.4;">
+                                EDTECH CONCLAVE & AWARD CEREMONY 2026                            </h5>
+                            <p class="text-muted small mb-4 flex-grow-1" style="text-align: justify;">
+                                P K Das Deemed-to-be University successfully hosted the EDTECH CONCLAVE &amp; AWARD CEREMONY 2026 at Nethaji Hall, bringing together distinguished academicians, education leaders, industry professionals, and institutional representatives to celebrate academic excellence and explore the evolving land...                            </p>
+                            <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
+                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
+                                Memorial Auditorium</small> -->
+                                <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
+                                    style="background: var(--primary);"
+                                    href="https://pkdasuniversity.ac.in/events/edtech-conclave-award-ceremony-2026" target="_blank">
+                                    View Details <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
                         </div>
-                        <div class="event-card-body">
-                            <h3 class="event-card-title">NATIONAL AEROSPACE & DEFENCE STARTUP SUMMIT – 2026</h3>
-                            <p class="event-card-excerpt">Industry leaders, defence experts, and university researchers converged at the National Aerospace &amp; Defence Startup Summit 2026.</p>
-                        </div>
-                    </a>
+                    </div>
                 </div>
+                            <!-- Card 1: Mou Signing 2026 -->
                 <div class="event-scroll-item">
-                    <a href="https://pkdasuniversity.ac.in/events/the-mou-signing-ceremony" target="_blank" rel="noopener noreferrer" class="event-template-card">
+                    <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <div class="event-badge-date">
-                                <div class="day">24</div>
-                                <div class="month">SEP</div>
+                            <!-- <div class="event-badge-date">
+                            <div class="day">24</div>
+                            <div class="month">SEP</div>
+                        </div> -->
+                            <img src="https://pkdasuniversity.ac.in/appdata/events/12/Aerospace-defence-summit_(4).jpeg" alt="LIVING THE LEGACY" loading="lazy"
+                                draggable="false">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge rounded-pill px-3 py-2"
+                                    style="background: rgba(32, 38, 87, 0.15); color: #202657; font-weight: 600;">Events</span>
+
+                                <small class="text-muted"><i class="bi bi-clock me-1 text-primary"></i> 24-10-2026</small>
+
                             </div>
-                            <img src="https://pkdasuniversity.ac.in/appdata/events/9/MOU_(14).jpeg" alt="LIVING THE LEGACY" loading="lazy" draggable="false">
+                            <h5 class="fw-bold mb-3"
+                                style="color: var(--primary); font-size: 1.15rem; line-height: 1.4;">
+                                NATIONAL AEROSPACE & DEFENCE STARTUP SUMMIT – 2026                             </h5>
+                            <p class="text-muted small mb-4 flex-grow-1" style="text-align: justify;">
+                                NATIONAL AEROSPACE &amp; DEFENCE STARTUP SUMMIT – 2026&nbsp;Curtain Raiser Ceremony | 24 October 2026 | Le Méridien, Coimbatore&nbsp;A landmark initiative to advance India’s Aerospace &amp; Defence innovation in the esteemed presence of Padma Shri Dr. Mylswamy Annadurai, Former Director, ISRO U...                            </p>
+                            <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
+                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
+                                Memorial Auditorium</small> -->
+                                <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
+                                    style="background: var(--primary);"
+                                    href="https://pkdasuniversity.ac.in/events/national-aerospace-defence-startup-summit-2026-1" target="_blank">
+                                    View Details <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
                         </div>
-                        <div class="event-card-body">
-                            <h3 class="event-card-title">The MOU Signing Ceremony</h3>
-                            <p class="event-card-excerpt">Strengthening industry-academia partnerships and collaborative research opportunities through formal Memorandum of Understanding signings.</p>
-                        </div>
-                    </a>
+                    </div>
                 </div>
+                            <!-- Card 1: Mou Signing 2026 -->
                 <div class="event-scroll-item">
-                    <a href="https://pkdasuniversity.ac.in/events/international-collaboration-forum-with-hong-kong-metropolitan-university" target="_blank" rel="noopener noreferrer" class="event-template-card">
+                    <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <div class="event-badge-date">
-                                <div class="day">23</div>
-                                <div class="month">OCT</div>
+                            <!-- <div class="event-badge-date">
+                            <div class="day">24</div>
+                            <div class="month">SEP</div>
+                        </div> -->
+                            <img src="https://pkdasuniversity.ac.in/appdata/events/13/Hong-kong-event_(1).jpeg" alt="LIVING THE LEGACY" loading="lazy"
+                                draggable="false">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge rounded-pill px-3 py-2"
+                                    style="background: rgba(32, 38, 87, 0.15); color: #202657; font-weight: 600;">Events</span>
+
+                                <small class="text-muted"><i class="bi bi-clock me-1 text-primary"></i> 23-10-2026</small>
+
                             </div>
-                            <img src="https://pkdasuniversity.ac.in/appdata/events/13/Hong-kong-event_(1).jpeg" alt="LIVING THE LEGACY" loading="lazy" draggable="false">
+                            <h5 class="fw-bold mb-3"
+                                style="color: var(--primary); font-size: 1.15rem; line-height: 1.4;">
+                                International Collaboration Forum with Hong Kong Metropolitan University                            </h5>
+                            <p class="text-muted small mb-4 flex-grow-1" style="text-align: justify;">
+                                P.K.DAS Deemed to be University, Promoted by Nehru Group of Institutions  is now strengthening its Global Academic Partnerships! P. K. Das Institute of Social Sciences, Health Sciences and Technology, Deemed to be University, is proud to collaborate withHong Kong Metropolitan University through an...                            </p>
+                            <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
+                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
+                                Memorial Auditorium</small> -->
+                                <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
+                                    style="background: var(--primary);"
+                                    href="https://pkdasuniversity.ac.in/events/international-collaboration-forum-with-hong-kong-metropolitan-university" target="_blank">
+                                    View Details <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
                         </div>
-                        <div class="event-card-body">
-                            <h3 class="event-card-title">International Collaboration Forum with Hong Kong Metropolitan University</h3>
-                            <p class="event-card-excerpt">Fostering global academic exchange, joint research initiatives, and student mobility with Hong Kong Metropolitan University.</p>
-                        </div>
-                    </a>
+                    </div>
                 </div>
+                            <!-- Card 1: Mou Signing 2026 -->
                 <div class="event-scroll-item">
-                    <a href="https://pkdasuniversity.ac.in/events/ignite-2026-freshers-day" target="_blank" rel="noopener noreferrer" class="event-template-card">
+                    <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <div class="event-badge-date">
-                                <div class="day">17</div>
-                                <div class="month">SEP</div>
+                            <!-- <div class="event-badge-date">
+                            <div class="day">24</div>
+                            <div class="month">SEP</div>
+                        </div> -->
+                            <img src="https://pkdasuniversity.ac.in/appdata/events/11/Medignite_(2).jpeg" alt="LIVING THE LEGACY" loading="lazy"
+                                draggable="false">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge rounded-pill px-3 py-2"
+                                    style="background: rgba(32, 38, 87, 0.15); color: #202657; font-weight: 600;">Events</span>
+
+                                <small class="text-muted"><i class="bi bi-clock me-1 text-primary"></i> 12-10-2026</small>
+
                             </div>
-                            <img src="https://pkdasuniversity.ac.in/appdata/events/6/P_k-Das-event7.jpeg" alt="LIVING THE LEGACY" loading="lazy" draggable="false">
+                            <h5 class="fw-bold mb-3"
+                                style="color: var(--primary); font-size: 1.15rem; line-height: 1.4;">
+                                MEDIGNITE 2026 – FRESHERS’ DAY CELEBRATION                            </h5>
+                            <p class="text-muted small mb-4 flex-grow-1" style="text-align: justify;">
+                                A New Beginning. A Promising Future. A Milestone in Healthcare Education.P K Das Institute of Social Sciences, Health Sciences and Technology – Deemed to be University (Distinct Category), proudly celebrates MEDIGNITE 2026, welcoming the first batch and marking the beginning of an exciting academi...                            </p>
+                            <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
+                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
+                                Memorial Auditorium</small> -->
+                                <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
+                                    style="background: var(--primary);"
+                                    href="https://pkdasuniversity.ac.in/events/medignite-2026-freshers-day-celebration" target="_blank">
+                                    View Details <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
                         </div>
-                        <div class="event-card-body">
-                            <h3 class="event-card-title">IGNITE 2026 — Freshers’ Day</h3>
-                            <p class="event-card-excerpt">Welcoming the inaugural cohort of students to P K DAS Deemed to be University with vibrant cultural and orientation festivities.</p>
-                        </div>
-                    </a>
+                    </div>
                 </div>
+                            <!-- Card 1: Mou Signing 2026 -->
                 <div class="event-scroll-item">
-                    <a href="https://pkdasuniversity.ac.in/events/medignite-2026-freshers-day-celebration" target="_blank" rel="noopener noreferrer" class="event-template-card">
+                    <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <div class="event-badge-date">
-                                <div class="day">12</div>
-                                <div class="month">OCT</div>
+                            <!-- <div class="event-badge-date">
+                            <div class="day">24</div>
+                            <div class="month">SEP</div>
+                        </div> -->
+                            <img src="https://pkdasuniversity.ac.in/appdata/events/8/Aesi-Event_(10).jpeg" alt="LIVING THE LEGACY" loading="lazy"
+                                draggable="false">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge rounded-pill px-3 py-2"
+                                    style="background: rgba(32, 38, 87, 0.15); color: #202657; font-weight: 600;">Events</span>
+
+                                <small class="text-muted"><i class="bi bi-clock me-1 text-primary"></i> 08-10-2026</small>
+
                             </div>
-                            <img src="https://pkdasuniversity.ac.in/appdata/events/11/Medignite_(2).jpeg" alt="LIVING THE LEGACY" loading="lazy" draggable="false">
+                            <h5 class="fw-bold mb-3"
+                                style="color: var(--primary); font-size: 1.15rem; line-height: 1.4;">
+                                AeSI – WINGS OF OPPORTUNITY 2026                            </h5>
+                            <p class="text-muted small mb-4 flex-grow-1" style="text-align: justify;">
+                                Industry Insights. Career Pathways. A Future Taking Flight. P K Das Deemed to be University, in association with the Aeronautical Society of India, hosted AeSI – Wings of Opportunity 2026, bringing together distinguished leaders from aerospace, engineering, technology and industry to inspire stude...                            </p>
+                            <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
+                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
+                                Memorial Auditorium</small> -->
+                                <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
+                                    style="background: var(--primary);"
+                                    href="https://pkdasuniversity.ac.in/events/aesi-wings-of-opportunity-2026" target="_blank">
+                                    View Details <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
                         </div>
-                        <div class="event-card-body">
-                            <h3 class="event-card-title">MEDIGNITE 2026 – FRESHERS’ DAY CELEBRATION</h3>
-                            <p class="event-card-excerpt">School of Health Sciences welcomed incoming medical and allied health sciences students at the Medignite 2026 Freshers&#x27; Day Celebration.</p>
-                        </div>
-                    </a>
+                    </div>
                 </div>
+                            <!-- Card 1: Mou Signing 2026 -->
                 <div class="event-scroll-item">
-                    <a href="https://pkdasuniversity.ac.in/events/aesi-wings-of-opportunity-2026" target="_blank" rel="noopener noreferrer" class="event-template-card">
+                    <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <div class="event-badge-date">
-                                <div class="day">08</div>
-                                <div class="month">OCT</div>
+                            <!-- <div class="event-badge-date">
+                            <div class="day">24</div>
+                            <div class="month">SEP</div>
+                        </div> -->
+                            <img src="https://pkdasuniversity.ac.in/appdata/events/9/MOU_(14).jpeg" alt="LIVING THE LEGACY" loading="lazy"
+                                draggable="false">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge rounded-pill px-3 py-2"
+                                    style="background: rgba(32, 38, 87, 0.15); color: #202657; font-weight: 600;">Events</span>
+
+                                <small class="text-muted"><i class="bi bi-clock me-1 text-primary"></i> 24-09-2026</small>
+
                             </div>
-                            <img src="https://pkdasuniversity.ac.in/appdata/events/8/Aesi-Event_(10).jpeg" alt="LIVING THE LEGACY" loading="lazy" draggable="false">
+                            <h5 class="fw-bold mb-3"
+                                style="color: var(--primary); font-size: 1.15rem; line-height: 1.4;">
+                                The MOU Signing Ceremony                            </h5>
+                            <p class="text-muted small mb-4 flex-grow-1" style="text-align: justify;">
+                                About the MOU Signing CeremonyP K Das Deemed to be University, Coimbatore, marked a significant milestone with the formal MOU Signing Ceremony, strengthening its commitment towards international collaboration, academic engagement, and global opportunities for students and faculty."Building bridges. ...                            </p>
+                            <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
+                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
+                                Memorial Auditorium</small> -->
+                                <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
+                                    style="background: var(--primary);"
+                                    href="https://pkdasuniversity.ac.in/events/the-mou-signing-ceremony" target="_blank">
+                                    View Details <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
                         </div>
-                        <div class="event-card-body">
-                            <h3 class="event-card-title">AeSI – WINGS OF OPPORTUNITY 2026</h3>
-                            <p class="event-card-excerpt">Aeronautical Society of India (AeSI) — Wings of Opportunity 2026 explored career pathways in aerospace, avionics, and drone engineering.</p>
-                        </div>
-                    </a>
+                    </div>
                 </div>
+                            <!-- Card 1: Mou Signing 2026 -->
                 <div class="event-scroll-item">
-                    <a href="https://pkdasuniversity.ac.in/events/introduced-schools-of-p-k-das-deemed-to-be-university" target="_blank" rel="noopener noreferrer" class="event-template-card">
+                    <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <div class="event-badge-date">
-                                <div class="day">03</div>
-                                <div class="month">JUL</div>
+                            <!-- <div class="event-badge-date">
+                            <div class="day">24</div>
+                            <div class="month">SEP</div>
+                        </div> -->
+                            <img src="https://pkdasuniversity.ac.in/appdata/events/6/P_k-Das-event7.jpeg" alt="LIVING THE LEGACY" loading="lazy"
+                                draggable="false">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge rounded-pill px-3 py-2"
+                                    style="background: rgba(32, 38, 87, 0.15); color: #202657; font-weight: 600;">Events</span>
+
+                                <small class="text-muted"><i class="bi bi-clock me-1 text-primary"></i> 17-09-2026</small>
+
                             </div>
-                            <img src="https://pkdasuniversity.ac.in/appdata/events/3/Pk-das-Events_(2).jpeg" alt="LIVING THE LEGACY" loading="lazy" draggable="false">
+                            <h5 class="fw-bold mb-3"
+                                style="color: var(--primary); font-size: 1.15rem; line-height: 1.4;">
+                                IGNITE 2026 — Freshers’ Day                            </h5>
+                            <p class="text-muted small mb-4 flex-grow-1" style="text-align: justify;">
+                                A new chapter begins, new journeys unfold, and a new generation steps into the world of P K Das Deemed to be University. P K Das Deemed to be University proudly welcomes its First Batch students of B.Tech AIMI under school of Technology with IGNITE 2026 – Freshers’ Day Celebration.In the Presen...                            </p>
+                            <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
+                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
+                                Memorial Auditorium</small> -->
+                                <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
+                                    style="background: var(--primary);"
+                                    href="https://pkdasuniversity.ac.in/events/ignite-2026-freshers-day" target="_blank">
+                                    View Details <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
                         </div>
-                        <div class="event-card-body">
-                            <h3 class="event-card-title">Introduced Schools of P K DAS Deemed to be University</h3>
-                            <p class="event-card-excerpt">Introducing the constituent Schools of Engineering &amp; Technology, Health Sciences, and Social Sciences at P K DAS Deemed to be University.</p>
+                    </div>
+                </div>
+                            <!-- Card 1: Mou Signing 2026 -->
+                <div class="event-scroll-item">
+                    <div class="event-template-card d-flex flex-column">
+                        <div class="event-template-img">
+                            <!-- <div class="event-badge-date">
+                            <div class="day">24</div>
+                            <div class="month">SEP</div>
+                        </div> -->
+                            <img src="https://pkdasuniversity.ac.in/appdata/events/1/edu-icons.png" alt="LIVING THE LEGACY" loading="lazy"
+                                draggable="false">
                         </div>
-                    </a>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge rounded-pill px-3 py-2"
+                                    style="background: rgba(32, 38, 87, 0.15); color: #202657; font-weight: 600;">Events</span>
+
+                                <small class="text-muted"><i class="bi bi-clock me-1 text-primary"></i> 29-07-2026</small>
+
+                            </div>
+                            <h5 class="fw-bold mb-3"
+                                style="color: var(--primary); font-size: 1.15rem; line-height: 1.4;">
+                                EDU ICONS Award                            </h5>
+                            <p class="text-muted small mb-4 flex-grow-1" style="text-align: justify;">
+                                Heartiest congratulations to Dr. P. Krishnakumar, Pro-Chancellor - P K Das Deemed to be University, CEO & Secretary - Nehru Group of Institutionson being Honoured at EDU ICONS – Recognising Vision, Innovation & Impact, a prestigious initiative by The Times of India celebrating visionary leaders wh...                            </p>
+                            <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
+                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
+                                Memorial Auditorium</small> -->
+                                <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
+                                    style="background: var(--primary);"
+                                    href="https://pkdasuniversity.ac.in/events/edu-icons-award" target="_blank">
+                                    View Details <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                            <!-- Card 1: Mou Signing 2026 -->
+                <div class="event-scroll-item">
+                    <div class="event-template-card d-flex flex-column">
+                        <div class="event-template-img">
+                            <!-- <div class="event-badge-date">
+                            <div class="day">24</div>
+                            <div class="month">SEP</div>
+                        </div> -->
+                            <img src="https://pkdasuniversity.ac.in/appdata/events/4/pk-das-event14.jpeg" alt="LIVING THE LEGACY" loading="lazy"
+                                draggable="false">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge rounded-pill px-3 py-2"
+                                    style="background: rgba(32, 38, 87, 0.15); color: #202657; font-weight: 600;">Events</span>
+
+                                <small class="text-muted"><i class="bi bi-clock me-1 text-primary"></i> 26-07-2026</small>
+
+                            </div>
+                            <h5 class="fw-bold mb-3"
+                                style="color: var(--primary); font-size: 1.15rem; line-height: 1.4;">
+                                 A New Milestone in Engineering Education!                            </h5>
+                            <p class="text-muted small mb-4 flex-grow-1" style="text-align: justify;">
+                                We are delighted to announce the signing of a Strategic Academic &amp; Industry Partnership between PK Das University and De Drone World Solutions Pvt. Ltd. for the launch of India's First Industry-Integrated B.Tech in Avionics &amp; Drone Engineering.This landmark collaboration marks a significant ...                            </p>
+                            <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
+                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
+                                Memorial Auditorium</small> -->
+                                <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
+                                    style="background: var(--primary);"
+                                    href="https://pkdasuniversity.ac.in/events/a-new-milestone-in-engineering-education" target="_blank">
+                                    View Details <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                            <!-- Card 1: Mou Signing 2026 -->
+                <div class="event-scroll-item">
+                    <div class="event-template-card d-flex flex-column">
+                        <div class="event-template-img">
+                            <!-- <div class="event-badge-date">
+                            <div class="day">24</div>
+                            <div class="month">SEP</div>
+                        </div> -->
+                            <img src="https://pkdasuniversity.ac.in/appdata/events/2/pk-das-event6.jpeg" alt="LIVING THE LEGACY" loading="lazy"
+                                draggable="false">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge rounded-pill px-3 py-2"
+                                    style="background: rgba(32, 38, 87, 0.15); color: #202657; font-weight: 600;">Events</span>
+
+                                <small class="text-muted"><i class="bi bi-clock me-1 text-primary"></i> 25-07-2026</small>
+
+                            </div>
+                            <h5 class="fw-bold mb-3"
+                                style="color: var(--primary); font-size: 1.15rem; line-height: 1.4;">
+                                First Governing Council Meeting                            </h5>
+                            <p class="text-muted small mb-4 flex-grow-1" style="text-align: justify;">
+                                A Historic Beginning. A Vision for the Future.P K Das Deemed to be University proudly convened its First Governing Council Meeting on 25th July 2026, marking a significant milestone in our journey towards academic excellence and institutional growth.This Council Meeting reflects our shared commitmen...                            </p>
+                            <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
+                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
+                                Memorial Auditorium</small> -->
+                                <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
+                                    style="background: var(--primary);"
+                                    href="https://pkdasuniversity.ac.in/events/first-governing-council-meeting" target="_blank">
+                                    View Details <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                            <!-- Card 1: Mou Signing 2026 -->
+                <div class="event-scroll-item">
+                    <div class="event-template-card d-flex flex-column">
+                        <div class="event-template-img">
+                            <!-- <div class="event-badge-date">
+                            <div class="day">24</div>
+                            <div class="month">SEP</div>
+                        </div> -->
+                            <img src="https://pkdasuniversity.ac.in/appdata/events/3/Pk-das-Events_(2).jpeg" alt="LIVING THE LEGACY" loading="lazy"
+                                draggable="false">
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge rounded-pill px-3 py-2"
+                                    style="background: rgba(32, 38, 87, 0.15); color: #202657; font-weight: 600;">Events</span>
+
+                                <small class="text-muted"><i class="bi bi-clock me-1 text-primary"></i> 03-07-2026</small>
+
+                            </div>
+                            <h5 class="fw-bold mb-3"
+                                style="color: var(--primary); font-size: 1.15rem; line-height: 1.4;">
+                                Introduced Schools of P K Das Deemed to be University                            </h5>
+                            <p class="text-muted small mb-4 flex-grow-1" style="text-align: justify;">
+                                Proudly introduced Schools of P K Das Deemed to be University, Tamil Nadu,&nbsp; in Kerala through a grand function held at the PK Das Open Auditorium on 03rd July at 2.30 PM.The programme, themed “LIVING THE LEGACY”, highlighted the vision of MOULDING TRUE CITIZENS GLOBALLY and marked a signifi...                            </p>
+                            <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
+                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
+                                Memorial Auditorium</small> -->
+                                <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
+                                    style="background: var(--primary);"
+                                    href="https://pkdasuniversity.ac.in/events/introduced-schools-of-p-k-das-deemed-to-be-university" target="_blank">
+                                    View Details <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+
+        </div>
+
+    </div>
+</section>
+<section class="py-5 upcoming-events-section" id="upcoming-events" style="background-color: #f8f9fc; border-top: 1px solid #e2e8f0;">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+            <div>
+                <span class="badge text-uppercase mb-2 px-3 py-2" style="background-color: rgba(245, 130, 32, 0.14); color: #F58220; letter-spacing: 0.7px;">
+                    <i class="bi bi-calendar2-check me-1"></i> Register Now
+                </span>
+                <h2 class="mb-0" style="color: #202657;">Upcoming Events</h2>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm overflow-hidden" style="border-radius: 16px; ">
+            <div class="row g-0 align-items-center">
+                <div class="col-lg-4 p-4 p-lg-5 text-white d-flex flex-column justify-content-center" style="background: linear-gradient(135deg, #161b44 0%, #202657 100%); min-height: 290px;">
+                    <span class="badge align-self-start mb-3 px-3 py-2" style="background-color: #F58220; color: #fff;">
+                        One Day International Workshop
+                    </span>
+                    <h3 class="text-white fw-bold mb-2">RESCUE-2026</h3>
+                    <p class="text-white-50 small mb-4">
+                        Hands-on Training on Basic Life-Saving Devices and Emergency Care
+                    </p>
+                    <div class="d-flex flex-column gap-2 small">
+                        <div><i class="bi bi-calendar-event me-2" style="color: #F58220;"></i><strong>Date:</strong> 14.12.2026 (Monday)</div>
+                        <div><i class="bi bi-geo-alt me-2" style="color: #F58220;"></i><strong>Venue:</strong> Nethaji Hall, Thirumalayampalayam, Coimbatore</div>
+                        <div><i class="bi bi-ticket-perforated me-2" style="color: #F58220;"></i><strong>Fee:</strong> Students Rs. 300 | Faculty Rs. 350</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8 p-4 p-lg-5 bg-white">
+                    <h4 class="fw-bold mb-2" style="color: #202657;">
+                        HANDS-ON TRAINING ON BASIC LIFE-SAVING DEVICES AND EMERGENCY CARE: RESCUE-2026
+                    </h4>
+                    <p class="text-muted small mb-3">
+                        Organized by <strong>P K DAS Institute of Social Sciences, Health Sciences and Technology</strong>
+                        (Deemed to be University - Distinct Category) in association with
+                        <strong>Nehru Arts and Science College (Autonomous), Coimbatore</strong> &amp;
+                        <strong>ATHEENAPANDIAN PVT. LTD.</strong>
+                    </p>
+                    <p class="mb-4">
+                        A one-day International Hands-on Workshop focused on basic life-saving techniques,
+                        Basic Life Support (BLS), emergency response, patient care techniques, and practical exposure
+                        to modern life-saving devices under experienced medical professionals and international expertise.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 align-items-center">
+                        <a href="rescue-2026.html" class="btn fw-semibold px-4 py-2" style="border: 2px solid #202657; color: #202657; border-radius: 8px;">
+                            View Workshop Details <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
-
+    </div>
+</section>
     <section class="py-5 lifetime-awards-section" id="lifetime-awards">
         <div class="container py-3 py-lg-4">
             <div class="row align-items-center g-4 g-xl-5">
@@ -4005,7 +4499,7 @@
                         <i class="bi bi-buildings me-1"></i> Campus Master Plan
                     </span>
                     <h2 class="display-6 fw-bold mb-2" style="color: white;">
-                        A glimpse of our proposed infrastructure
+                        A glimpses of our proposed infrastructure
                     </h2>
                     <p class="text-light mb-0" style="font-size: 15px;">
                         Experience our cutting-edge academic complexes, advanced engineering research laboratories, AI
@@ -4241,7 +4735,7 @@
                     <div class="p-4 shadow-sm career-step-card">
                         <div class="career-step-badge">02</div>
                         <h4>Year 2</h4>
-                        <p class="mb-0">Industry Projects</p>
+                        <p class="mb-0">Higher Learning and Industry projects</p>
                     </div>
                 </div>
 
@@ -4249,7 +4743,7 @@
                     <div class="p-4 shadow-sm career-step-card">
                         <div class="career-step-badge">03</div>
                         <h4>Year 3</h4>
-                        <p class="mb-0">Research & Innovation</p>
+                        <p class="mb-0">Skill Announcements and Innovation</p>
                     </div>
                 </div>
 
@@ -4257,7 +4751,7 @@
                     <div class="p-4 shadow-sm career-step-card">
                         <div class="career-step-badge">04</div>
                         <h4>Year 4</h4>
-                        <p class="mb-0">Placement & Higher Studies</p>
+                        <p class="mb-0">Research and Placement and Higher studies</p>
                     </div>
                 </div>
 

@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RESCUE-2026 | One Day International Workshop | P K DAS Deemed to be University</title>
+    <meta name="description" content="One Day International Workshop on Hands-on Training on Basic Life-Saving Devices and Emergency Care (RESCUE-2026) on 14.12.2026 at Nethaji Hall, P K DAS Deemed to be University, Coimbatore." />
+
+    <link rel="icon" type="image/png" href="https://nehrucolleges.com/assets/ngi/top-colleges-in-coimbatore/favicons/favicon-16x16.png" sizes="16x16">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #202657;
+            --secondary: #F58220;
+            --light-bg: #f8f9fc;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            line-height: 1.7;
+            font-size: 16px;
+            padding-top: 84px;
+            background-color: #ffffff;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        p {
+            color: #555;
+        }
+
+        /* Hero Banner */
+        .rescue-hero {
+            background: linear-gradient(135deg, #161b44 0%, #202657 60%, #2b3578 100%);
+            color: #ffffff;
+            padding: 64px 0 56px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rescue-hero::after {
+            content: "";
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: rgba(245, 130, 32, 0.14);
+            pointer-events: none;
+        }
+
+        .rescue-badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 18px;
+        }
+
+        .rescue-hero h1 {
+            color: #ffffff;
+            font-size: 2.3rem;
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+
+        .rescue-hero-sub {
+            color: #e2e6f5;
+            font-size: 1rem;
+            max-width: 820px;
+            margin-bottom: 28px;
+        }
+
+        .rescue-meta-strip {
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 12px 32px rgba(32, 38, 87, 0.10);
+            padding: 22px 26px;
+            margin-top: -32px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .meta-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(245, 130, 32, 0.12);
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .meta-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #777;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .meta-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .section-heading {
+            position: relative;
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+        }
+
+        .section-heading::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .highlight-card,
+        .participant-card,
+        .dignitary-card,
+        .coordinator-card {
+            background: #ffffff;
+            border: 1px solid #e6e9f2;
+            border-radius: 12px;
+            padding: 20px;
+            height: 100%;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .highlight-card:hover,
+        .dignitary-card:hover,
+        .coordinator-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 26px rgba(32, 38, 87, 0.08);
+        }
+
+        .highlight-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 14px;
+        }
+
+        .participant-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .participant-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #e2e6f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            color: #2e3456;
+        }
+
+        .participant-list li:last-child {
+            border-bottom: none;
+        }
+
+        .participant-list li i {
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        .dignitary-role {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--secondary);
+            background: rgba(245, 130, 32, 0.12);
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .dignitary-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .dignitary-title {
+            font-size: 0.875rem;
+            color: #555;
+            margin-bottom: 0;
+        }
+
+        .register-section {
+            background: linear-gradient(180deg, #f4f6fb 0%, #ffffff 100%);
+            border-top: 1px solid #e6e9f2;
+            border-bottom: 1px solid #e6e9f2;
+        }
+
+        .fee-box {
+            background: var(--primary);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 28px;
+            height: 100%;
+        }
+
+        .fee-box h3,
+        .fee-box h4 {
+            color: #ffffff;
+        }
+
+        .fee-tier {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .fee-amount {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .reg-form-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 12px 34px rgba(32, 38, 87, 0.08);
+            border: 1px solid #e6e9f2;
+        }
+
+        .btn-rescue {
+            background: var(--secondary);
+            color: #ffffff;
+            font-weight: 600;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 8px;
+            transition: background 0.25s ease, transform 0.2s ease;
+        }
+
+        .btn-rescue:hover {
+            background: #dc6d0f;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .btn-rescue-outline {
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 10px 24px;
+            border-radius: 8px;
+        }
+
+        .btn-rescue-outline:hover {
+            background: #ffffff;
+            color: var(--primary);
+        }
+
+        /* Footer Style matching original-pk-uni.html */
+        .pk-footer {
+            background: #202657;
+            color: #fff;
+            padding: 65px 0 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .pk-footer-main {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.2fr 1.5fr;
+            gap: 40px;
+            padding-bottom: 45px;
+        }
+
+        .footer-logo {
+            max-width: 280px;
+            margin-bottom: 20px;
+        }
+
+        .pk-footer h4 {
+            color: #fff;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .pk-footer h5 {
+            color: #F58220;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 23px;
+            letter-spacing: 0.5px;
+        }
+
+        .pk-footer p,
+        .pk-footer li {
+            color: #d9ddec;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .pk-footer ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .pk-footer li {
+            margin-bottom: 9px;
+        }
+
+        .pk-footer a {
+            color: #d9ddec;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .pk-footer a:hover {
+            color: #F58220;
+            padding-left: 4px;
+        }
+
+        .pk-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .pk-social a {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .pk-social a:hover {
+            background: #F58220;
+            color: #fff;
+            border-color: #F58220;
+        }
+
+        .pk-footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.15);
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .pk-footer-bottom p {
+            margin: 0;
+        }
+
+        .pk-footer-bottom div {
+            display: flex;
+            gap: 25px;
+        }
+
+        .pk-footer-bottom a {
+            font-size: 12px;
+        }
+
+        @media(max-width: 991px) {
+            .pk-footer-main {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 35px;
+            }
+            .rescue-hero h1 {
+                font-size: 1.85rem;
+            }
+        }
+
+        @media(max-width: 575px) {
+            .pk-footer {
+                padding-top: 40px;
+            }
+            .pk-footer-main {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            .pk-footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            .pk-footer-bottom div {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+
+            <a class="navbar-brand" href="https://pkdasuniversity.ac.in/">
+                <img src="https://pkdasuniversity.ac.in/assets/images/home/logo.png"
+                    alt="P K DAS University"
+                    height="65">
+            </a>
+
+            <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse"
+                id="navbarNav">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 fw-semibold" href="https://pkdasuniversity.ac.in/">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 fw-semibold" href="https://pkdasuniversity.ac.in/about-us">
+                            About
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 fw-semibold" href="https://pkdasuniversity.ac.in/schools">
+                            Schools
+                        </a>
+                    </li>
+
+                    <!--<li class="nav-item">
+                        <a class="nav-link px-3 fw-semibold" href="#research">
+                            Research
+                        </a>
+                    </li>-->
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 fw-semibold" href="https://pkdasuniversity.ac.in/campus">
+                            Campus
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 fw-semibold" href="https://pkdasuniversity.ac.in/careers">
+                            Careers
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 fw-semibold" href="https://pkdasuniversity.ac.in/contacts">
+                            Contact
+                        </a>
+                    </li>
+
+                    <!--                        <li class="nav-item ms-lg-3">
+                            <a href="#admission-form"
+                               class="btn text-white px-4 npfWidgetButton npfWidget-9df5b6776d1e8ffba75fb680b7e91a7c"
+                               style="background:#F58220;">
+                                Apply Now
+                            </a>
+                        </li>-->
+
+                </ul>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <section class="rescue-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-9">
+                    <span class="rescue-badge">
+                        <i class="bi bi-globe2 me-1"></i> One Day International Workshop
+                    </span>
+                    <h1>HANDS-ON TRAINING ON BASIC LIFE-SAVING DEVICES AND EMERGENCY CARE: RESCUE-2026</h1>
+                    <p class="rescue-hero-sub">
+                        Organized by <strong>P K DAS Institute of Social Sciences, Health Sciences and Technology</strong>
+                        (Deemed to be University - Distinct Category) in association with
+                        <strong>Nehru Arts and Science College (Autonomous), Coimbatore</strong> &amp;
+                        <strong>ATHEENAPANDIAN PVT. LTD.</strong>
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="Assets/RESCUE – 2026 workshop.pdf" class="btn btn-rescue-outline" download target="_blank">
+                            <i class="bi bi-file-earmark-pdf me-2"></i>Download Brochure (PDF)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="rescue-meta-strip">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="meta-item">
+                        <div class="meta-icon"><i class="bi bi-calendar-event"></i></div>
+                        <div>
+                            <div class="meta-label">Date &amp; Day</div>
+                            <div class="meta-value">14.12.2026 (Monday)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="meta-item">
+                        <div class="meta-icon"><i class="bi bi-geo-alt"></i></div>
+                        <div>
+                            <div class="meta-label">Venue</div>
+                            <div class="meta-value">Nethaji Hall, Thirumalayampalayam, Coimbatore, Tamil Nadu</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="meta-item">
+                        <div class="meta-icon"><i class="bi bi-ticket-perforated"></i></div>
+                        <div>
+                            <div class="meta-label">Registration Fee</div>
+                            <div class="meta-value">Students: Rs. 300 &nbsp;|&nbsp; Faculty: Rs. 350</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="py-5" id="about-workshop">
+        <div class="container py-3">
+            <div class="row g-5 align-items-start">
+                <div class="col-lg-7">
+    <h2 class="section-heading">About the Workshop</h2>
+
+    <p style="text-align: justify;">
+       <strong> RESCUE 26</strong> — Basic Life Saving Devices and Emergency Care is a one-day International Hands-on Workshop jointly organized by <strong>P K DAS Institute of Social Sciences, Health Sciences and Technology and Nehru Arts and Science College, in collaboration with ATHEENAPANDIAN PVT LIMITED.</strong> The workshop aims to create awareness and develop practical skills in basic life-saving techniques, emergency response and the effective use of modern life- saving devices. It provides an opportunity for students, healthcare professionals and participants to gain hands-on experience in handling medical emergencies, performing basic life support, and understanding essential emergency care procedures.
+    </p>
+
+    <p style="text-align: justify;">
+        workshop is designed to bridge the gap between theoretical knowledge and practical emergency management by providing demonstrations, interactive sessions and hands-on training under the guidance of experienced medical professionals and experts. The workshop will emphasize the importance of timely intervention, effective decision-making, teamwork and appropriate use of emergency medical equipment to save lives. With the participation of international expertise, the workshop aims to strengthen emergency care competencies, promote confidence in managing critical situations and prepare future healthcare professionals to respond effectively during life-threatening emergencies.
+    </p>
+</div>
+
+                <div class="col-lg-5">
+                    <div class="participant-card">
+                        <h4 class="section-heading">Who Can Participate?</h4>
+                        <ul class="participant-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Allied and Healthcare Science Students</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Nursing and Medical Students</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Biomedical Engineering Students</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Healthcare Professionals and Practitioners</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Faculty Members and Academicians</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Emergency Care and Patient Support Personnel</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" style="background: var(--light-bg);">
+        <div class="container py-2">
+            <h2 class="section-heading">Workshop Highlights</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="highlight-card">
+                        <div class="highlight-icon"><i class="bi bi-heart-pulse"></i></div>
+                        <p> Hands-on demonstration of Basic Life-Saving Devices</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="highlight-card">
+                        <div class="highlight-icon"><i class="bi bi-activity"></i></div>
+                        <p> Practical training in Basic Life Support (BLS)</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="highlight-card">
+                        <div class="highlight-icon"><i class="bi bi-shield-plus"></i></div>
+                        <p> Emergency response and Patient Care Techniques</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                    <div class="highlight-card">
+                        <div class="highlight-icon"><i class="bi bi-clipboard2-pulse"></i></div>
+                        <p>A wareness of Life-Saving Interventions and Patient Safety.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                    <div class="highlight-card">
+                        <div class="highlight-icon"><i class="bi bi-people"></i></div>
+                        <p> xpert Interaction and Knowledge Sharing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container py-2">
+            <h2 class="section-heading">Patrons &amp; Dignitaries</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="dignitary-card">
+                        <span class="dignitary-role">Chief Patron</span>
+                        <div class="dignitary-name">Adv. Dr. P. Krishnadas</div>
+                        <p class="dignitary-title">Chancellor, P K DAS Deemed to be University; Chairman &amp; Managing Trustee, Nehru Group of Institutions</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="dignitary-card">
+                        <span class="dignitary-role">Patron</span>
+                        <div class="dignitary-name">Dr. P. Krishnakumar</div>
+                        <p class="dignitary-title">Pro Chancellor, P K DAS Deemed to be University; CEO &amp; Secretary, NGI</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="dignitary-card">
+                        <span class="dignitary-role">Co-Patron</span>
+                        <div class="dignitary-name">Dr. H. N. Nagaraja</div>
+                        <p class="dignitary-title">Vice Chancellor, P K DAS Deemed to be University</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="dignitary-card">
+                        <span class="dignitary-role">Chief Guest</span>
+                        <div class="dignitary-name">Dr. S. Rajasekaran</div>
+                        <p class="dignitary-title">Professor of Medicine, University of Alabama at Birmingham, USA</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="dignitary-card">
+                        <span class="dignitary-role">Guest of Honour</span>
+                        <div class="dignitary-name">Prof. K. Pappathi</div>
+                        <p class="dignitary-title">Former Principal, School of Nursing, Coimbatore Medical College, Coimbatore</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="dignitary-card">
+                        <span class="dignitary-role">Leadership</span>
+                        <div class="dignitary-name">Dr. V. Vijayakumar</div>
+                        <p class="dignitary-title">Principal, Nehru Arts and Science College</p>
+                     </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="dignitary-card">
+                        <span class="dignitary-role">Leadership</span>
+                        <div class="dignitary-name">Dr. J. Suryakanth</div>
+                        <p class="dignitary-title">Professor &amp; Deputy Registrar, P K DAS Deemed to be University</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 register-section" id="register">
+        <div class="container py-2">
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-12">
+                    <div class="fee-box d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-3">RESCUE-2026 Registration</span>
+                            <h3 class="mb-3">Workshop Registration Details</h3>
+                            <p class="text-white-50 small mb-4">
+                                Reserve your seat for the One Day International Hands-on Workshop on
+                                <strong>14.12.2026 (Monday)</strong> at <strong>Nethaji Hall, Thirumalayampalayam, Coimbatore</strong>.
+                            </p>
+
+                            <div class="fee-tier">
+                                <div>
+                                    <div class="fw-semibold">Students</div>
+                                    <div class="small text-white-50">Allied Health, Nursing, Medical &amp; Biomedical</div>
+                                </div>
+                                <div class="fee-amount">Rs. 300</div>
+                            </div>
+
+                            <div class="fee-tier">
+                                <div>
+                                    <div class="fw-semibold">Faculty &amp; Professionals</div>
+                                    <div class="small text-white-50">Academicians, Practitioners &amp; Staff</div>
+                                </div>
+                                <div class="fee-amount">Rs. 350</div>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 pt-3 border-top border-light border-opacity-25 d-flex flex-wrap align-items-center justify-content-between gap-3">
+
+                            <a href="Assets/RESCUE – 2026 workshop.pdf" class="btn btn-rescue btn-sm" download target="_blank">
+                                <i class="bi bi-download me-2"></i>Download Brochure
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container py-2">
+            <h2 class="section-heading">Workshop Coordinators</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="coordinator-card">
+                        <span class="dignitary-role">Convenor</span>
+                        <div class="dignitary-name">Dr. V. Dooslin Mercy Bai</div>
+                        <p class="small text-muted mb-3">Coordinator, School of Health Sciences, P K DAS Deemed to be University</p>
+                        <a href="tel:+919489634608" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-telephone-fill me-1"></i> 94896 34608
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="coordinator-card">
+                        <span class="dignitary-role">Co-Convenor</span>
+                        <div class="dignitary-name">Dr. N. Saranya</div>
+                        <p class="small text-muted mb-3">Head, Department of Biotechnology, Nehru Arts and Science College</p>
+                        <a href="tel:+918870244345" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-telephone-fill me-1"></i> 88702 44345
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="coordinator-card">
+                        <span class="dignitary-role">Event Coordinator</span>
+                        <div class="dignitary-name">Mr. Shibin Mathew</div>
+                        <p class="small text-muted mb-3">Assistant Professor (MRIT), School of Health Science, P K DAS Deemed to be University</p>
+                        <a href="tel:+918590992758" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-telephone-fill me-1"></i> 85909 92758
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="pk-footer">
+        <div class="container">
+            <div class="pk-footer-main">
+                <div class="pk-footer-about">
+                    <img src="https://pkdasuniversity.ac.in/assets/images/home/pk-das-logo-white.png"
+                         alt="P K DAS University" class="footer-logo">
+                    <h4>P K DAS DEEMED TO BE UNIVERSITY</h4>
+                    <p>
+                        Multidisciplinary Excellence for a Global Future.
+                        Committed to academic excellence, research,
+                        innovation and developing future-ready professionals.
+                    </p>
+                    <div class="pk-social">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Instagram">in</a>
+                        <a href="#" aria-label="YouTube">▶</a>
+                        <a href="#" aria-label="LinkedIn">Li</a>
+                    </div>
+                </div>
+
+                <div class="pk-footer-links">
+                    <h5>QUICK LINKS</h5>
+                    <ul>
+                        <li><a href="https://pkdasuniversity.ac.in/about-us">About Us</a></li>
+                        <li><a href="https://pkdasuniversity.ac.in/uploads/2026/11/code-of-conduct-students.pdf" target="_blank">Rules and Regulations</a></li>
+                        <li><a href="https://pkdasuniversity.ac.in/uploads/2026/11/Memorandum-of-Association.pdf" target="_blank">Memorandum of Association</a></li>
+                        <li><a href="https://pkdasuniversity.ac.in/blogs" target="_blank">Blogs</a></li>
+                    </ul>
+                </div>
+
+                <div class="pk-footer-links">
+                    <h5>ACADEMICS</h5>
+                    <ul>
+                        <li><a href="https://pkdasuniversity.ac.in/school-of-technology">School of Engineering and Technology</a></li>
+                        <li><a href="https://pkdasuniversity.ac.in/school-of-health-sciences">School of Health Sciences</a></li>
+                        <li><a href="https://pkdasuniversity.ac.in/school-of-social-sciences">School of Social Sciences</a></li>
+                    </ul>
+                </div>
+
+                <div class="pk-footer-contact">
+                    <h5>CONTACT US</h5>
+                    <p>
+                        <strong>Campus Address</strong><br>
+                        Nehru Gardens, Thirumalayampalayam,
+                        Coimbatore – 641105,
+                        Tamil Nadu, India.
+                    </p>
+                    <p>
+                        <strong>Corporate Office</strong><br>
+                        Nehru College Campus, Palakkad Main Road,
+                        Kuniamuthur, Coimbatore – 641008.
+                    </p>
+                    <p>
+                        <strong>Phone:</strong>
+                        <a href="tel:+919003012400">+91 90030 12400</a>
+                    </p>
+                    <a href="original-pk-uni.html" class="pk-map-link">
+                        Back to University Home →
+                    </a>
+                </div>
+            </div>
+
+            <div class="pk-footer-bottom">
+                <p>© 2026 P K DAS Deemed to be University. All Rights Reserved.</p>
+                <div>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

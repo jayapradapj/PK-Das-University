@@ -45,9 +45,9 @@
         .admin-card {
             background: #ffffff;
             border: 1px solid #e2e8f0;
-            border-top: 4px solid var(--secondary);
             border-radius: 14px;
             box-shadow: 0 10px 30px rgba(32, 38, 87, 0.08);
+            margin-top: 30px;
         }
 
         .admin-nav-pill {
@@ -79,6 +79,100 @@
         .admin-footer {
             background: var(--primary-dark);
             color: rgba(255, 255, 255, 0.8);
+        }
+
+        .faculty-sheet {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(32, 38, 87, 0.08);
+            padding: 36px 40px;
+            margin-top: 32px;
+        }
+
+        .faculty-profile-heading {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #eef2f6;
+        }
+
+        .faculty-info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .faculty-info-table th,
+        .faculty-info-table td {
+            padding: 11px 14px;
+            border-bottom: 1px solid #eef2f6;
+            vertical-align: top;
+            font-size: 0.94rem;
+        }
+
+        .faculty-info-table th {
+            width: 165px;
+            color: var(--primary);
+            font-weight: 700;
+            background: #f8fafd;
+        }
+
+        .faculty-photo-frame {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 8px 22px rgba(32, 38, 87, 0.1);
+            max-width: 240px;
+            margin: 0 auto;
+        }
+
+        .faculty-photo-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .faculty-section-block {
+            margin-top: 26px;
+            padding-top: 20px;
+            border-top: 1px solid #eef2f6;
+        }
+
+        .faculty-section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .faculty-bullet-list {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+
+        .faculty-bullet-list li {
+            margin-bottom: 6px;
+            font-size: 0.94rem;
+        }
+
+        .faculty-section-text,
+        .faculty-summary-para {
+            font-size: 0.94rem;
+            color: #475569;
+            text-align: justify;
+        }
+
+        @media (max-width: 576px) {
+            .faculty-sheet {
+                padding: 24px 18px;
+            }
+            .faculty-info-table th {
+                width: 115px;
+            }
         }
     </style>
 </head>
@@ -123,6 +217,71 @@
 
     <main class="py-5">
         <div class="container">
+            
+            <div class="faculty-sheet">
+                <h2 class="faculty-profile-heading">CONTROLLER OF EXAMINATIONS PROFILE</h2>
+
+                <div class="row g-4 align-items-start">
+                    <div class="col-md-8">
+                        <table class="faculty-info-table">
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Name</th>
+                                    <td>Dr. K. Mythili Gnanapriya</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Designation</th>
+                                    <td>Controller of Examinations | Professor of Mathematics</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Experience</th>
+                                    <td>20 years of teaching experience (including 10 years in examination administration and institutional governance)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="faculty-photo-frame">
+                            <img src="../Assets/Faculty/COE MYTHILI GNANAPRIYA.jpg" alt="Dr. K. Mythili Gnanapriya">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faculty-section-block">
+                    <h3 class="faculty-section-title">Achievements and Awards</h3>
+                    <ul class="faculty-bullet-list">
+                        <li>UN Golden Award of Human Excellence from the Academy of Universal Global Peace, USA (2018).</li>
+                        <li>Founder Controller of Examinations at Nehru Arts and Science College.</li>
+                        <li>Reviewer for academic journals and Life Member of the Indian Science Congress Association.</li>
+                    </ul>
+                </div>
+
+                <div class="faculty-section-block">
+                    <h3 class="faculty-section-title">Field of Interest</h3>
+                    <p class="faculty-section-text mb-0">Mathematics (Research Specialization in Nano Topology), Academic Administration, Quality Assurance, and Examination Reforms</p>
+                </div>
+
+                <div class="faculty-section-block">
+                    <h3 class="faculty-section-title">Research Details</h3>
+                    <p class="faculty-section-text mb-2">Published 21 research articles in reputed journals, authored 5 books, and holds 6 published patents.</p>
+                    <p class="faculty-section-text mb-0">
+                        <strong>Research Profile:</strong>
+                        <a href="https://scholar.google.com/citations?user=ChbzG_wAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" style="color: var(--secondary); font-weight: 600;">
+                            Google Scholar Profile <i class="bi bi-box-arrow-up-right ms-1"></i>
+                        </a>
+                    </p>
+                </div>
+
+                <div class="faculty-section-block">
+                    <h3 class="faculty-section-title">Professional Summary</h3>
+                    <p class="faculty-summary-para">Dr. K. Mythili Gnanapriya is an accomplished academician, researcher and higher education administrator with 20 years of teaching experience, including 10 years of experience in examination administration and institutional governance. She holds expertise in Mathematics, with a research specialization in Nano Topology, and has made significant contributions to academic administration, quality assurance and Examination reforms. In the field of research and academic contributions, she has published 21 research articles in reputed journals, authored five books and holds six published patents. She also serves as a reviewer for academic journals and is a Life Member of the Indian Science Congress Association.</p>
+                    <p class="faculty-summary-para">She has served in several key administrative capacities, including Head of the Department, IQAC Coordinator and Controller of Examinations. During her tenure as a CoE, she was actively involved in the planning, coordination and conduct of various statutory body meetings, contributing to institutional governance, academic quality assurance and regulatory compliance.</p>
+                    <p class="faculty-summary-para">As the Founder Controller of Examinations at Nehru Arts and Science College, she played a pivotal role in establishing and strengthening the Office of the Controller of Examinations. During her 10 years of service as COE, she introduced several examination reforms, streamlined examination processes and championed the adoption of digital technologies to enhance operational efficiency, transparency and accountability. Her initiatives were focused on transforming examination administration through systematic processes, technology integration and progressive movement towards a paperless examination office.</p>
+                    <p class="faculty-summary-para">In recognition of her contributions, she received the UN Golden Award of Human Excellence from the Academy of Universal Global Peace, USA, in 2018.</p>
+                    <p class="faculty-summary-para mb-0">Her vision as Controller of Examinations is to establish a robust, transparent, efficient and technology-enabled examination system that upholds the highest standards of academic integrity and fairness. She strongly believes that an examination system must inspire confidence among students, faculty members, academic administrators and all stakeholders, ensuring that every assessment is conducted with credibility, consistency and accountability.</p>
+                </div>
+            </div>
             <div class="row g-4">
                 <div class="col-lg-8">
                     <div class="admin-card p-4 p-lg-5 h-100">
@@ -177,6 +336,7 @@
                     </div>
                 </div>
             </div>
+
         </div>
     </main>
 

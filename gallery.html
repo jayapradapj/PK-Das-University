@@ -941,17 +941,23 @@
         }
 
         .gallery-masonry-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            grid-auto-rows: 220px;
-            grid-auto-flow: dense;
-            gap: 2px;
+            column-count: 4;
+            column-gap: 14px;
             animation: galleryFadeIn 0.3s ease;
+        }
+
+        .gallery-masonry-grid.gallery-masonry-grid--posters {
+            column-count: 4;
+            column-gap: 14px;
         }
 
         .gallery-tile {
             position: relative;
-            border-radius: 0;
+            display: block;
+            width: 100%;
+            break-inside: avoid;
+            margin-bottom: 14px;
+            border-radius: 10px;
             overflow: hidden;
             background: rgba(255, 255, 255, 0.25);
             border: 1px solid rgba(255, 255, 255, 0.45);
@@ -995,10 +1001,8 @@
 
         .gallery-tile img {
             width: 100%;
-            height: 100%;
-            border-radius: 0;
-            object-fit: cover;
-            object-position: center;
+            height: auto;
+            border-radius: 10px;
             display: block;
             transition: transform 0.45s ease;
         }
@@ -1837,9 +1841,9 @@
         }
 
         @media (max-width: 1199.98px) {
-            .gallery-masonry-grid {
-                grid-template-columns: repeat(3, 1fr);
-                grid-auto-rows: 200px;
+            .gallery-masonry-grid,
+            .gallery-masonry-grid.gallery-masonry-grid--posters {
+                column-count: 3;
             }
         }
 
@@ -1857,20 +1861,14 @@
                 font-size: 0.85rem;
             }
 
-            .gallery-masonry-grid {
-                grid-template-columns: repeat(2, 1fr);
-                grid-auto-rows: 170px;
-                gap: 6px;
+            .gallery-masonry-grid,
+            .gallery-masonry-grid.gallery-masonry-grid--posters {
+                column-count: 2;
+                column-gap: 10px;
             }
 
-            .gallery-tile.is-wide,
-            .gallery-tile.is-featured {
-                grid-column: span 2;
-                grid-row: span 1;
-            }
-
-            .gallery-tile.is-tall {
-                grid-row: span 2;
+            .gallery-tile {
+                margin-bottom: 10px;
             }
 
             .lightbox-nav-btn {
@@ -1889,16 +1887,9 @@
         }
 
         @media (max-width: 479.98px) {
-            .gallery-masonry-grid {
-                grid-template-columns: 1fr;
-                grid-auto-rows: 220px;
-            }
-
-            .gallery-tile.is-wide,
-            .gallery-tile.is-tall,
-            .gallery-tile.is-featured {
-                grid-column: span 1;
-                grid-row: span 1;
+            .gallery-masonry-grid,
+            .gallery-masonry-grid.gallery-masonry-grid--posters {
+                column-count: 1;
             }
         }
     </style>
@@ -2018,7 +2009,7 @@
                                 <a href="Assets/Documents/Curriculum Framework for UG programme (1).pdf" class="mega-menu-link">Curriculum Frameworks For UG Programs</a>
                                 <a href="Assets/Documents/PKDDU Curriculum Framework as per NEP.pdf" class="mega-menu-link">PKDDU Curriculum Framework as Per NEP</a>
                                 <a href="under-construction.html" class="mega-menu-link" target="_blank">Syllabus</a>
-                                <a href="under-construction.html" class="mega-menu-link" target="_blank">Academic Calendar</a>
+                                <a href="Assets/Documents/Academic Calendar Jul-Dec 2026 10.08.2026.pdf" class="mega-menu-link" target="_blank">Academic Calendar</a>
                                 <a href="Assets/Documents/PK Das University Service Rules 20.11.2026.pdf" class="mega-menu-link" target="_blank" rel="noopener noreferrer">Service Rules</a>
                             </div>
                         </div>
@@ -2235,6 +2226,7 @@
                                 <a href="Assets/Documents/Final MOA-PKDDU.pdf" class="mega-menu-link">Memorandum of Agreement (MoA)</a>
                                 <a href="Assets/Documents/UGC Gazette-6th June 2026.pdf" class="mega-menu-link">UGC Gazette Notifications</a>
                                 <a href="Assets/Documents/PK Das University Service Rules 20.11.2026.pdf" class="mega-menu-link" target="_blank" rel="noopener noreferrer">Service Rules</a>
+                                <a href="Assets/Documents/Academic Calendar Jul-Dec 2026 10.08.2026.pdf" class="mega-menu-link" target="_blank" rel="noopener noreferrer">Academic Calendar</a>
                             </div>
                         </div>
                     </div>
@@ -2305,17 +2297,17 @@
 
                   <div class="gallery-tabs-bar">
                 <div class="gallery-tabs-group" role="tablist" aria-label="Gallery categories">
-                    <button type="button" class="gallery-tab-btn active" data-gallery-tab="campus-life" role="tab" aria-selected="true">
-                        <i class="bi bi-people-fill"></i> Campus Life
-                    </button>
-                    <button type="button" class="gallery-tab-btn" data-gallery-tab="events" role="tab" aria-selected="false">
+                    <button type="button" class="gallery-tab-btn active" data-gallery-tab="events" role="tab" aria-selected="true">
                         <i class="bi bi-calendar-event-fill"></i> Events
                     </button>
                     <button type="button" class="gallery-tab-btn" data-gallery-tab="infrastructure" role="tab" aria-selected="false">
                         <i class="bi bi-buildings-fill"></i> Infrastructure
                     </button>
+                    <button type="button" class="gallery-tab-btn" data-gallery-tab="posters" role="tab" aria-selected="false">
+                        <i class="bi bi-file-earmark-image-fill"></i> Posters
+                    </button>
                 </div>
-                <div class="gallery-count-pill" id="galleryCountPill">14 Photographs</div>
+                <div class="gallery-count-pill" id="galleryCountPill">53 Photographs</div>
             </div>
 
             <div class="gallery-masonry-grid" id="galleryGrid"></div>
@@ -2352,199 +2344,364 @@
 
     <script>
         const GALLERY_DATA = {
-            "campus-life": [
-                        {
-                                    "src": "https://pkdasuniversity.ac.in/appdata/events/6/P_k-Das-event7.jpeg",
-                                    "caption": "IGNITE 2026 — Freshers’ Day",
-                                    "layout": "is-featured"
-                        },
-                        {
-                                    "src": "Images/events/eve-2.jpeg",
-                                    "caption": "Campus Life",
-                                    "layout": "is-tall"
-                        },
-                        {
-                                    "src": "Images/events/eve-3.jpeg",
-                                    "caption": "Student Campus Activities",
-                                    "layout": ""
-                        },
-                        {
-                                    "src": "Images/events/eve-4.jpeg",
-                                    "caption": "Campus Gathering",
-                                    "layout": ""
-                        },
-                        {
-                                    "src": "https://pkdasuniversity.ac.in/appdata/events/11/Medignite_(2).jpeg",
-                                    "caption": "MEDIGNITE 2026 – FRESHERS’ DAY CELEBRATION",
-                                    "layout": "is-wide"
-                        },
-                        {
-                                    "src": "Images/events/Legacy (8).jpeg",
-                                    "caption": "Campus Life",
-                                    "layout": ""
-                        },
-                        {
-                                    "src": "img/event1.jpg",
-                                    "caption": "Student Activities",
-                                    "layout": ""
-                        },
-                        {
-                                    "src": "img/event2.jpg",
-                                    "caption": "Campus Interaction",
-                                    "layout": "is-tall"
-                        },
-                        {
-                                    "src": "img/event3.jpg",
-                                    "caption": "Student Engagement",
-                                    "layout": ""
-                        },
-                        {
-                                    "src": "img/event4.jpg",
-                                    "caption": "Academic & Extracurricular Life",
-                                    "layout": ""
-                        },
-                        {
-                                    "src": "img/event5.jpg",
-                                    "caption": "Campus Celebrations",
-                                    "layout": "is-wide"
-                        },
-                        {
-                                    "src": "img/event6.jpg",
-                                    "caption": "Student Gathering",
-                                    "layout": ""
-                        },
-                        {
-                                    "src": "Images/BAOTT-1.jpg",
-                                    "caption": "Practical Clinical Training",
-                                    "layout": ""
-                        },
-                        {
-                                    "src": "Images/drone-flying.jpg",
-                                    "caption": "Drone Flight Practice",
-                                    "layout": ""
-                        }
-            ],
             "events": [
                         {
-                                    "src": "https://pkdasuniversity.ac.in/appdata/events/10/National-Aerospace_(2).jpeg",
-                                    "caption": "NATIONAL AEROSPACE & DEFENCE STARTUP SUMMIT 2026",
+                                    "src": "Assets/Gallery/Events/010A9318.JPG",
+                                    "caption": "University Event Highlights 1",
                                     "layout": "is-featured"
                         },
                         {
-                                    "src": "https://pkdasuniversity.ac.in/appdata/events/5/EDTECH-CONCLAVE-2026-3.jpg",
-                                    "caption": "EDTECH CONCLAVE & AWARD CEREMONY 2026",
+                                    "src": "Assets/Gallery/Events/010A9322.JPG",
+                                    "caption": "University Event Highlights 5",
                                     "layout": "is-wide"
                         },
                         {
-                                    "src": "https://pkdasuniversity.ac.in/appdata/events/13/Hong-kong-event_(1).jpeg",
-                                    "caption": "International Collaboration Forum with Hong Kong Metropolitan University",
+                                    "src": "Assets/Gallery/Events/010A9323.JPG",
+                                    "caption": "University Event Highlights 6",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/010A9324.JPG",
+                                    "caption": "University Event Highlights 7",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/010A9327.JPG",
+                                    "caption": "University Event Highlights 10",
+                                    "layout": "is-wide"
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (1).JPG",
+                                    "caption": "University Event Highlights 11",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (2).JPG",
+                                    "caption": "University Event Highlights 12",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (3).JPG",
+                                    "caption": "University Event Highlights 13",
+                                    "layout": "is-featured"
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (4).JPG",
+                                    "caption": "University Event Highlights 14",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (5).JPG",
+                                    "caption": "University Event Highlights 15",
                                     "layout": "is-tall"
                         },
                         {
-                                    "src": "https://pkdasuniversity.ac.in/appdata/events/9/MOU_(14).jpeg",
-                                    "caption": "The MOU Signing Ceremony",
+                                    "src": "Assets/Gallery/Events/Infra (6).JPG",
+                                    "caption": "University Event Highlights 16",
                                     "layout": ""
                         },
                         {
-                                    "src": "https://pkdasuniversity.ac.in/appdata/events/2/pk-das-event6.jpeg",
-                                    "caption": "First Governing Council Meeting",
-                                    "layout": ""
-                        },
-                        {
-                                    "src": "https://pkdasuniversity.ac.in/appdata/events/4/pk-das-event14.jpeg",
-                                    "caption": "A New Milestone in Engineering Education!",
-                                    "layout": ""
-                        },
-                        {
-                                    "src": "https://pkdasuniversity.ac.in/appdata/events/12/Aerospace-defence-summit_(4).jpeg",
-                                    "caption": "NATIONAL AEROSPACE & DEFENCE STARTUP SUMMIT – 2026",
+                                    "src": "Assets/Gallery/Events/Infra (7).JPG",
+                                    "caption": "University Event Highlights 17",
                                     "layout": "is-wide"
                         },
                         {
-                                    "src": "https://pkdasuniversity.ac.in/appdata/events/8/Aesi-Event_(10).jpeg",
-                                    "caption": "AeSI – WINGS OF OPPORTUNITY 2026",
+                                    "src": "Assets/Gallery/Events/Infra (8).JPG",
+                                    "caption": "University Event Highlights 18",
                                     "layout": ""
                         },
                         {
-                                    "src": "https://pkdasuniversity.ac.in/appdata/events/3/Pk-das-Events_(2).jpeg",
-                                    "caption": "Introduced Schools of P K Das Deemed to be University",
+                                    "src": "Assets/Gallery/Events/Infra (9).JPG",
+                                    "caption": "University Event Highlights 19",
                                     "layout": ""
                         },
                         {
-                                    "src": "https://pkdasuniversity.ac.in/appdata/events/1/edu-icons.png",
-                                    "caption": "EDU ICONS Award",
+                                    "src": "Assets/Gallery/Events/Infra (10).JPG",
+                                    "caption": "University Event Highlights 20",
+                                    "layout": "is-tall"
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (11).JPG",
+                                    "caption": "University Event Highlights 21",
                                     "layout": ""
                         },
                         {
-                                    "src": "https://pkdasuniversity.ac.in/appdata/events/14/News.png",
-                                    "caption": "PK Das Deemed-to-be University Featured in The Times of India",
+                                    "src": "Assets/Gallery/Events/Infra (12).JPG",
+                                    "caption": "University Event Highlights 22",
+                                    "layout": "is-wide"
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (13).JPG",
+                                    "caption": "University Event Highlights 23",
                                     "layout": ""
                         },
                         {
-                                    "src": "Images/events/lifetime-award-balagurusamy.jpg",
-                                    "caption": "Lifetime Achievement Award",
+                                    "src": "Assets/Gallery/Events/Infra (14).JPG",
+                                    "caption": "University Event Highlights 24",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (15).jpg",
+                                    "caption": "University Event Highlights 25",
+                                    "layout": "is-featured"
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (16).JPG",
+                                    "caption": "University Event Highlights 26",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (17).JPG",
+                                    "caption": "University Event Highlights 27",
+                                    "layout": "is-tall"
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (18).JPG",
+                                    "caption": "University Event Highlights 28",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (19).JPG",
+                                    "caption": "University Event Highlights 29",
+                                    "layout": "is-wide"
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (20).JPG",
+                                    "caption": "University Event Highlights 30",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (21).JPG",
+                                    "caption": "University Event Highlights 31",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (22).JPG",
+                                    "caption": "University Event Highlights 32",
+                                    "layout": "is-tall"
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (23).jpg",
+                                    "caption": "University Event Highlights 33",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (24).JPG",
+                                    "caption": "University Event Highlights 34",
+                                    "layout": "is-wide"
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (25).JPG",
+                                    "caption": "University Event Highlights 35",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (26).JPG",
+                                    "caption": "University Event Highlights 36",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (27).JPG",
+                                    "caption": "University Event Highlights 37",
+                                    "layout": "is-featured"
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (28).JPG",
+                                    "caption": "University Event Highlights 38",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (29).JPG",
+                                    "caption": "University Event Highlights 39",
+                                    "layout": "is-tall"
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (30).JPG",
+                                    "caption": "University Event Highlights 40",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (31).JPG",
+                                    "caption": "University Event Highlights 41",
+                                    "layout": "is-wide"
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (32).JPG",
+                                    "caption": "University Event Highlights 42",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (33).JPG",
+                                    "caption": "University Event Highlights 43",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (34).JPG",
+                                    "caption": "University Event Highlights 44",
+                                    "layout": "is-tall"
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (35).JPG",
+                                    "caption": "University Event Highlights 45",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (36).JPG",
+                                    "caption": "University Event Highlights 46",
+                                    "layout": "is-wide"
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (37).JPG",
+                                    "caption": "University Event Highlights 47",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (38).JPG",
+                                    "caption": "University Event Highlights 48",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (39).JPG",
+                                    "caption": "University Event Highlights 49",
+                                    "layout": "is-featured"
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (40).JPG",
+                                    "caption": "University Event Highlights 50",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (41).JPG",
+                                    "caption": "University Event Highlights 51",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (42).JPG",
+                                    "caption": "University Event Highlights 52",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Events/Infra (43).JPG",
+                                    "caption": "University Event Highlights 53",
                                     "layout": ""
                         }
             ],
             "infrastructure": [
                         {
-                                    "src": "img/new-img/Uni-temp (4).jpeg",
-                                    "caption": "University Campus Complex",
+                                    "src": "Assets/Gallery/Infrastructure/3D-Ai-infra (4).png",
+                                    "caption": "Campus Infrastructure & Facilities 1",
                                     "layout": "is-featured"
                         },
                         {
-                                    "src": "img/new-img/Uni-temp (2).jpeg",
-                                    "caption": "AI and GPU Computing Lab",
-                                    "layout": "is-wide"
+                                    "src": "Assets/Gallery/Infrastructure/3D-Ai-infra (5).png",
+                                    "caption": "Campus Infrastructure & Facilities 2",
+                                    "layout": ""
                         },
                         {
-                                    "src": "img/new-img/Uni-temp (3).jpeg",
-                                    "caption": "Drone Flight Testing Arena",
+                                    "src": "Assets/Gallery/Infrastructure/3D-Ai-infra (15).png",
+                                    "caption": "Campus Infrastructure & Facilities 3",
                                     "layout": "is-tall"
                         },
                         {
-                                    "src": "img/new-img/Uni-temp (6).jpeg",
-                                    "caption": "Subsonic Wind Tunnel Lab",
+                                    "src": "Assets/Gallery/Infrastructure/3D-Ai-infra (17).png",
+                                    "caption": "Campus Infrastructure & Facilities 4",
                                     "layout": ""
                         },
                         {
-                                    "src": "img/new-img/Uni-temp (1).jpeg",
-                                    "caption": "CAD CAM and 3D Prototyping Centre",
-                                    "layout": ""
-                        },
-                        {
-                                    "src": "img/new-img/Uni-temp (5).jpeg",
-                                    "caption": "Central Digital Library",
+                                    "src": "Assets/Gallery/Infrastructure/3D-Ai-infra (18).png",
+                                    "caption": "Campus Infrastructure & Facilities 5",
                                     "layout": "is-wide"
                         },
                         {
-                                    "src": "img/new-img/Library.jpg.jpeg",
-                                    "caption": "University Library",
+                                    "src": "Assets/Gallery/Infrastructure/010A0200.JPG",
+                                    "caption": "Campus Infrastructure & Facilities 6",
                                     "layout": ""
                         },
                         {
-                                    "src": "img/new-img/Library night.jpg.jpeg",
-                                    "caption": "Central Library",
+                                    "src": "Assets/Gallery/Infrastructure/010A0320.JPG",
+                                    "caption": "Campus Infrastructure & Facilities 7",
                                     "layout": ""
                         },
                         {
-                                    "src": "img/new-img/Uni-temp (7).jpeg",
-                                    "caption": "Campus Infrastructure",
+                                    "src": "Assets/Gallery/Infrastructure/infra-3d-block (1).jpg",
+                                    "caption": "Campus Infrastructure & Facilities 8",
+                                    "layout": "is-wide"
+                        },
+                        {
+                                    "src": "Assets/Gallery/Infrastructure/infra-3d-block (2).jpg",
+                                    "caption": "Campus Infrastructure & Facilities 9",
                                     "layout": ""
                         },
                         {
-                                    "src": "img/uninfra1.png",
-                                    "caption": "Academic Facilities",
+                                    "src": "Assets/Gallery/Infrastructure/infra-3d-block (3).jpg",
+                                    "caption": "Campus Infrastructure & Facilities 10",
                                     "layout": ""
                         },
                         {
-                                    "src": "img/uninfra2.png",
-                                    "caption": "Campus Facilities",
+                                    "src": "Assets/Gallery/Infrastructure/infra-3d-block (4).jpg",
+                                    "caption": "Campus Infrastructure & Facilities 11",
                                     "layout": ""
                         },
                         {
-                                    "src": "img/uninfra3.png",
-                                    "caption": "Campus Facilities",
+                                    "src": "Assets/Gallery/Infrastructure/infra-3d-block (5).jpg",
+                                    "caption": "Campus Infrastructure & Facilities 12",
+                                    "layout": ""
+                        }
+            ],
+            "posters": [
+                        {
+                                    "src": "Assets/Gallery/Posters/Poster (1).png",
+                                    "caption": "University Poster 1",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Posters/Poster (2).png",
+                                    "caption": "University Poster 2",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Posters/Poster (3).png",
+                                    "caption": "University Poster 3",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Posters/Poster (4).png",
+                                    "caption": "University Poster 4",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Posters/Poster (5).png",
+                                    "caption": "University Poster 5",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Posters/Poster (6).png",
+                                    "caption": "University Poster 6",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Posters/Poster (7).png",
+                                    "caption": "University Poster 7",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Posters/Poster (8).png",
+                                    "caption": "University Poster 8",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Posters/Poster (9).png",
+                                    "caption": "University Poster 9",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Posters/Poster (10).png",
+                                    "caption": "University Poster 10",
+                                    "layout": ""
+                        },
+                        {
+                                    "src": "Assets/Gallery/Posters/Poster (11).png",
+                                    "caption": "University Poster 11",
                                     "layout": ""
                         }
             ]
@@ -2585,7 +2742,8 @@
                     if (!currentItems.length) {
                         grid.classList.add('d-none');
                         emptyState.classList.remove('d-none');
-                        grid.innerHTML = '';
+                        grid.classList.toggle('gallery-masonry-grid--posters', category === 'posters');
+                    grid.innerHTML = '';
                         return;
                     }
 
@@ -2677,7 +2835,7 @@
                     }
                 }, { passive: true });
 
-                renderGallery('campus-life');
+                renderGallery('events');
             }
 
             if (document.readyState === 'loading') {
