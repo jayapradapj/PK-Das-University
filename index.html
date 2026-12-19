@@ -841,6 +841,7 @@
             width: 100%;
             overflow: hidden;
             background: #161b44;
+            margin-bottom:50px;
         }
 
         .admission-banner-section img {
@@ -996,9 +997,174 @@
 
         .leadership-section {
             position: relative;
-            background:
-                linear-gradient(180deg, rgba(244, 247, 252, 0.92) 0%, rgba(255, 255, 255, 0.89) 100%);
-            border-bottom: 1px solid rgba(32, 38, 87, 0.08);
+            background: #ffffff;
+            padding: 88px 0 !important;
+        }
+
+        .leadership-director-header {
+            text-align: center;
+            margin-bottom: 52px;
+        }
+
+        .leadership-heading {
+            font-size: clamp(2rem, 4vw, 2.85rem);
+            font-weight: 800;
+            line-height: 1.15;
+            color: #202657;
+            margin: 0;
+        }
+
+        .leadership-director-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            align-items: stretch;
+        }
+
+        .director-card {
+            position: relative;
+            display: block;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            text-decoration: none;
+            overflow: hidden;
+            background: #ffffff;
+            border: none;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .director-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* Left vertical rounded-top accent backdrop with outlined rotated text */
+        .director-backdrop {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 50%;
+            background: linear-gradient(180deg, #202657 0%, #2c3576 100%);
+            border-radius: 36px 0 0 0;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .director-backdrop-text {
+            position: absolute;
+            top: 18px;
+            left: 8px;
+            font-size: 3.1rem;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: 2px;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            color: transparent;
+            -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.32);
+            text-transform: uppercase;
+            white-space: nowrap;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        /* Portrait layer positioned in front of the left backdrop */
+        .director-photo-wrap {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            top: 24px;
+            z-index: 2;
+            overflow: hidden;
+            border-radius: 0 18px 0 0;
+        }
+
+        .director-photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .director-card:hover .director-photo-wrap img {
+            transform: scale(1.04);
+        }
+
+        /* Bottom color fade matching the reference */
+        .director-fade {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            background: linear-gradient(
+                to top,
+                rgba(245, 130, 32, 0.94) 0%,
+                rgba(245, 130, 32, 0.72) 12%,
+                rgba(32, 38, 87, 0.35) 24%,
+                rgba(32, 38, 87, 0) 38%
+            );
+            pointer-events: none;
+        }
+
+        .director-info {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 16px;
+            z-index: 4;
+            text-align: left;
+        }
+
+        .director-name {
+            color: #ffffff;
+            font-size: 1.08rem;
+            font-weight: 700;
+            line-height: 1.25;
+            margin: 0 0 3px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .director-role {
+            color: rgba(255, 255, 255, 0.94);
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            margin: 0;
+        }
+
+        .leadership-footer-note {
+            max-width: 780px;
+            margin: 38px auto 0;
+            text-align: center;
+            color: #555e73;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 1199.98px) {
+            .leadership-director-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 28px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .leadership-section {
+                padding: 60px 0 !important;
+            }
+
+            .leadership-director-header {
+                margin-bottom: 34px;
+            }
+
+            .leadership-director-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                max-width: 340px;
+                margin: 0 auto;
+            }
         }
 
         .research-section {
@@ -1162,7 +1328,7 @@
 
         .overlay-content h1,
         .overlay-content h2 {
-            font-size: 1.6rem;
+            font-size: 1.3rem;
             font-weight: 700;
             margin-bottom: 0.5rem;
             color: #ffffff;
@@ -1357,6 +1523,7 @@
             border-top: 1px solid rgba(255, 255, 255, 0.08);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             padding: 85px 0 !important;
+            border-radius:50px 50px 50px 50px;
         }
 
         .infra-showcase-section::before {
@@ -3088,8 +3255,7 @@
                                 <!-- Pro Chancellor: add back when the page is ready -->
                                 <a href="/administration/vice-chancellor.html" class="mega-menu-link">Vice Chancellor</a>
                                 <a href="/administration/registrar.html" class="mega-menu-link">Registrar</a>
-                                <a href="/administration/finance-officer.html" class="mega-menu-link">Finance Officer</a>
-                                <a href="/administration/chief-vigilance-officer.html" class="mega-menu-link">Chief Vigilance Officer</a>
+
                             </div>
                         </div>
 
@@ -3305,8 +3471,7 @@
                                 <!-- Pro Chancellor: add back when the page is ready -->
                                 <a href="/administration/vice-chancellor.html" class="mega-menu-link">Vice Chancellor</a>
                                 <a href="/administration/registrar.html" class="mega-menu-link">Registrar</a>
-                                <a href="/administration/finance-officer.html" class="mega-menu-link">Finance Officer</a>
-                                <a href="/administration/chief-vigilance-officer.html" class="mega-menu-link">Chief Vigilance Officer</a>
+
 
                                 <a href="/administration/board-of-management.html" class="mega-menu-link">Board of Management</a>
                                 <a href="/administration/academic-council.html" class="mega-menu-link">Academic Council</a>
@@ -4902,85 +5067,88 @@
         </div>
     </section>
 
-    <section class="py-5 leadership-section" id="leadership">
+    <section class="leadership-section" id="leadership">
         <div class="container">
-            <div class="text-center mb-5 fade-in">
-                <h6 class="text-uppercase fw-bold" style="color: var(--secondary); letter-spacing: 2px;">Guiding Force
-                </h6>
-                <h2 class="display-6 fw-bold" style="color: var(--primary);">Our Leadership</h2>
-                <div class="mx-auto mt-3 mb-5"
-                    style="width: 80px; height: 4px; background: var(--secondary); border-radius: 2px;"></div>
+            <div class="leadership-director-header">
+                <h2 class="leadership-heading">Our Leadership</h2>
             </div>
 
-            <div class="row g-4 justify-content-center">
-                <div class="col-sm-6 col-lg-3">
-                    <div
-                        class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 hover-lift leadership-card position-relative">
-                        <img src="https://nasccbe.ac.in/wp-content/uploads/2022/06/shri.p.k.png"
-                            onerror="this.src='https://i.pinimg.com/736x/9e/83/75/9e837528f01cf3f42119c5aeeed1b336.jpg';"
-                            class="card-img-top" alt="Founder Chairman">
-                        <div class="card-body text-center p-4">
-                            <h5 class="fw-bold mb-1" style="color: var(--primary);">Late Shri. P.K. Das</h5>
-                            <p class="text-muted small text-uppercase fw-bold mb-3"
-                                style="letter-spacing: 1px; color: var(--secondary) !important;">Founder Chairman</p>
-                            <a href="https://pkdasuniversity.ac.in/about/founder-chairman"
-                                class="stretched-link text-decoration-none fw-semibold"
-                                style="color: var(--primary);">Read Profile <i class="bi bi-arrow-right ms-1"></i></a>
-                        </div>
+            <div class="leadership-director-grid">
+                <a href="https://pkdasuniversity.ac.in/about/founder-chairman" class="director-card">
+                    <div class="director-backdrop" aria-hidden="true">
+                        <span class="director-backdrop-text">PKDDU</span>
                     </div>
-                </div>
+                    <div class="director-photo-wrap">
+                        <img src="Assets/Founders/shri.p.png"
+                            onerror="this.src='https://i.pinimg.com/736x/9e/83/75/9e837528f01cf3f42119c5aeeed1b336.jpg';"
+                            alt="Founder Chairman">
+                    </div>
+                    <div class="director-fade" aria-hidden="true"></div>
+                    <div class="director-info">
+                        <h3 class="director-name">Late Shri. P.K. Das</h3>
+                        <p class="director-role">Founder Chairman</p>
+                    </div>
+                </a>
 
-                <div class="col-sm-6 col-lg-3">
-                    <div
-                        class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 hover-lift leadership-card position-relative">
-                        <img src="https://nasccbe.ac.in/wp-content/uploads/2026/03/krishna-das.jpg"
-                            onerror="this.src='https://i.pinimg.com/736x/9e/83/75/9e837528f01cf3f42119c5aeeed1b336.jpg';"
-                            class="card-img-top" alt="Chancellor">
-                        <div class="card-body text-center p-4">
-                            <h5 class="fw-bold mb-1" style="color: var(--primary);">Adv. Dr. P. Krishna Das</h5>
-                            <p class="text-muted small text-uppercase fw-bold mb-3"
-                                style="letter-spacing: 1px; color: var(--secondary) !important;">Chancellor</p>
-                            <a href="https://pkdasuniversity.ac.in/about/chancellor"
-                                class="stretched-link text-decoration-none fw-semibold"
-                                style="color: var(--primary);">Read Profile <i class="bi bi-arrow-right ms-1"></i></a>
-                        </div>
+                <a href="https://pkdasuniversity.ac.in/about/chancellor" class="director-card">
+                    <div class="director-backdrop" aria-hidden="true">
+                        <span class="director-backdrop-text">PKDDU</span>
                     </div>
-                </div>
+                    <div class="director-photo-wrap">
+                        <img src="Assets/Founders/krishna-das.png"
+                            onerror="this.src='https://i.pinimg.com/736x/9e/83/75/9e837528f01cf3f42119c5aeeed1b336.jpg';"
+                            alt="Chancellor">
+                    </div>
+                    <div class="director-fade" aria-hidden="true"></div>
+                    <div class="director-info">
+                        <h3 class="director-name">Adv. Dr. P. Krishna Das</h3>
+                        <p class="director-role">Chancellor</p>
+                    </div>
+                </a>
 
-                <div class="col-sm-6 col-lg-3">
-                    <div
-                        class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 hover-lift leadership-card position-relative">
-                        <img src="https://nasccbe.ac.in/wp-content/uploads/2026/03/ceo-and-secretary-2-1.jpg"
-                            onerror="this.src='https://i.pinimg.com/736x/9e/83/75/9e837528f01cf3f42119c5aeeed1b336.jpg';"
-                            class="card-img-top" alt="Pro Chancellor">
-                        <div class="card-body text-center p-4">
-                            <h5 class="fw-bold mb-1" style="color: var(--primary);">Dr. P. Krishna Kumar</h5>
-                            <p class="text-muted small text-uppercase fw-bold mb-3"
-                                style="letter-spacing: 1px; color: var(--secondary) !important;">Pro Chancellor</p>
-                            <a href="https://pkdasuniversity.ac.in/about/pro-chancellor"
-                                class="stretched-link text-decoration-none fw-semibold"
-                                style="color: var(--primary);">Read Profile <i class="bi bi-arrow-right ms-1"></i></a>
-                        </div>
+                <a href="https://pkdasuniversity.ac.in/about/pro-chancellor" class="director-card">
+                    <div class="director-backdrop" aria-hidden="true">
+                        <span class="director-backdrop-text">PKDDU</span>
                     </div>
-                </div>
+                    <div class="director-photo-wrap">
+                        <img src="Assets/Founders/ceo-and-secretary-2-1.png"
+                            onerror="this.src='https://i.pinimg.com/736x/9e/83/75/9e837528f01cf3f42119c5aeeed1b336.jpg';"
+                            alt="Pro Chancellor">
+                    </div>
+                    <div class="director-fade" aria-hidden="true"></div>
+                    <div class="director-info">
+                        <h3 class="director-name">Dr. P. Krishna Kumar</h3>
+                        <p class="director-role">Pro Chancellor</p>
+                    </div>
+                </a>
 
-                <div class="col-sm-6 col-lg-3">
-                    <div
-                        class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 hover-lift leadership-card position-relative">
-                        <img src="https://pkdasuniversity.ac.in/uploads/2026/07/dr-h-n-nagarajaj-executive-director.JPG"
-                            onerror="this.src='https://i.pinimg.com/736x/9e/83/75/9e837528f01cf3f42119c5aeeed1b336.jpg';"
-                            class="card-img-top" alt="Vice Chancellor">
-                        <div class="card-body text-center p-4">
-                            <h5 class="fw-bold mb-1" style="color: var(--primary);">Dr. H. N. Nagaraja</h5>
-                            <p class="text-muted small text-uppercase fw-bold mb-3"
-                                style="letter-spacing: 1px; color: var(--secondary) !important;">Vice Chancellor</p>
-                            <a href="https://pkdasuniversity.ac.in/about/vice-chancellor"
-                                class="stretched-link text-decoration-none fw-semibold"
-                                style="color: var(--primary);">Read Profile <i class="bi bi-arrow-right ms-1"></i></a>
-                        </div>
+                <a href="https://pkdasuniversity.ac.in/about/vice-chancellor" class="director-card">
+                    <div class="director-backdrop" aria-hidden="true">
+                        <span class="director-backdrop-text">PKDDU</span>
                     </div>
-                </div>
+                    <div class="director-photo-wrap">
+                        <img src="Assets/Founders/dr-h-n-nagarajaj-executive-director.png"
+                            onerror="this.src='https://i.pinimg.com/736x/9e/83/75/9e837528f01cf3f42119c5aeeed1b336.jpg';"
+                            alt="Vice Chancellor">
+                    </div>
+                    <div class="director-fade" aria-hidden="true"></div>
+                    <div class="director-info">
+                        <h3 class="director-name">Dr. H. N. Nagaraja</h3>
+                        <p class="director-role">Vice Chancellor</p>
+                    </div>
+                </a>
             </div>
+
+        </div>
+    </section>
+        <section class="admission-banner-section" aria-label="Admission Open Now 2027 - 2028">
+        <img src="Assets/admission-banner-2027.jpg" alt="P K DAS Deemed to be University - Admission Open Now 2027 - 2028">
+        <div class="admission-banner-overlay" aria-hidden="true"></div>
+        <div class="admission-banner-text">
+            <h2 class="admission-banner-title">
+                ADMISSION OPEN NOW <br>
+                <span>2027 - 2028</span>
+            </h2>
         </div>
     </section>
 
@@ -5076,16 +5244,7 @@
         </div>
     </section>
 
-    <section class="admission-banner-section" aria-label="Admission Open Now 2027 - 2028">
-        <img src="Assets/admission-banner-2027.jpg" alt="P K DAS Deemed to be University - Admission Open Now 2027 - 2028">
-        <div class="admission-banner-overlay" aria-hidden="true"></div>
-        <div class="admission-banner-text">
-            <h2 class="admission-banner-title">
-                ADMISSION OPEN NOW <br>
-                <span>2027 - 2028</span>
-            </h2>
-        </div>
-    </section>
+
 
     <footer class="pk-footer">
         <div class="container">
