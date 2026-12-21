@@ -1,8 +1,8 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 
 <head>
-    <!-- Google tag (gtag.js) -->
+    
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-6RSTQHFZG2"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -18,7 +18,7 @@
     <meta name="description" content="Explore the vibrant campus, memorable events and everyday experiences at P K DAS University." />
     <meta name="robots" content="index, follow" />
 
-    <link rel="icon" type="image/png" href="https://nehrucolleges.com/assets/ngi/top-colleges-in-coimbatore/favicons/favicon-16x16.png" sizes="16x16">
+    <link rel="icon" type="image/png" href="Assets/favucon-logo.png" sizes="16x16">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,11 +27,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <style>
-        /* ==========================================================
-           1. Variables, Base Typography & Utilities
-           ========================================================== */
 
-        :root {
+:root {
             --pk-primary: #202657;
             --pk-primary-dark: #12163b;
             --pk-secondary: #F58220;
@@ -100,11 +97,7 @@
             overflow-x: clip;
         }
 
-        /* ==========================================================
-           2. Navbar, Mega Menu & Offcanvas Navigation
-           ========================================================== */
-
-        .contemporary-navbar {
+.contemporary-navbar {
             position: fixed;
             top: 0;
             left: 0;
@@ -622,10 +615,9 @@
             position: absolute;
             top: 80%;
             left: 50%;
-            width: min(1000px, calc(100% - 32px));
+            width: min(960px, calc(100% - 32px));
             background: var(--nav-white);
             border: 1px solid var(--nav-border);
-            border-bottom: 3px solid var(--nav-secondary);
             border-radius: 0 0 16px 16px;
             box-shadow: 0 18px 40px rgba(15, 20, 56, 0.14);
             opacity: 0;
@@ -633,11 +625,27 @@
             transform: translate(-50%, -8px);
             pointer-events: none;
             transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1),
-            transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
-            visibility 0.24s ease;
+                transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0.24s ease,
+                width 0.2s ease;
             z-index: 1039;
             max-height: 70vh;
             overflow-y: auto;
+        }
+
+.ap-mega-dropdown.cols-1 {
+            width: 340px;
+            max-width: calc(100% - 32px);
+        }
+
+        .ap-mega-dropdown.cols-2 {
+            width: 650px;
+            max-width: calc(100% - 32px);
+        }
+
+        .ap-mega-dropdown.cols-3 {
+            width: 960px;
+            max-width: calc(100% - 32px);
         }
 
         .ap-mega-dropdown.is-open {
@@ -649,34 +657,40 @@
 
         .ap-mega-panel {
             display: none;
-            padding: 18px 22px 20px;
+            padding: 14px 18px 16px;
         }
 
         .ap-mega-panel.is-active {
             display: block;
         }
 
+        .ap-grid-1 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
         .ap-grid-2 {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
+            gap: 18px;
         }
 
         .ap-grid-3 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 18px 20px;
+            gap: 16px 18px;
         }
 
         .ap-mega-dropdown .mega-col-title {
-            font-size: 0.74rem;
-            margin-bottom: 10px;
-            padding-bottom: 6px;
+            font-size: 0.72rem;
+            margin-bottom: 8px;
+            padding-bottom: 5px;
         }
 
         .ap-mega-dropdown .mega-menu-link {
-            font-size: 0.84rem;
-            padding: 5px 8px;
+            font-size: 0.83rem;
+            padding: 4px 8px;
             line-height: 1.35;
         }
 
@@ -750,11 +764,7 @@
             background-color: var(--nav-primary, #202657) !important;
         }
 
-        /* ==========================================================
-           3. Page Sections & Components
-           ========================================================== */
-
-        .nav-link {
+.nav-link {
             font-size: 15px;
             font-weight: 500;
             color: #202657 !important;
@@ -977,8 +987,7 @@
             transition: opacity 0.35s ease;
         }
 
-        /* Row-by-row uniform column sizing so newest items appear across the top row in order */
-        .gallery-tile.is-wide,
+.gallery-tile.is-wide,
         .gallery-tile.is-tall,
         .gallery-tile.is-featured {
             grid-column: auto;
@@ -1007,8 +1016,7 @@
             transform: scale(1.04);
         }
 
-        /* Uniform card sizes for Infrastructure and Posters tabs */
-        .gallery-masonry-grid--infrastructure,
+.gallery-masonry-grid--infrastructure,
         .gallery-masonry-grid--posters {
             align-items: stretch;
         }
@@ -1190,11 +1198,7 @@
             right: 20px;
         }
 
-        /* ==========================================================
-           4. Footer & Floating Action Dock
-           ========================================================== */
-
-        .pk-apply-btn {
+.pk-apply-btn {
             transition: all 0.3s ease;
         }
 
@@ -1393,11 +1397,7 @@
             font-size: 12px;
         }
 
-        /* ==========================================================
-           5. Keyframe Animations
-           ========================================================== */
-
-        @keyframes menuPulse {
+@keyframes menuPulse {
             0% {
                 transform: scale(0.95);
                 box-shadow: 0 0 0 0 rgba(245, 130, 32, 0.7);
@@ -1421,11 +1421,7 @@
             }
         }
 
-        /* ==========================================================
-           6. Responsive Media Queries
-           ========================================================== */
-
-        @media (min-width: 992px) {
+@media (min-width: 992px) {
             body {
                 padding-bottom: 0;
             }
@@ -1915,9 +1911,8 @@
                 grid-template-columns: 1fr;
             }
         }
-    
-        /* Creative Navbar Apply Now CTA */
-        .nav-apply-btn {
+
+.nav-apply-btn {
             position: relative;
             display: inline-flex;
             align-items: center;
@@ -2004,15 +1999,15 @@
         <div class="container d-flex align-items-center justify-content-between">
             <a class="navbar-brand contemporary-brand py-0 me-2 me-lg-4" href="/index.html">
                 <img src="https://pkdasuniversity.ac.in/assets/images/home/pk-das-logo-white.png"
-                    onerror="this.onerror=null;this.src='/img/logo.png';" alt="P K DAS University"
+                    onerror="this.onerror=null;this.src='/Assets/images/logo.png';" alt="P K DAS University"
                     class="contemporary-logo logo-white">
-                <img src="/img/logo.png" alt="P K DAS University" class="contemporary-logo logo-color">
+                <img src="/Assets/images/logo.png" alt="P K DAS University" class="contemporary-logo logo-color">
             </a>
 
             <ul class="navbar-nav mx-auto align-items-center d-none d-xl-flex contemporary-quick-nav">
 
                 <li class="nav-item">
-                    <a class="nav-link" href="/about-us.html">About Us</a>
+                    <a class="nav-link" href="https://pkdasuniversity.ac.in/about-us">About Us</a>
                 </li>
                 <li class="nav-item" data-ap-target="schools">
                     <a class="nav-link ap-nav-trigger" href="/index.html#school_categories" aria-expanded="false"
@@ -2124,7 +2119,7 @@
                 </div>
 
                 <div class="ap-mega-panel" id="ap-panel-academics" data-ap-panel="academics">
-                    <div class="ap-grid-3">
+                    <div class="ap-grid-2">
                         <div class="mega-col">
                             <div class="mega-col-title">
                                 <span>ACADEMIC DOCUMENTS</span>
@@ -2161,7 +2156,7 @@
                 </div>
 
                  <div class="ap-mega-panel" id="ap-panel-examination" data-ap-panel="examination">
-                    <div class="ap-grid-3">
+                    <div class="ap-grid-1">
                         <div class="mega-col">
                             <div class="mega-col-title">
                                 <span>EXAMINATIONS</span>
@@ -2179,7 +2174,7 @@
                     </div>
                 </div>
                 <div class="ap-mega-panel" id="ap-panel-administration" data-ap-panel="administration">
-                    <div class="ap-grid-3">
+                    <div class="ap-grid-2">
                         <div class="mega-col">
                             <div class="mega-col-title">
                                 <span>EXECUTIVE LEADERSHIP</span>
@@ -2194,20 +2189,7 @@
                             </div>
                         </div>
 
-                   <!--   <div class="mega-col">
-                            <div class="mega-col-title">
-                                <span>STATUTORY BODIES</span>
-                                <i class="bi bi-diagram-3-fill"></i>
-                            </div>
-                            <div class="mega-links-wrap">
-                                <a href="/administration/board-of-management.html" class="mega-menu-link">Board of Management</a>
-                                <a href="/administration/academic-council.html" class="mega-menu-link">Academic Council</a>
-                                <a href="/administration/board-of-studies.html" class="mega-menu-link">Boards of Studies</a>
-                                <a href="/administration/finance-committee.html" class="mega-menu-link">Finance Committee</a>
-                            </div>
-                        </div> -->
-
-                        <div class="mega-col">
+<div class="mega-col">
                             <div class="mega-col-title">
                                 <span>UGC &amp; REGULATORY DOCUMENTS</span>
                                 <i class="bi bi-file-earmark-text-fill"></i>
@@ -2224,26 +2206,8 @@
                     </div>
                 </div>
 
-                <!-- ADMISSIONS 
-                <div class="ap-mega-panel" id="ap-panel-admissions" data-ap-panel="admissions">
+<div class="ap-mega-panel" id="ap-panel-research" data-ap-panel="research">
                     <div class="ap-grid-1">
-                        <div class="mega-col">
-                            <div class="mega-col-title">
-                                <span>ADMISSIONS</span>
-                                <i class="bi bi-person-plus-fill"></i>
-                            </div>
-                            <div class="mega-links-wrap">
-                                <a href="/admissions/process.html" class="mega-menu-link">Admission Process &amp; Eligibility</a>
-                                <a href="/admissions/fee-structure.html" class="mega-menu-link">Fee Structure &amp; Refund Policy</a>
-                                <a href="/admissions/scholarships.html" class="mega-menu-link">Scholarships &amp; Fellowships</a>
-                                <a href="https://applynow.pkdasuniversity.net" class="mega-menu-link fw-bold" target="_blank" rel="noopener noreferrer">Apply Online</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>-->
-
-                <div class="ap-mega-panel" id="ap-panel-research" data-ap-panel="research">
-                    <div class="ap-grid-2">
                         <div class="mega-col">
                             <div class="mega-col-title">
                                 <span>RESEARCH &amp; DOCTORAL STUDIES</span>
@@ -2266,7 +2230,7 @@
 
         <div class="offcanvas-header">
             <div class="d-flex align-items-center gap-3">
-                <img src="/img/logo.png" alt="P K DAS University" height="42" style="object-fit: contain;">
+                <img src="/Assets/images/logo.png" alt="P K DAS University" height="42" style="object-fit: contain;">
                 <div>
                     <h6 class="offcanvas-title" id="siteMenuOffcanvasLabel">
                         P K DAS DEEMED TO BE UNIVERSITY
@@ -2294,15 +2258,10 @@
                         class="btn btn-sm btn-primary-contemporary px-3 py-1">
                         Apply Online <i class="bi bi-arrow-right ms-1"></i>
                     </a>
-                    <!-- Brochure is hidden until the real brochure page / PDF is ready (it pointed to "under construction"):
-                    <a href="/brochure.html"
-                        class="btn btn-sm btn-outline-contemporary px-3 py-1 npfWidgetButton npfWidget-14a27886d392b2febe0c08280439adfd">
-                        Brochure
-                    </a> -->
+                    
                 </div>
             </div>
 
-            <!-- Accordion: same sections and links as the top navbar -->
             <div class="offcanvas-ap-section">
                 <div class="row g-3">
 
@@ -2313,7 +2272,7 @@
                         </button>
                         <div class="ap-mobile-acc-body">
                             <div class="mega-links-wrap">
-                                <a href="/about-us.html" class="mega-menu-link">About P K DAS</a>
+                                <a href="https://pkdasuniversity.ac.in/about-us" class="mega-menu-link">About P K DAS</a>
                                 <a href="/gallery.html" class="mega-menu-link">Campus &amp; Gallery</a>
                             </div>
                         </div>
@@ -2383,17 +2342,11 @@
                             <div class="mega-links-wrap">
                                 <a href="/administration/founder-chairman.html" class="mega-menu-link">Founder Chairman</a>
                                 <a href="/administration/chancellor.html" class="mega-menu-link">Chancellor</a>
-                                <!-- Pro Chancellor: add back when the page is ready -->
+                                
                                 <a href="/administration/vice-chancellor.html" class="mega-menu-link">Vice Chancellor</a>
                                 <a href="/administration/registrar.html" class="mega-menu-link">Registrar</a>
 
-
-                                <!--<a href="/administration/board-of-management.html" class="mega-menu-link">Board of Management</a>
-                                <a href="/administration/academic-council.html" class="mega-menu-link">Academic Council</a>
-                                <a href="/administration/board-of-studies.html" class="mega-menu-link">Boards of Studies</a>
-                                <a href="/administration/finance-committee.html" class="mega-menu-link">Finance Committee</a>-->
-
-                                <a href="/Assets/Documents/UGC Notification_PK Das Deemed to be University.pdf" class="mega-menu-link"
+<a href="/Assets/Documents/UGC Notification_PK Das Deemed to be University.pdf" class="mega-menu-link"
                                     target="_blank" rel="noopener noreferrer">UGC Notifications</a>
                                 <a href="/Assets/Documents/UGC Gazette-6th June 2026.pdf" class="mega-menu-link"
                                     target="_blank" rel="noopener noreferrer">UGC Gazette Notifications</a>
@@ -2403,23 +2356,7 @@
                         </div>
                     </div>
 
-                    <!--<div class="col-12">
-                        <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
-                            <span><i class="bi bi-person-plus-fill me-2" style="color: var(--nav-secondary);"></i>ADMISSIONS</span>
-                            <i class="bi bi-chevron-down"></i>
-                        </button>
-                        <div class="ap-mobile-acc-body">
-                            <div class="mega-links-wrap">
-                                <a href="/admissions/process.html" class="mega-menu-link">Admission Process &amp; Eligibility</a>
-                                <a href="/admissions/fee-structure.html" class="mega-menu-link">Fee Structure &amp; Refund Policy</a>
-                                <a href="/admissions/scholarships.html" class="mega-menu-link">Scholarships &amp; Fellowships</a>
-                                <a href="https://applynow.pkdasuniversity.net" class="mega-menu-link fw-bold" target="_blank"
-                                    rel="noopener noreferrer">Apply Online</a>
-                            </div>
-                        </div>
-                    </div>-->
-
-                    <div class="col-md-6">
+<div class="col-md-6">
                         <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
                             <span><i class="bi bi-journal-text me-2" style="color: var(--nav-secondary);"></i>RESEARCH</span>
                             <i class="bi bi-chevron-down"></i>
@@ -2436,8 +2373,7 @@
                 </div>
             </div>
 
-            <!-- Admissions call-to-action and helpdesk (kept from the old menu) -->
-            <div class="mega-offcanvas-grid">
+<div class="mega-offcanvas-grid">
                 <div class="mega-col">
                     <div class="mega-col-title">
                         <span>ADMISSIONS &amp; ASSISTANCE</span>
@@ -3378,8 +3314,7 @@
         })();
     </script>
 
-    <!-- === ACADEMICS & POLICIES MEGA MENU JS === -->
-    <script>
+<script>
         (function () {
             function initAcademicsPoliciesMenu() {
                 const navbar = document.querySelector('.contemporary-navbar');
@@ -3402,6 +3337,17 @@
                         if (a) a.setAttribute('aria-expanded', match ? 'true' : 'false');
                     });
                     panels.forEach(p => p.classList.toggle('is-active', p.getAttribute('data-ap-panel') === target));
+
+                    // Simple width switch: 1 col = 340px, 2 cols = 650px, 3 cols = 960px
+                    const activePanel = document.getElementById('ap-panel-' + target);
+                    dropdown.classList.remove('cols-1', 'cols-2', 'cols-3');
+                    if (activePanel && activePanel.querySelector('.ap-grid-1')) {
+                        dropdown.classList.add('cols-1');
+                    } else if (activePanel && activePanel.querySelector('.ap-grid-2')) {
+                        dropdown.classList.add('cols-2');
+                    } else {
+                        dropdown.classList.add('cols-3');
+                    }
                 }
 
                 function scheduleClose() {
@@ -3478,7 +3424,7 @@
             }
         })();
     </script>
-    <!-- === END ACADEMICS & POLICIES MEGA MENU JS === -->
+    
 </body>
 
 </html>

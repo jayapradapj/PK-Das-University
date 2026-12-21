@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 
 <head>
@@ -52,9 +52,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <style>
-        /* ==========================================================
-           1. Variables, Base Typography & Utilities
-           ========================================================== */
 
         :root {
             --primary: #202657;
@@ -115,8 +112,7 @@
             display: block;
         }
 
-
-        .contemporary-navbar {
+.contemporary-navbar {
             position: fixed;
             top: 0;
             left: 0;
@@ -156,6 +152,16 @@
 
         .contemporary-navbar.scrolled .contemporary-logo {
             height: 44px;
+        }
+
+        .logo-color {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
         }
 
         .contemporary-navbar.scrolled .logo-white {
@@ -271,8 +277,7 @@
             box-shadow: 0 4px 16px rgba(245, 130, 32, 0.35);
         }
 
-        /* Creative Navbar Apply Now CTA */
-        .nav-apply-btn {
+.nav-apply-btn {
             position: relative;
             display: inline-flex;
             align-items: center;
@@ -714,7 +719,7 @@
             position: absolute;
             top: 80%;
             left: 50%;
-            width: min(1000px, calc(100% - 32px));
+            width: min(960px, calc(100% - 32px));
             background: var(--nav-white);
             border: 1px solid var(--nav-border);
             border-radius: 0 0 16px 16px;
@@ -725,10 +730,26 @@
             pointer-events: none;
             transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1),
                 transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
-                visibility 0.24s ease;
+                visibility 0.24s ease,
+                width 0.2s ease;
             z-index: 1039;
             max-height: 70vh;
             overflow-y: auto;
+        }
+
+.ap-mega-dropdown.cols-1 {
+            width: 340px;
+            max-width: calc(100% - 32px);
+        }
+
+        .ap-mega-dropdown.cols-2 {
+            width: 650px;
+            max-width: calc(100% - 32px);
+        }
+
+        .ap-mega-dropdown.cols-3 {
+            width: 960px;
+            max-width: calc(100% - 32px);
         }
 
         .ap-mega-dropdown.is-open {
@@ -740,34 +761,40 @@
 
         .ap-mega-panel {
             display: none;
-            padding: 18px 22px 20px;
+            padding: 14px 18px 16px;
         }
 
         .ap-mega-panel.is-active {
             display: block;
         }
 
+        .ap-grid-1 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
         .ap-grid-2 {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
+            gap: 18px;
         }
 
         .ap-grid-3 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 18px 20px;
+            gap: 16px 18px;
         }
 
         .ap-mega-dropdown .mega-col-title {
-            font-size: 0.74rem;
-            margin-bottom: 10px;
-            padding-bottom: 6px;
+            font-size: 0.72rem;
+            margin-bottom: 8px;
+            padding-bottom: 5px;
         }
 
         .ap-mega-dropdown .mega-menu-link {
-            font-size: 0.84rem;
-            padding: 5px 8px;
+            font-size: 0.83rem;
+            padding: 4px 8px;
             line-height: 1.35;
         }
 
@@ -810,11 +837,7 @@
             display: block;
         }
 
-        /* ==========================================================
-           3. Page Sections & Components
-           ========================================================== */
-
-        .hero-title {
+.hero-title {
             font-size: clamp(2.2rem, 3.5vw, 5rem);
             font-weight: 800;
             line-height: 1.15;
@@ -841,7 +864,6 @@
             width: 100%;
             overflow: hidden;
             background: #161b44;
-            margin-bottom:50px;
         }
 
         .admission-banner-section img {
@@ -957,7 +979,7 @@
             transform: translateY(-50%);
             width: 500px;
             height: 500px;
-            background-image: url('Images/pkdas-seal.png');
+            background-image: url('Assets/images/pkdas-seal.png');
             background-size: contain;
             background-repeat: no-repeat;
             background-position: center;
@@ -982,7 +1004,7 @@
             padding: 5rem 0;
             background:
                 linear-gradient(135deg, rgba(244, 247, 252, 0.91) 0%, rgba(255, 255, 255, 0.87) 100%),
-                url('img/new-img/Uni-temp (2).jpeg') center/cover no-repeat fixed;
+                url('Assets/images/new-img/Uni-temp (2).jpeg') center/cover no-repeat fixed;
             border-top: 1px solid rgba(32, 38, 87, 0.06);
             border-bottom: 1px solid rgba(32, 38, 87, 0.06);
         }
@@ -991,7 +1013,7 @@
             position: relative;
             background:
                 linear-gradient(180deg, rgba(248, 250, 253, 0.92) 0%, rgba(238, 243, 250, 0.90) 100%),
-                url('img/new-img/Uni-temp (3).jpeg') center/cover no-repeat;
+                url('Assets/images/new-img/Uni-temp (3).jpeg') center/cover no-repeat;
             border-top: 1px solid #e2e8f0;
         }
 
@@ -1037,7 +1059,6 @@
             transform: translateY(-6px);
         }
 
-        /* Left vertical rounded-top accent backdrop with outlined rotated text */
         .director-backdrop {
             position: absolute;
             top: 0;
@@ -1068,7 +1089,6 @@
             pointer-events: none;
         }
 
-        /* Portrait layer positioned in front of the left backdrop */
         .director-photo-wrap {
             position: absolute;
             left: 0;
@@ -1093,7 +1113,6 @@
             transform: scale(1.04);
         }
 
-        /* Bottom color fade matching the reference */
         .director-fade {
             position: absolute;
             inset: 0;
@@ -1533,7 +1552,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: url('Images/proposed-infra-blueprint.png');
+            background-image: url('Assets/images/proposed-infra-blueprint.png');
             background-size: max(1350px, 90vw) auto;
             background-repeat: no-repeat;
             background-position: center 25px;
@@ -1982,8 +2001,7 @@
             right: -12px;
         }
 
-
-        footer {
+footer {
             background: #202657;
             color: #fff;
         }
@@ -2184,11 +2202,7 @@
             font-size: 12px;
         }
 
-        /* ==========================================================
-           5. Keyframe Animations
-           ========================================================== */
-
-        @keyframes menuPulse {
+@keyframes menuPulse {
             0% {
                 transform: scale(0.95);
                 box-shadow: 0 0 0 0 rgba(245, 130, 32, 0.7);
@@ -2204,10 +2218,6 @@
                 box-shadow: 0 0 0 0 rgba(245, 130, 32, 0);
             }
         }
-
-        /* ==========================================================
-           6. Responsive Media Queries
-           ========================================================== */
 
         @media (max-width: 768px) {
             .hero-title {
@@ -2242,7 +2252,7 @@
                 margin-top: 0 !important;
                 background:
                     linear-gradient(180deg, rgba(16, 20, 56, 0.82) 0%, rgba(32, 38, 87, 0.72) 50%, rgba(16, 20, 56, 0.90) 100%),
-                    url("img/new-img/Uni-temp (4).jpeg");
+                    url("Assets/images/new-img/Uni-temp (4).jpeg");
                 background-size: cover;
                 background-position: center top;
             }
@@ -3068,15 +3078,15 @@
         <div class="container d-flex align-items-center justify-content-between">
             <a class="navbar-brand contemporary-brand py-0 me-2 me-lg-4" href="/index.html">
                 <img src="https://pkdasuniversity.ac.in/assets/images/home/pk-das-logo-white.png"
-                    onerror="this.onerror=null;this.src='/img/logo.png';" alt="P K DAS University"
+                    onerror="this.onerror=null;this.src='/Assets/images/logo.png';" alt="P K DAS University"
                     class="contemporary-logo logo-white">
-                <img src="/img/logo.png" alt="P K DAS University" class="contemporary-logo logo-color">
+                <img src="/Assets/images/logo.png" alt="P K DAS University" class="contemporary-logo logo-color">
             </a>
 
             <ul class="navbar-nav mx-auto align-items-center d-none d-xl-flex contemporary-quick-nav">
 
                 <li class="nav-item">
-                    <a class="nav-link" href="/about-us.html">About Us</a>
+                    <a class="nav-link" href="https://pkdasuniversity.ac.in/about-us">About Us</a>
                 </li>
                 <li class="nav-item" data-ap-target="schools">
                     <a class="nav-link ap-nav-trigger" href="/index.html#school_categories" aria-expanded="false"
@@ -3188,7 +3198,7 @@
                 </div>
 
                 <div class="ap-mega-panel" id="ap-panel-academics" data-ap-panel="academics">
-                    <div class="ap-grid-3">
+                    <div class="ap-grid-2">
                         <div class="mega-col">
                             <div class="mega-col-title">
                                 <span>ACADEMIC DOCUMENTS</span>
@@ -3225,7 +3235,7 @@
                 </div>
 
                  <div class="ap-mega-panel" id="ap-panel-examination" data-ap-panel="examination">
-                    <div class="ap-grid-3">
+                    <div class="ap-grid-1">
                         <div class="mega-col">
                             <div class="mega-col-title">
                                 <span>EXAMINATIONS</span>
@@ -3243,7 +3253,7 @@
                     </div>
                 </div>
                 <div class="ap-mega-panel" id="ap-panel-administration" data-ap-panel="administration">
-                    <div class="ap-grid-3">
+                    <div class="ap-grid-2">
                         <div class="mega-col">
                             <div class="mega-col-title">
                                 <span>EXECUTIVE LEADERSHIP</span>
@@ -3258,20 +3268,7 @@
                             </div>
                         </div>
 
-                   <!--   <div class="mega-col">
-                            <div class="mega-col-title">
-                                <span>STATUTORY BODIES</span>
-                                <i class="bi bi-diagram-3-fill"></i>
-                            </div>
-                            <div class="mega-links-wrap">
-                                <a href="/administration/board-of-management.html" class="mega-menu-link">Board of Management</a>
-                                <a href="/administration/academic-council.html" class="mega-menu-link">Academic Council</a>
-                                <a href="/administration/board-of-studies.html" class="mega-menu-link">Boards of Studies</a>
-                                <a href="/administration/finance-committee.html" class="mega-menu-link">Finance Committee</a>
-                            </div>
-                        </div> -->
-
-                        <div class="mega-col">
+<div class="mega-col">
                             <div class="mega-col-title">
                                 <span>UGC &amp; REGULATORY DOCUMENTS</span>
                                 <i class="bi bi-file-earmark-text-fill"></i>
@@ -3288,26 +3285,8 @@
                     </div>
                 </div>
 
-                <!-- ADMISSIONS 
-                <div class="ap-mega-panel" id="ap-panel-admissions" data-ap-panel="admissions">
+<div class="ap-mega-panel" id="ap-panel-research" data-ap-panel="research">
                     <div class="ap-grid-1">
-                        <div class="mega-col">
-                            <div class="mega-col-title">
-                                <span>ADMISSIONS</span>
-                                <i class="bi bi-person-plus-fill"></i>
-                            </div>
-                            <div class="mega-links-wrap">
-                                <a href="/admissions/process.html" class="mega-menu-link">Admission Process &amp; Eligibility</a>
-                                <a href="/admissions/fee-structure.html" class="mega-menu-link">Fee Structure &amp; Refund Policy</a>
-                                <a href="/admissions/scholarships.html" class="mega-menu-link">Scholarships &amp; Fellowships</a>
-                                <a href="https://applynow.pkdasuniversity.net" class="mega-menu-link fw-bold" target="_blank" rel="noopener noreferrer">Apply Online</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>-->
-
-                <div class="ap-mega-panel" id="ap-panel-research" data-ap-panel="research">
-                    <div class="ap-grid-2">
                         <div class="mega-col">
                             <div class="mega-col-title">
                                 <span>RESEARCH &amp; DOCTORAL STUDIES</span>
@@ -3330,7 +3309,7 @@
 
         <div class="offcanvas-header">
             <div class="d-flex align-items-center gap-3">
-                <img src="/img/logo.png" alt="P K DAS University" height="42" style="object-fit: contain;">
+                <img src="/Assets/images/logo.png" alt="P K DAS University" height="42" style="object-fit: contain;">
                 <div>
                     <h6 class="offcanvas-title" id="siteMenuOffcanvasLabel">
                         P K DAS DEEMED TO BE UNIVERSITY
@@ -3358,15 +3337,10 @@
                         class="btn btn-sm btn-primary-contemporary px-3 py-1">
                         Apply Online <i class="bi bi-arrow-right ms-1"></i>
                     </a>
-                    <!-- Brochure is hidden until the real brochure page / PDF is ready (it pointed to "under construction"):
-                    <a href="/brochure.html"
-                        class="btn btn-sm btn-outline-contemporary px-3 py-1 npfWidgetButton npfWidget-14a27886d392b2febe0c08280439adfd">
-                        Brochure
-                    </a> -->
+                    
                 </div>
             </div>
 
-            <!-- Accordion: same sections and links as the top navbar -->
             <div class="offcanvas-ap-section">
                 <div class="row g-3">
 
@@ -3377,7 +3351,7 @@
                         </button>
                         <div class="ap-mobile-acc-body">
                             <div class="mega-links-wrap">
-                                <a href="/about-us.html" class="mega-menu-link">About P K DAS</a>
+                                <a href="https://pkdasuniversity.ac.in/about-us" class="mega-menu-link">About P K DAS</a>
                                 <a href="/gallery.html" class="mega-menu-link">Campus &amp; Gallery</a>
                             </div>
                         </div>
@@ -3447,17 +3421,11 @@
                             <div class="mega-links-wrap">
                                 <a href="/administration/founder-chairman.html" class="mega-menu-link">Founder Chairman</a>
                                 <a href="/administration/chancellor.html" class="mega-menu-link">Chancellor</a>
-                                <!-- Pro Chancellor: add back when the page is ready -->
+                                
                                 <a href="/administration/vice-chancellor.html" class="mega-menu-link">Vice Chancellor</a>
                                 <a href="/administration/registrar.html" class="mega-menu-link">Registrar</a>
 
-
-                                <!--<a href="/administration/board-of-management.html" class="mega-menu-link">Board of Management</a>
-                                <a href="/administration/academic-council.html" class="mega-menu-link">Academic Council</a>
-                                <a href="/administration/board-of-studies.html" class="mega-menu-link">Boards of Studies</a>
-                                <a href="/administration/finance-committee.html" class="mega-menu-link">Finance Committee</a>-->
-
-                                <a href="/Assets/Documents/UGC Notification_PK Das Deemed to be University.pdf" class="mega-menu-link"
+<a href="/Assets/Documents/UGC Notification_PK Das Deemed to be University.pdf" class="mega-menu-link"
                                     target="_blank" rel="noopener noreferrer">UGC Notifications</a>
                                 <a href="/Assets/Documents/UGC Gazette-6th June 2026.pdf" class="mega-menu-link"
                                     target="_blank" rel="noopener noreferrer">UGC Gazette Notifications</a>
@@ -3467,23 +3435,7 @@
                         </div>
                     </div>
 
-                    <!--<div class="col-12">
-                        <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
-                            <span><i class="bi bi-person-plus-fill me-2" style="color: var(--nav-secondary);"></i>ADMISSIONS</span>
-                            <i class="bi bi-chevron-down"></i>
-                        </button>
-                        <div class="ap-mobile-acc-body">
-                            <div class="mega-links-wrap">
-                                <a href="/admissions/process.html" class="mega-menu-link">Admission Process &amp; Eligibility</a>
-                                <a href="/admissions/fee-structure.html" class="mega-menu-link">Fee Structure &amp; Refund Policy</a>
-                                <a href="/admissions/scholarships.html" class="mega-menu-link">Scholarships &amp; Fellowships</a>
-                                <a href="https://applynow.pkdasuniversity.net" class="mega-menu-link fw-bold" target="_blank"
-                                    rel="noopener noreferrer">Apply Online</a>
-                            </div>
-                        </div>
-                    </div>-->
-
-                    <div class="col-md-6">
+<div class="col-md-6">
                         <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
                             <span><i class="bi bi-journal-text me-2" style="color: var(--nav-secondary);"></i>RESEARCH</span>
                             <i class="bi bi-chevron-down"></i>
@@ -3500,8 +3452,7 @@
                 </div>
             </div>
 
-            <!-- Admissions call-to-action and helpdesk (kept from the old menu) -->
-            <div class="mega-offcanvas-grid">
+<div class="mega-offcanvas-grid">
                 <div class="mega-col">
                     <div class="mega-col-title">
                         <span>ADMISSIONS &amp; ASSISTANCE</span>
@@ -3587,98 +3538,13 @@
                         </a>
                     </div>
 
-                    <!--                        <div class="mt-4 mb-3 mb-md-0">
-                            <strong>Entrance Exam:</strong> July 25, 2026
-                        </div>-->
-                </div>
+</div>
 
-
-
-            </div>
+</div>
         </div>
     </section>
 
-    <!--<section class="pt-5 bg-light">
-
-    <div class="container">
-        <div class="row text-center g-4">
-            <div class="col-md-4">
-                <div class="p-4 shadow-sm rounded bg-white">
-                    <h2 style="color:#F58220;">50+</h2>
-                    <p>Years of Legacy in Academic Excellence</p>
-                </div>
-            </div>
-
-            <div class="col-md-3">
-                <div class="p-4 shadow-sm rounded bg-white">
-                    <h2 style="color:#F58220;">8+</h2>
-                    <p>Specialized Programmes</p>
-                </div>
-            </div>
-
-            <div class="col-md-3">
-                <div class="p-4 shadow-sm rounded bg-white">
-                    <h2 style="color:#F58220;">100%</h2>
-                    <p>Research Focus</p>
-                </div>
-            </div>
-
-            <div class="col-md-2">
-                <div class="p-4 shadow-sm rounded bg-white">
-                    <h2 style="color:#F58220;">Global</h2>
-                    <p>Collaborations</p>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section> -->
-    
-    <!-- <section class="py-5 about-section">
-        <div class="container">
-
-            <div class="text-center mb-5">
-                <h2 class="fw-bold" style="color:#202657;">
-                    About P K DAS University
-                </h2>
-                <div class="mx-auto mt-3 mb-5"
-                    style="width: 80px; height: 4px; background: var(--secondary); border-radius: 2px;"></div>
-            </div>
-
-            <div class="row align-items-center">
-
-                <div class="col-lg-6">
-                    <div class="about-image-wrapper position-relative">
-                        <img src="https://pkdasuniversity.ac.in/assets/images/home/UNIVERSITY.jpeg"
-                            class="img-fluid rounded-4 shadow mb-4 mb-md-0 w-100" loading="lazy"
-                            alt="P K DAS University Campus">
-                    </div>
-                </div>
-
-                <div class="col-lg-6" style="text-align: justify">
-
-                    <p>
-                        P K DAS Institute of Social Sciences, Health Sciences &
-                        Technology is a Deemed to be University established under
-                        Section 3 of the UGC Act, 1956.
-                    </p>
-
-                    <p>
-                        The University aims to impart complete Indian education
-                        integrated with modern science and technology across
-                        disciplines including Arts, Science, Health Sciences,
-                        Technology, Heritage, Language and Literature.
-                    </p>
-                    <a href="under-construction.html?page=Read+More" class="btn btn-md text-white me-3 mb-3 mb-md-0" style="background:#F58220;">Read
-                        More</a>
-                </div>
-
-            </div>
-
-        </div>
-    </section>-->
-
-    <section class="school-categories-section" id="school_categories">
+<section class="school-categories-section" id="school_categories">
         <div class="container">
             <div class="text-center mb-5 fade-in">
                 <h6 class="text-uppercase fw-bold" style="color: var(--secondary); letter-spacing: 2px;">
@@ -3722,10 +3588,7 @@
     <section class="pb-5 events-carousel-section" id="events">
         <div class="container py-4">
 
-
-            
-            <!-- Section Header with Navigation Controls -->
-            <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-4">
+<div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-4">
                 <div>
                     <span class="badge text-uppercase mb-2 px-3 py-2"
                         style="background-color: rgba(245, 130, 32, 0.14); color: #F58220; letter-spacing: 0.7px;">
@@ -3742,16 +3605,12 @@
                 </div>
             </div>
 
-            <!-- Mouse Drag & Scrollable Cards Deck Container -->
-            <div class="events-scroll-container" id="eventsScrollDeck">
-                <!-- Card 1: Mou Signing 2026 -->
+<div class="events-scroll-container" id="eventsScrollDeck">
+                
                 <div class="event-scroll-item">
                     <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <!-- <div class="event-badge-date">
-                            <div class="day">24</div>
-                            <div class="month">SEP</div>
-                        </div> -->
+                            
                             <img src="https://pkdasuniversity.ac.in/appdata/events/19/BI-Vision_(2).jpeg"
                                 alt="LIVING THE LEGACY" loading="lazy" draggable="false">
                         </div>
@@ -3773,8 +3632,7 @@
                                 College (Autonomous), Coimbatore, Tamil Nadu, successfully organised BIOVISION AI SUMMIT
                                 2026 &amp; AWARD CEREMONYSummit Theme:"Life... </p>
                             <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
-                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
-                                Memorial Auditorium</small> -->
+                                
                                 <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
                                     style="background: var(--primary);"
                                     href="https://pkdasuniversity.ac.in/events/biovision-ai-summit-2026-award-ceremony"
@@ -3785,14 +3643,11 @@
                         </div>
                     </div>
                 </div>
-                <!-- Card 1: Mou Signing 2026 -->
+                
                 <div class="event-scroll-item">
                     <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <!-- <div class="event-badge-date">
-                            <div class="day">24</div>
-                            <div class="month">SEP</div>
-                        </div> -->
+                            
                             <img src="https://pkdasuniversity.ac.in/appdata/events/18/AI-Driven-Rural-Healthcare_(7).jpeg"
                                 alt="LIVING THE LEGACY" loading="lazy" draggable="false">
                         </div>
@@ -3814,8 +3669,7 @@
                                 2026 – “AI-Driven Digital Innovation for Rural Healthcare” on 19th November 2026 at
                                 Nethaji Hall, Nehru Gardens, Coimbat... </p>
                             <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
-                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
-                                Memorial Auditorium</small> -->
+                                
                                 <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
                                     style="background: var(--primary);"
                                     href="https://pkdasuniversity.ac.in/events/ai-driven-digital-innovation-for-rural-healthcare"
@@ -3826,14 +3680,11 @@
                         </div>
                     </div>
                 </div>
-                <!-- Card 1: Mou Signing 2026 -->
+                
                 <div class="event-scroll-item">
                     <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <!-- <div class="event-badge-date">
-                            <div class="day">24</div>
-                            <div class="month">SEP</div>
-                        </div> -->
+                            
                             <img src="https://pkdasuniversity.ac.in/appdata/events/17/AI-Fusion_(5).jpeg"
                                 alt="LIVING THE LEGACY" loading="lazy" draggable="false">
                         </div>
@@ -3855,8 +3706,7 @@
                                 AI Future Vision – Technology &amp; Industry Conclave 2026 on 18th November 2026 at
                                 Nethaji Hall, Coimbatore.Themed “From ... </p>
                             <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
-                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
-                                Memorial Auditorium</small> -->
+                                
                                 <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
                                     style="background: var(--primary);"
                                     href="https://pkdasuniversity.ac.in/events/ai-future-vision-technology-industry-conclave"
@@ -3867,14 +3717,11 @@
                         </div>
                     </div>
                 </div>
-                <!-- Card 1: Mou Signing 2026 -->
+                
                 <div class="event-scroll-item">
                     <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <!-- <div class="event-badge-date">
-                            <div class="day">24</div>
-                            <div class="month">SEP</div>
-                        </div> -->
+                            
                             <img src="https://pkdasuniversity.ac.in/appdata/events/16/INDUSTRY_DRIVEN_SUMMIT_(1).jpeg"
                                 alt="LIVING THE LEGACY" loading="lazy" draggable="false">
                         </div>
@@ -3896,8 +3743,7 @@
                                 AI – Exploring Agentic AI” on 13th November 2026 at Nethaji Hall, Nehru Gardens, T. M.
                                 Palayam, Coimbatore.The summit b... </p>
                             <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
-                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
-                                Memorial Auditorium</small> -->
+                                
                                 <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
                                     style="background: var(--primary);"
                                     href="https://pkdasuniversity.ac.in/events/industry-driven-summit-on-frontiers-of-ai-exploring-agentic-ai"
@@ -3908,14 +3754,11 @@
                         </div>
                     </div>
                 </div>
-                <!-- Card 1: Mou Signing 2026 -->
+                
                 <div class="event-scroll-item">
                     <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <!-- <div class="event-badge-date">
-                            <div class="day">24</div>
-                            <div class="month">SEP</div>
-                        </div> -->
+                            
                             <img src="https://pkdasuniversity.ac.in/appdata/events/14/News.png" alt="LIVING THE LEGACY"
                                 loading="lazy" draggable="false">
                         </div>
@@ -3937,8 +3780,7 @@
                                 university’s formal launch, the arrival of its first batch of students, and its
                                 inaugural conclave, marking the beginning of an exc... </p>
                             <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
-                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
-                                Memorial Auditorium</small> -->
+                                
                                 <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
                                     style="background: var(--primary);"
                                     href="https://pkdasuniversity.ac.in/events/pk-das-deemed-to-be-university-featured-in-the-times-of-india"
@@ -3949,14 +3791,11 @@
                         </div>
                     </div>
                 </div>
-                <!-- Card 1: Mou Signing 2026 -->
+                
                 <div class="event-scroll-item">
                     <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <!-- <div class="event-badge-date">
-                            <div class="day">24</div>
-                            <div class="month">SEP</div>
-                        </div> -->
+                            
                             <img src="https://pkdasuniversity.ac.in/appdata/events/10/National-Aerospace_(2).jpeg"
                                 alt="LIVING THE LEGACY" loading="lazy" draggable="false">
                         </div>
@@ -3978,8 +3817,7 @@
                                 hosted the National Aerospace &amp; Defence Startup Summit 2026 on 27th October 2026 at
                                 Nethaji Hall, Nehru Gardens, Coimbatore. T... </p>
                             <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
-                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
-                                Memorial Auditorium</small> -->
+                                
                                 <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
                                     style="background: var(--primary);"
                                     href="https://pkdasuniversity.ac.in/events/national-aerospace-defence-startup-summit-2026"
@@ -3990,14 +3828,11 @@
                         </div>
                     </div>
                 </div>
-                <!-- Card 1: Mou Signing 2026 -->
+                
                 <div class="event-scroll-item">
                     <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <!-- <div class="event-badge-date">
-                            <div class="day">24</div>
-                            <div class="month">SEP</div>
-                        </div> -->
+                            
                             <img src="https://pkdasuniversity.ac.in/appdata/events/5/EDTECH-CONCLAVE-2026-3.jpg"
                                 alt="LIVING THE LEGACY" loading="lazy" draggable="false">
                         </div>
@@ -4019,8 +3854,7 @@
                                 leaders, industry professionals, and institutional representatives to celebrate academic
                                 excellence and explore the evolving land... </p>
                             <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
-                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
-                                Memorial Auditorium</small> -->
+                                
                                 <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
                                     style="background: var(--primary);"
                                     href="https://pkdasuniversity.ac.in/events/edtech-conclave-award-ceremony-2026"
@@ -4031,14 +3865,11 @@
                         </div>
                     </div>
                 </div>
-                <!-- Card 1: Mou Signing 2026 -->
+                
                 <div class="event-scroll-item">
                     <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <!-- <div class="event-badge-date">
-                            <div class="day">24</div>
-                            <div class="month">SEP</div>
-                        </div> -->
+                            
                             <img src="https://pkdasuniversity.ac.in/appdata/events/12/Aerospace-defence-summit_(4).jpeg"
                                 alt="LIVING THE LEGACY" loading="lazy" draggable="false">
                         </div>
@@ -4060,8 +3891,7 @@
                                 Aerospace &amp; Defence innovation in the esteemed presence of Padma Shri Dr. Mylswamy
                                 Annadurai, Former Director, ISRO U... </p>
                             <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
-                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
-                                Memorial Auditorium</small> -->
+                                
                                 <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
                                     style="background: var(--primary);"
                                     href="https://pkdasuniversity.ac.in/events/national-aerospace-defence-startup-summit-2026-1"
@@ -4072,14 +3902,11 @@
                         </div>
                     </div>
                 </div>
-                <!-- Card 1: Mou Signing 2026 -->
+                
                 <div class="event-scroll-item">
                     <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <!-- <div class="event-badge-date">
-                            <div class="day">24</div>
-                            <div class="month">SEP</div>
-                        </div> -->
+                            
                             <img src="https://pkdasuniversity.ac.in/appdata/events/13/Hong-kong-event_(1).jpeg"
                                 alt="LIVING THE LEGACY" loading="lazy" draggable="false">
                         </div>
@@ -4101,8 +3928,7 @@
                                 Health Sciences and Technology, Deemed to be University, is proud to collaborate
                                 withHong Kong Metropolitan University through an... </p>
                             <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
-                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
-                                Memorial Auditorium</small> -->
+                                
                                 <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
                                     style="background: var(--primary);"
                                     href="https://pkdasuniversity.ac.in/events/international-collaboration-forum-with-hong-kong-metropolitan-university"
@@ -4113,14 +3939,11 @@
                         </div>
                     </div>
                 </div>
-                <!-- Card 1: Mou Signing 2026 -->
+                
                 <div class="event-scroll-item">
                     <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <!-- <div class="event-badge-date">
-                            <div class="day">24</div>
-                            <div class="month">SEP</div>
-                        </div> -->
+                            
                             <img src="https://pkdasuniversity.ac.in/appdata/events/11/Medignite_(2).jpeg"
                                 alt="LIVING THE LEGACY" loading="lazy" draggable="false">
                         </div>
@@ -4142,8 +3965,7 @@
                                 (Distinct Category), proudly celebrates MEDIGNITE 2026, welcoming the first batch and
                                 marking the beginning of an exciting academi... </p>
                             <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
-                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
-                                Memorial Auditorium</small> -->
+                                
                                 <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
                                     style="background: var(--primary);"
                                     href="https://pkdasuniversity.ac.in/events/medignite-2026-freshers-day-celebration"
@@ -4154,14 +3976,11 @@
                         </div>
                     </div>
                 </div>
-                <!-- Card 1: Mou Signing 2026 -->
+                
                 <div class="event-scroll-item">
                     <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <!-- <div class="event-badge-date">
-                            <div class="day">24</div>
-                            <div class="month">SEP</div>
-                        </div> -->
+                            
                             <img src="https://pkdasuniversity.ac.in/appdata/events/8/Aesi-Event_(10).jpeg"
                                 alt="LIVING THE LEGACY" loading="lazy" draggable="false">
                         </div>
@@ -4183,8 +4002,7 @@
                                 of Opportunity 2026, bringing together distinguished leaders from aerospace,
                                 engineering, technology and industry to inspire stude... </p>
                             <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
-                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
-                                Memorial Auditorium</small> -->
+                                
                                 <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
                                     style="background: var(--primary);"
                                     href="https://pkdasuniversity.ac.in/events/aesi-wings-of-opportunity-2026"
@@ -4195,14 +4013,11 @@
                         </div>
                     </div>
                 </div>
-                <!-- Card 1: Mou Signing 2026 -->
+                
                 <div class="event-scroll-item">
                     <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <!-- <div class="event-badge-date">
-                            <div class="day">24</div>
-                            <div class="month">SEP</div>
-                        </div> -->
+                            
                             <img src="https://pkdasuniversity.ac.in/appdata/events/9/MOU_(14).jpeg"
                                 alt="LIVING THE LEGACY" loading="lazy" draggable="false">
                         </div>
@@ -4224,8 +4039,7 @@
                                 towards international collaboration, academic engagement, and global opportunities for
                                 students and faculty."Building bridges. ... </p>
                             <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
-                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
-                                Memorial Auditorium</small> -->
+                                
                                 <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
                                     style="background: var(--primary);"
                                     href="https://pkdasuniversity.ac.in/events/the-mou-signing-ceremony"
@@ -4236,14 +4050,11 @@
                         </div>
                     </div>
                 </div>
-                <!-- Card 1: Mou Signing 2026 -->
+                
                 <div class="event-scroll-item">
                     <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <!-- <div class="event-badge-date">
-                            <div class="day">24</div>
-                            <div class="month">SEP</div>
-                        </div> -->
+                            
                             <img src="https://pkdasuniversity.ac.in/appdata/events/6/P_k-Das-event7.jpeg"
                                 alt="LIVING THE LEGACY" loading="lazy" draggable="false">
                         </div>
@@ -4265,8 +4076,7 @@
                                 First Batch students of B.Tech AIMI under school of Technology with IGNITE 2026 –
                                 Freshers’ Day Celebration.In the Presen... </p>
                             <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
-                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
-                                Memorial Auditorium</small> -->
+                                
                                 <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
                                     style="background: var(--primary);"
                                     href="https://pkdasuniversity.ac.in/events/ignite-2026-freshers-day"
@@ -4277,14 +4087,11 @@
                         </div>
                     </div>
                 </div>
-                <!-- Card 1: Mou Signing 2026 -->
+                
                 <div class="event-scroll-item">
                     <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <!-- <div class="event-badge-date">
-                            <div class="day">24</div>
-                            <div class="month">SEP</div>
-                        </div> -->
+                            
                             <img src="https://pkdasuniversity.ac.in/appdata/events/1/edu-icons.png"
                                 alt="LIVING THE LEGACY" loading="lazy" draggable="false">
                         </div>
@@ -4306,8 +4113,7 @@
                                 – Recognising Vision, Innovation & Impact, a prestigious initiative by The Times of
                                 India celebrating visionary leaders wh... </p>
                             <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
-                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
-                                Memorial Auditorium</small> -->
+                                
                                 <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
                                     style="background: var(--primary);"
                                     href="https://pkdasuniversity.ac.in/events/edu-icons-award" target="_blank">
@@ -4317,14 +4123,11 @@
                         </div>
                     </div>
                 </div>
-                <!-- Card 1: Mou Signing 2026 -->
+                
                 <div class="event-scroll-item">
                     <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <!-- <div class="event-badge-date">
-                            <div class="day">24</div>
-                            <div class="month">SEP</div>
-                        </div> -->
+                            
                             <img src="https://pkdasuniversity.ac.in/appdata/events/4/pk-das-event14.jpeg"
                                 alt="LIVING THE LEGACY" loading="lazy" draggable="false">
                         </div>
@@ -4346,8 +4149,7 @@
                                 launch of India's First Industry-Integrated B.Tech in Avionics &amp; Drone
                                 Engineering.This landmark collaboration marks a significant ... </p>
                             <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
-                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
-                                Memorial Auditorium</small> -->
+                                
                                 <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
                                     style="background: var(--primary);"
                                     href="https://pkdasuniversity.ac.in/events/a-new-milestone-in-engineering-education"
@@ -4358,14 +4160,11 @@
                         </div>
                     </div>
                 </div>
-                <!-- Card 1: Mou Signing 2026 -->
+                
                 <div class="event-scroll-item">
                     <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <!-- <div class="event-badge-date">
-                            <div class="day">24</div>
-                            <div class="month">SEP</div>
-                        </div> -->
+                            
                             <img src="https://pkdasuniversity.ac.in/appdata/events/2/pk-das-event6.jpeg"
                                 alt="LIVING THE LEGACY" loading="lazy" draggable="false">
                         </div>
@@ -4387,8 +4186,7 @@
                                 milestone in our journey towards academic excellence and institutional growth.This
                                 Council Meeting reflects our shared commitmen... </p>
                             <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
-                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
-                                Memorial Auditorium</small> -->
+                                
                                 <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
                                     style="background: var(--primary);"
                                     href="https://pkdasuniversity.ac.in/events/first-governing-council-meeting"
@@ -4399,14 +4197,11 @@
                         </div>
                     </div>
                 </div>
-                <!-- Card 1: Mou Signing 2026 -->
+                
                 <div class="event-scroll-item">
                     <div class="event-template-card d-flex flex-column">
                         <div class="event-template-img">
-                            <!-- <div class="event-badge-date">
-                            <div class="day">24</div>
-                            <div class="month">SEP</div>
-                        </div> -->
+                            
                             <img src="https://pkdasuniversity.ac.in/appdata/events/3/Pk-das-Events_(2).jpeg"
                                 alt="LIVING THE LEGACY" loading="lazy" draggable="false">
                         </div>
@@ -4428,8 +4223,7 @@
                                 PM.The programme, themed “LIVING THE LEGACY”, highlighted the vision of MOULDING TRUE
                                 CITIZENS GLOBALLY and marked a signifi... </p>
                             <div class="border-top pt-3 mt-auto d-flex align-items-center justify-content-between">
-                                <!-- <small class="text-muted"><i class="bi bi-geo-alt-fill text-warning me-1"></i> PK Das
-                                Memorial Auditorium</small> -->
+                                
                                 <a type="button" class="btn btn-sm px-3 rounded-pill text-white fw-semibold"
                                     style="background: var(--primary);"
                                     href="https://pkdasuniversity.ac.in/events/introduced-schools-of-p-k-das-deemed-to-be-university"
@@ -4441,8 +4235,7 @@
                     </div>
                 </div>
 
-
-            </div>
+</div>
 
         </div>
     </section>
@@ -4640,8 +4433,7 @@
                 </div>
             </div>
 
-
-            <div class="d-flex justify-content-center mb-4 mb-lg-5">
+<div class="d-flex justify-content-center mb-4 mb-lg-5">
                 <div class="ngi-tabs-nav" id="ngiRegionTabs" role="tablist">
                     <button class="ngi-tab-btn active" id="tab-tamilnadu" data-bs-toggle="pill"
                         data-bs-target="#pane-tamilnadu" type="button" role="tab" aria-controls="pane-tamilnadu"
@@ -4655,8 +4447,7 @@
                 </div>
             </div>
 
-
-            <div class="tab-content" id="ngiTabsContent">
+<div class="tab-content" id="ngiTabsContent">
 
                 <div class="tab-pane fade show active" id="pane-tamilnadu" role="tabpanel"
                     aria-labelledby="tab-tamilnadu" tabindex="0">
@@ -4664,7 +4455,7 @@
                         <a href="https://nehrucolleges.org.in/" target="_blank" rel="noopener noreferrer"
                             class="ngi-inst-slot" title="Nehru College of Aeronautics & Applied Sciences">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/NCAAS.png" alt="NCAAS Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/NCAAS.png" alt="NCAAS Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4673,11 +4464,10 @@
                             </div>
                         </a>
 
-
-                        <a href="https://nehrucolleges.org/" target="_blank" rel="noopener noreferrer"
+<a href="https://nehrucolleges.org/" target="_blank" rel="noopener noreferrer"
                             class="ngi-inst-slot" title="Nehru Institute of Engineering and Technology">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/NIET.png" alt="NIET Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/NIET.png" alt="NIET Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4687,11 +4477,10 @@
                             </div>
                         </a>
 
-
-                        <a href="https://nasccbe.ac.in/" target="_blank" rel="noopener noreferrer" class="ngi-inst-slot"
+<a href="https://nasccbe.ac.in/" target="_blank" rel="noopener noreferrer" class="ngi-inst-slot"
                             title="Nehru Arts and Science College (Autonomous)">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/NASC.png" alt="NASC Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/NASC.png" alt="NASC Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4700,11 +4489,10 @@
                             </div>
                         </a>
 
-
-                        <a href="https://nitcbe.ac.in/" target="_blank" rel="noopener noreferrer" class="ngi-inst-slot"
+<a href="https://nitcbe.ac.in/" target="_blank" rel="noopener noreferrer" class="ngi-inst-slot"
                             title="Nehru Institute of Technology">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/NIT.png" alt="NIT Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/NIT.png" alt="NIT Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4713,11 +4501,10 @@
                             </div>
                         </a>
 
-
-                        <a href="https://ncmbschool.com/" target="_blank" rel="noopener noreferrer"
+<a href="https://ncmbschool.com/" target="_blank" rel="noopener noreferrer"
                             class="ngi-inst-slot" title="Nehru College of Management (Autonomous)">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/NCM.png" alt="NCM Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/NCM.png" alt="NCM Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4726,11 +4513,10 @@
                             </div>
                         </a>
 
-
-                        <a href="https://nehrudesigninstitute.com/" target="_blank" rel="noopener noreferrer"
+<a href="https://nehrudesigninstitute.com/" target="_blank" rel="noopener noreferrer"
                             class="ngi-inst-slot" title="Nehru Institute of Design">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/NID.png" alt="NID Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/NID.png" alt="NID Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4739,11 +4525,10 @@
                             </div>
                         </a>
 
-
-                        <a href="https://nihs.net.in/" target="_blank" rel="noopener noreferrer" class="ngi-inst-slot"
+<a href="https://nihs.net.in/" target="_blank" rel="noopener noreferrer" class="ngi-inst-slot"
                             title="Nehru Institute of Health Sciences">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/NIHS.png" alt="NIHS Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/NIHS.png" alt="NIHS Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4755,7 +4540,7 @@
                         <a href="https://ncnri.com/" target="_blank" rel="noopener noreferrer" class="ngi-inst-slot"
                             title="Nehru College of Nursing and Research Institute">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/NCNRI.png" alt="NCNRI Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/NCNRI.png" alt="NCNRI Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4764,11 +4549,10 @@
                             </div>
                         </a>
 
-
-                        <a href="https://nehruphysiotherapy.com/" target="_blank" rel="noopener noreferrer"
+<a href="https://nehruphysiotherapy.com/" target="_blank" rel="noopener noreferrer"
                             class="ngi-inst-slot" title="Nehru College of Physiotherapy">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/NCP.png" alt="NCPT Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/NCP.png" alt="NCPT Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4777,11 +4561,10 @@
                             </div>
                         </a>
 
-
-                        <a href="https://niitm.org/" target="_blank" rel="noopener noreferrer" class="ngi-inst-slot"
+<a href="https://niitm.org/" target="_blank" rel="noopener noreferrer" class="ngi-inst-slot"
                             title="Nehru Institute of Information Technology & Management">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/NIITM.png" alt="NIITM Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/NIITM.png" alt="NIITM Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4791,11 +4574,10 @@
                             </div>
                         </a>
 
-
-                        <a href="https://www.nehruarchitectureschool.com/" target="_blank" rel="noopener noreferrer"
+<a href="https://www.nehruarchitectureschool.com/" target="_blank" rel="noopener noreferrer"
                             class="ngi-inst-slot" title="Nehru School of Architecture">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/NSA.png" alt="NSA Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/NSA.png" alt="NSA Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4806,14 +4588,13 @@
                     </div>
                 </div>
 
-
-                <div class="tab-pane fade" id="pane-kerala" role="tabpanel" aria-labelledby="tab-kerala" tabindex="0">
+<div class="tab-pane fade" id="pane-kerala" role="tabpanel" aria-labelledby="tab-kerala" tabindex="0">
                     <div class="ngi-institutions-grid fade-in">
 
                         <a href="https://ncerc.ac.in/" target="_blank" rel="noopener noreferrer" class="ngi-inst-slot"
                             title="Nehru College of Engineering and Research Centre">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/NCERC.png" alt="NCERC Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/NCERC.png" alt="NCERC Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4822,11 +4603,10 @@
                             </div>
                         </a>
 
-
-                        <a href="https://jawaharlalcolleges.com/" target="_blank" rel="noopener noreferrer"
+<a href="https://jawaharlalcolleges.com/" target="_blank" rel="noopener noreferrer"
                             class="ngi-inst-slot" title="Jawaharlal College of Engineering and Technology (Autonomous)">
                             <div class="ngi-inst-logo-box">
-                                <img src="img//Institute-logos/JCET.png" alt="JCET Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/JCET.png" alt="JCET Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4836,11 +4616,10 @@
                             </div>
                         </a>
 
-
-                        <a href="https://pkdims.org/" target="_blank" rel="noopener noreferrer" class="ngi-inst-slot"
+<a href="https://pkdims.org/" target="_blank" rel="noopener noreferrer" class="ngi-inst-slot"
                             title="P. K. Das Institute of Medical Sciences & Hospital">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/PKDIMS.png" alt="PKDIMS Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/PKDIMS.png" alt="PKDIMS Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4853,7 +4632,7 @@
                         <a href="https://ncp.net.in/" target="_blank" rel="noopener noreferrer" class="ngi-inst-slot"
                             title="Nehru College of Pharmacy">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/NCP-K.png" alt="NCP Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/NCP-K.png" alt="NCP Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4862,11 +4641,10 @@
                             </div>
                         </a>
 
-
-                        <a href="https://nal.net.in/" target="_blank" rel="noopener noreferrer" class="ngi-inst-slot"
+<a href="https://nal.net.in/" target="_blank" rel="noopener noreferrer" class="ngi-inst-slot"
                             title="Nehru Academy of Law">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/NAL.png" alt="NAL Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/NAL.png" alt="NAL Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4875,11 +4653,10 @@
                             </div>
                         </a>
 
-
-                        <a href="https://www.jainstitute.com/" target="_blank" rel="noopener noreferrer"
+<a href="https://www.jainstitute.com/" target="_blank" rel="noopener noreferrer"
                             class="ngi-inst-slot" title="Jawaharlal Aviation Institute">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/JAI.png" alt="JAI Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/JAI.png" alt="JAI Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4891,7 +4668,7 @@
                         <a href="https://nca.ind.in/" target="_blank" rel="noopener noreferrer" class="ngi-inst-slot"
                             title="Jawaharlal Aviation Institute">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/NCA-K.png" alt="JAI Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/NCA-K.png" alt="JAI Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4903,7 +4680,7 @@
                         <a href="https://www.pkdasliberalcollegeofartsandscience.com/" target="_blank"
                             rel="noopener noreferrer" class="ngi-inst-slot" title="Jawaharlal Aviation Institute">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/PKDLCAS.png" alt="JAI Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/PKDLCAS.png" alt="JAI Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4915,7 +4692,7 @@
                         <a href="https://pkdascollegeofnursing.com/" target="_blank" rel="noopener noreferrer"
                             class="ngi-inst-slot" title="Jawaharlal Aviation Institute">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/NCN.png" alt="JAI Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/NCN.png" alt="JAI Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4927,7 +4704,7 @@
                         <a href="https://www.pkdascollegeofphysiotherapy.com/" target="_blank" rel="noopener noreferrer"
                             class="ngi-inst-slot" title="Jawaharlal Aviation Institute">
                             <div class="ngi-inst-logo-box">
-                                <img src="img/Institute-logos/PKDCP.png" alt="JAI Logo" class="ngi-inst-logo"
+                                <img src="Assets/images/Institute-logos/PKDCP.png" alt="JAI Logo" class="ngi-inst-logo"
                                     loading="lazy">
                             </div>
                             <div class="ngi-inst-body">
@@ -4970,7 +4747,7 @@
                 <div class="infra-mosaic-item">
                     <a href="https://pkdasuniversity.ac.in/campus" target="_blank" rel="noopener noreferrer"
                         class="infra-card">
-                        <img src="img/new-img/Uni-temp (4).jpeg" alt="University Campus Complex" class="infra-img"
+                        <img src="Assets/images/new-img/Uni-temp (4).jpeg" alt="University Campus Complex" class="infra-img"
                             loading="lazy">
                         <div class="infra-caption">
                             <p class="infra-caption-title">Elevation </p>
@@ -4980,7 +4757,7 @@
                 <div class="infra-mosaic-item">
                     <a href="https://pkdasuniversity.ac.in/campus" target="_blank" rel="noopener noreferrer"
                         class="infra-card">
-                        <img src="img/new-img/Uni-temp (2).jpeg" alt="AI and GPU Computing Lab" class="infra-img"
+                        <img src="Assets/images/new-img/Uni-temp (2).jpeg" alt="AI and GPU Computing Lab" class="infra-img"
                             loading="lazy">
                         <div class="infra-caption">
                             <p class="infra-caption-title">Top View</p>
@@ -4991,7 +4768,7 @@
                 <div class="infra-mosaic-item">
                     <a href="https://pkdasuniversity.ac.in/campus" target="_blank" rel="noopener noreferrer"
                         class="infra-card">
-                        <img src="img/new-img/Uni-temp (3).jpeg" alt="Drone Flight Testing Arena" class="infra-img"
+                        <img src="Assets/images/new-img/Uni-temp (3).jpeg" alt="Drone Flight Testing Arena" class="infra-img"
                             loading="lazy">
                         <div class="infra-caption">
                             <p class="infra-caption-title">Side View
@@ -5003,7 +4780,7 @@
                 <div class="infra-mosaic-item">
                     <a href="https://pkdasuniversity.ac.in/campus" target="_blank" rel="noopener noreferrer"
                         class="infra-card">
-                        <img src="img/new-img/Uni-temp (6).jpeg" alt="Subsonic Wind Tunnel Lab" class="infra-img"
+                        <img src="Assets/images/new-img/Uni-temp (6).jpeg" alt="Subsonic Wind Tunnel Lab" class="infra-img"
                             loading="lazy">
                         <div class="infra-caption">
                             <p class="infra-caption-title">Night View</p>
@@ -5014,7 +4791,7 @@
                 <div class="infra-mosaic-item">
                     <a href="https://pkdasuniversity.ac.in/campus" target="_blank" rel="noopener noreferrer"
                         class="infra-card">
-                        <img src="img/new-img/Uni-temp (1).jpeg" alt="CAD CAM and 3D Prototyping Centre"
+                        <img src="Assets/images/new-img/Uni-temp (1).jpeg" alt="CAD CAM and 3D Prototyping Centre"
                             class="infra-img" loading="lazy">
                         <div class="infra-caption">
                             <p class="infra-caption-title">Auditorium</p>
@@ -5025,7 +4802,7 @@
                 <div class="infra-mosaic-item">
                     <a href="https://pkdasuniversity.ac.in/campus" target="_blank" rel="noopener noreferrer"
                         class="infra-card">
-                        <img src="img/new-img/Uni-temp (5).jpeg" alt="Central Digital Library" class="infra-img"
+                        <img src="Assets/images/new-img/Uni-temp (5).jpeg" alt="Central Digital Library" class="infra-img"
                             loading="lazy">
                         <div class="infra-caption">
                             <p class="infra-caption-title">Night View</p>
@@ -5048,7 +4825,7 @@
                         <span class="director-backdrop-text">PKDDU</span>
                     </div>
                     <div class="director-photo-wrap">
-                        <img src="Assets/Founders/shri.p.png"
+                        <img src="Assets/Founders/founder-chairman-pk-das.png"
                             onerror="this.src='https://i.pinimg.com/736x/9e/83/75/9e837528f01cf3f42119c5aeeed1b336.jpg';"
                             alt="Founder Chairman">
                     </div>
@@ -5213,9 +4990,7 @@
         </div>
     </section>
 
-
-
-    <footer class="pk-footer">
+<footer class="pk-footer">
         <div class="container">
             <div class="pk-footer-main">
 
@@ -5319,8 +5094,7 @@
             </a>
         </div>
 
-        <!-- Right Buttons -->
-        <div class="floating-right">
+<div class="floating-right">
             <a href="javascript:void(0);" role="button"
                 class="float-btn enquiry npfWidgetButton npfWidget-9df5b6776d1e8ffba75fb680b7e91a7c">
                 <i class="fas fa-comment-dots"></i><span><span class="d-none d-sm-inline">Enquiry </span>Now</span>
@@ -5333,34 +5107,7 @@
         </div>
     </div>
 
-
-    <!-- <footer class="py-5 text-white"
-        style="background:#202657;">
-
-        <div class="container text-white">
-
-            <h4 class="text-white">P K DAS Deemed to be University</h4>
-
-            <p class="text-white">
-                "Nehru Gardens", Thirumalayampalayam,
-                Coimbatore – 641105, Tamil Nadu, India
-            </p>
-
-            <p class="text-white">
-                Corporate Office:
-                Nehru College Campus,
-                Palakkad Main Road,
-                Kuniamuthur, Coimbatore – 641008
-            </p>
-
-            <p class="text-white">
-                Phone: +919003012400
-            </p>
-
-        </div>
-    </footer> -->
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
         </script>
 
@@ -5583,6 +5330,17 @@
                         if (a) a.setAttribute('aria-expanded', match ? 'true' : 'false');
                     });
                     panels.forEach(p => p.classList.toggle('is-active', p.getAttribute('data-ap-panel') === target));
+
+                    // Simple width switch: 1 col = 340px, 2 cols = 650px, 3 cols = 960px
+                    const activePanel = document.getElementById('ap-panel-' + target);
+                    dropdown.classList.remove('cols-1', 'cols-2', 'cols-3');
+                    if (activePanel && activePanel.querySelector('.ap-grid-1')) {
+                        dropdown.classList.add('cols-1');
+                    } else if (activePanel && activePanel.querySelector('.ap-grid-2')) {
+                        dropdown.classList.add('cols-2');
+                    } else {
+                        dropdown.classList.add('cols-3');
+                    }
                 }
 
                 function scheduleClose() {
