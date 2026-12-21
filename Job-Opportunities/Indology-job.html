@@ -2199,24 +2199,26 @@
                         Academics 
                     </a>
                 </li>
+                <li class="nav-item" data-ap-target="examination">
+                    <a class="nav-link ap-nav-trigger" href="#" aria-expanded="false"
+                        aria-controls="ap-panel-examination">
+                        Examination
+                    </a>
+                </li>
                 <li class="nav-item" data-ap-target="administration">
                     <a class="nav-link ap-nav-trigger" href="/index.html#leadership" aria-expanded="false"
                         aria-controls="ap-panel-administration">
                         Administration 
                     </a>
                 </li>
-                <li class="nav-item" data-ap-target="admissions">
-                    <a class="nav-link ap-nav-trigger" href="/admissions/process.html" aria-expanded="false"
-                        aria-controls="ap-panel-admissions">
-                        Admissions 
+
+                <li class="nav-item" data-ap-target="research">
+                    <a class="nav-link ap-nav-trigger" href="/PHD.html" aria-expanded="false"
+                        aria-controls="ap-panel-research">
+                        Research
                     </a>
                 </li>
-                <li class="nav-item" data-ap-target="disclosures">
-                    <a class="nav-link ap-nav-trigger" href="/disclosures/mandatory-disclosure.html" aria-expanded="false"
-                        aria-controls="ap-panel-disclosures">
-                        Disclosures 
-                    </a>
-                </li>
+
                 <li class="nav-item">
                     <a class="nav-link" href="/contact.html">Contact</a>
                 </li>
@@ -2245,8 +2247,6 @@
 
         <div class="ap-mega-dropdown" id="apMegaDropdown" aria-label="Main site navigation">
             <div class="container">
-
-                <!-- SCHOOLS -->
                 <div class="ap-mega-panel" id="ap-panel-schools" data-ap-panel="schools">
                     <div class="ap-grid-3">
                         <div class="mega-col">
@@ -2296,7 +2296,6 @@
                     </div>
                 </div>
 
-                <!-- ACADEMICS -->
                 <div class="ap-mega-panel" id="ap-panel-academics" data-ap-panel="academics">
                     <div class="ap-grid-3">
                         <div class="mega-col">
@@ -2320,21 +2319,6 @@
 
                         <div class="mega-col">
                             <div class="mega-col-title">
-                                <span>EXAMINATIONS</span>
-                                <i class="bi bi-pencil-square"></i>
-                            </div>
-                            <div class="mega-links-wrap">
-                                <a href="/examinations/regulations.html" class="mega-menu-link">Examination Regulations</a>
-                                <a href="/examinations/notifications.html" class="mega-menu-link">Examination Notifications</a>
-                                <a href="/examinations/timetables.html" class="mega-menu-link">Examination Timetables</a>
-                                <a href="/examinations/results.html" class="mega-menu-link">Results</a>
-                                <a href="/examinations/forms.html" class="mega-menu-link">Examination Forms</a>
-                                <a href="/examinations/grievances.html" class="mega-menu-link">Student Grievances</a>
-                            </div>
-                        </div>
-
-                        <div class="mega-col">
-                            <div class="mega-col-title">
                                 <span>ACADEMIC GOVERNANCE</span>
                                 <i class="bi bi-building-gear"></i>
                             </div>
@@ -2349,7 +2333,24 @@
                     </div>
                 </div>
 
-                <!-- ADMINISTRATION -->
+                 <div class="ap-mega-panel" id="ap-panel-examination" data-ap-panel="examination">
+                    <div class="ap-grid-3">
+                        <div class="mega-col">
+                            <div class="mega-col-title">
+                                <span>EXAMINATIONS</span>
+                                <i class="bi bi-pencil-square"></i>
+                            </div>
+                            <div class="mega-links-wrap">
+                                <a href="Assets/Documents/PKDU Examination regulation 2026-2027 final (1).pdf" class="mega-menu-link" target="_blank">Examination Regulations</a>
+                                <a href="/examinations/notifications.html" class="mega-menu-link">Examination Notifications</a>
+                                <a href="/examinations/timetables.html" class="mega-menu-link">Examination Timetables</a>
+                                <a href="/examinations/results.html" class="mega-menu-link">Results</a>
+                                <a href="/examinations/forms.html" class="mega-menu-link">Examination Forms</a>
+                                <a href="/examinations/grievances.html" class="mega-menu-link">Student Grievances</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div class="ap-mega-panel" id="ap-panel-administration" data-ap-panel="administration">
                     <div class="ap-grid-3">
                         <div class="mega-col">
@@ -2358,16 +2359,15 @@
                                 <i class="bi bi-person-badge-fill"></i>
                             </div>
                             <div class="mega-links-wrap">
-                                <!-- Pages below must exist on this site; the old-domain links were removed -->
                                 <a href="/administration/founder-chairman.html" class="mega-menu-link">Founder Chairman</a>
                                 <a href="/administration/chancellor.html" class="mega-menu-link">Chancellor</a>
-                                <!-- Pro Chancellor: add back when the page is ready -->
                                 <a href="/administration/vice-chancellor.html" class="mega-menu-link">Vice Chancellor</a>
                                 <a href="/administration/registrar.html" class="mega-menu-link">Registrar</a>
+
                             </div>
                         </div>
 
-                        <div class="mega-col">
+                   <!--   <div class="mega-col">
                             <div class="mega-col-title">
                                 <span>STATUTORY BODIES</span>
                                 <i class="bi bi-diagram-3-fill"></i>
@@ -2378,7 +2378,7 @@
                                 <a href="/administration/board-of-studies.html" class="mega-menu-link">Boards of Studies</a>
                                 <a href="/administration/finance-committee.html" class="mega-menu-link">Finance Committee</a>
                             </div>
-                        </div>
+                        </div> -->
 
                         <div class="mega-col">
                             <div class="mega-col-title">
@@ -2397,7 +2397,7 @@
                     </div>
                 </div>
 
-                <!-- ADMISSIONS -->
+                <!-- ADMISSIONS 
                 <div class="ap-mega-panel" id="ap-panel-admissions" data-ap-panel="admissions">
                     <div class="ap-grid-1">
                         <div class="mega-col">
@@ -2413,38 +2413,18 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div>-->
 
-                <!-- DISCLOSURES (UGC public self-disclosure + student support) -->
-                <div class="ap-mega-panel" id="ap-panel-disclosures" data-ap-panel="disclosures">
+                <div class="ap-mega-panel" id="ap-panel-research" data-ap-panel="research">
                     <div class="ap-grid-2">
                         <div class="mega-col">
                             <div class="mega-col-title">
-                                <span>MANDATORY DISCLOSURE</span>
-                                <i class="bi bi-shield-check"></i>
+                                <span>RESEARCH &amp; DOCTORAL STUDIES</span>
+                                <i class="bi bi-mortarboard-fill"></i>
                             </div>
                             <div class="mega-links-wrap">
-                                <a href="/disclosures/mandatory-disclosure.html" class="mega-menu-link fw-bold">Mandatory Disclosure (UGC)</a>
-                                <a href="/disclosures/iqac.html" class="mega-menu-link">IQAC</a>
-                                <a href="/disclosures/rti.html" class="mega-menu-link">RTI (CPIO &amp; Appellate Authority)</a>
-                                <a href="/Assets/Documents/Womens' redressal Policy.pdf" class="mega-menu-link"
-                                    target="_blank" rel="noopener noreferrer">Women's Redressal Policy</a>
-                            </div>
-                        </div>
-
-                        <div class="mega-col">
-                            <div class="mega-col-title">
-                                <span>STUDENT SUPPORT &amp; GRIEVANCE</span>
-                                <i class="bi bi-life-preserver"></i>
-                            </div>
-                            <div class="mega-links-wrap">
-                                <a href="/disclosures/sgrc.html" class="mega-menu-link">Student Grievance Redressal Committee</a>
-                                <a href="/disclosures/ombudsperson.html" class="mega-menu-link">Ombudsperson</a>
-                                <a href="/disclosures/internal-complaints-committee.html" class="mega-menu-link">Internal Complaints Committee</a>
-                                <a href="/disclosures/anti-ragging.html" class="mega-menu-link">Anti-Ragging Cell &amp; Helpline</a>
-                                <a href="/disclosures/equal-opportunity-cell.html" class="mega-menu-link">Equal Opportunity Cell</a>
-                                <a href="/disclosures/sedg-cell.html" class="mega-menu-link">SEDG Cell</a>
-                                <a href="https://samadhaan.ugc.ac.in/" class="mega-menu-link" target="_blank" rel="noopener noreferrer">e-Samadhaan</a>
+                                <a href="https://pkdasuniversity.ac.in/phd-admission-notification" class="mega-menu-link fw-bold">Ph.D.</a>
+                                
                             </div>
                         </div>
                     </div>
@@ -2459,7 +2439,7 @@
 
         <div class="offcanvas-header">
             <div class="d-flex align-items-center gap-3">
-                <img src="../img/logo.png" alt="P K DAS University" height="42" style="object-fit: contain;">
+                <img src="/img/logo.png" alt="P K DAS University" height="42" style="object-fit: contain;">
                 <div>
                     <h6 class="offcanvas-title" id="siteMenuOffcanvasLabel">
                         P K DAS DEEMED TO BE UNIVERSITY
@@ -2487,63 +2467,174 @@
                         class="btn btn-sm btn-primary-contemporary px-3 py-1">
                         Apply Online <i class="bi bi-arrow-right ms-1"></i>
                     </a>
-                    <a href="../under-construction.html"
+                    <!-- Brochure is hidden until the real brochure page / PDF is ready (it pointed to "under construction"):
+                    <a href="/brochure.html"
                         class="btn btn-sm btn-outline-contemporary px-3 py-1 npfWidgetButton npfWidget-14a27886d392b2febe0c08280439adfd">
                         Brochure
-                    </a>
+                    </a> -->
                 </div>
             </div>
 
+            <!-- Accordion: same sections and links as the top navbar -->
+            <div class="offcanvas-ap-section">
+                <div class="row g-3">
+
+                    <div class="col-12">
+                        <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
+                            <span><i class="bi bi-buildings me-2" style="color: var(--nav-secondary);"></i>ABOUT US</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div class="ap-mobile-acc-body">
+                            <div class="mega-links-wrap">
+                                <a href="/about-us.html" class="mega-menu-link">About P K DAS</a>
+                                <a href="/gallery.html" class="mega-menu-link">Campus &amp; Gallery</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
+                            <span><i class="bi bi-stars me-2" style="color: var(--nav-secondary);"></i>SCHOOLS</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div class="ap-mobile-acc-body">
+                            <div class="mega-links-wrap">
+                                <a href="/School-of-Tech.html" class="mega-menu-link fw-bold">School of Engineering and Technology</a>
+                                <a href="/programs/btech-avionics-drone.html" class="mega-menu-link">B.Tech. Avionic and Drone Engineering</a>
+                                <a href="/programs/AI&amp;MI.html" class="mega-menu-link">B.Tech. Artificial Intelligence and Medical Imaging</a>
+
+                                <a href="/School-of-medical.html" class="mega-menu-link fw-bold">School of Health Sciences</a>
+                                <a href="/programs/medical-Radiology.html" class="mega-menu-link">Bachelor of Medical Radiology and Imaging Technology</a>
+                                <a href="/School-of-medical.html" class="mega-menu-link">Bachelor of Medical Laboratory Science</a>
+                                <a href="/programs/Anaesthesia.html" class="mega-menu-link">Bachelor of Anaesthesia and Operation Theatre Technology</a>
+
+                                <a href="/School-of-arts.html" class="mega-menu-link fw-bold">School of Social Sciences</a>
+                                <a href="/programs/Arts.html" class="mega-menu-link">BA Performing Arts (Hons.)</a>
+                                <a href="/programs/Indology.html" class="mega-menu-link">B.Sc. Indology (Hons.)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
+                            <span><i class="bi bi-journal-bookmark-fill me-2" style="color: var(--nav-secondary);"></i>ACADEMICS</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div class="ap-mobile-acc-body">
+                            <div class="mega-links-wrap">
+                                <a href="/Assets/Documents/Curriculum Framework for UG programme (1).pdf" class="mega-menu-link"
+                                    target="_blank" rel="noopener noreferrer">Curriculum Frameworks For UG Programs</a>
+                                <a href="/Assets/Documents/PKDDU Curriculum Framework as per NEP.pdf" class="mega-menu-link"
+                                    target="_blank" rel="noopener noreferrer">PKDDU Curriculum Framework as Per NEP</a>
+                                <a href="/Assets/Documents/Academic Calendar Jul-Dec 2026 10.08.2026.pdf" class="mega-menu-link"
+                                    target="_blank" rel="noopener noreferrer">Academic Calendar</a>
+                                <a href="/Assets/Documents/PK Das University Service Rules 20.11.2026.pdf" class="mega-menu-link"
+                                    target="_blank" rel="noopener noreferrer">Service Rules</a>
+                                <a href="/Assets/Documents/PK DDU- Ph.d Regulations  .pdf" class="mega-menu-link"
+                                    target="_blank" rel="noopener noreferrer">Ph.D. Regulations</a>
+
+                                <a href="/examinations/regulations.html" class="mega-menu-link">Examination Regulations</a>
+                                <a href="/examinations/notifications.html" class="mega-menu-link">Examination Notifications</a>
+                                <a href="/examinations/timetables.html" class="mega-menu-link">Examination Timetables</a>
+                                <a href="/examinations/results.html" class="mega-menu-link">Results</a>
+                                <a href="/examinations/forms.html" class="mega-menu-link">Examination Forms</a>
+                                <a href="/examinations/grievances.html" class="mega-menu-link">Student Grievances</a>
+
+                                <a href="/faculty.html" class="mega-menu-link">Faculty</a>
+                                <a href="/administration/heads-of-departments.html" class="mega-menu-link">Heads of Departments</a>
+                                <a href="/administration/controller-of-examinations.html" class="mega-menu-link">Controller of Examinations</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
+                            <span><i class="bi bi-person-badge-fill me-2" style="color: var(--nav-secondary);"></i>ADMINISTRATION</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div class="ap-mobile-acc-body">
+                            <div class="mega-links-wrap">
+                                <a href="/administration/founder-chairman.html" class="mega-menu-link">Founder Chairman</a>
+                                <a href="/administration/chancellor.html" class="mega-menu-link">Chancellor</a>
+                                <!-- Pro Chancellor: add back when the page is ready -->
+                                <a href="/administration/vice-chancellor.html" class="mega-menu-link">Vice Chancellor</a>
+                                <a href="/administration/registrar.html" class="mega-menu-link">Registrar</a>
+
+
+                                <!--<a href="/administration/board-of-management.html" class="mega-menu-link">Board of Management</a>
+                                <a href="/administration/academic-council.html" class="mega-menu-link">Academic Council</a>
+                                <a href="/administration/board-of-studies.html" class="mega-menu-link">Boards of Studies</a>
+                                <a href="/administration/finance-committee.html" class="mega-menu-link">Finance Committee</a>-->
+
+                                <a href="/Assets/Documents/UGC Notification_PK Das Deemed to be University.pdf" class="mega-menu-link"
+                                    target="_blank" rel="noopener noreferrer">UGC Notifications</a>
+                                <a href="/Assets/Documents/UGC Gazette-6th June 2026.pdf" class="mega-menu-link"
+                                    target="_blank" rel="noopener noreferrer">UGC Gazette Notifications</a>
+                                <a href="/Assets/Documents/Final MOA-PKDDU.pdf" class="mega-menu-link"
+                                    target="_blank" rel="noopener noreferrer">Memorandum of Agreement (MoA)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--<div class="col-12">
+                        <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
+                            <span><i class="bi bi-person-plus-fill me-2" style="color: var(--nav-secondary);"></i>ADMISSIONS</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div class="ap-mobile-acc-body">
+                            <div class="mega-links-wrap">
+                                <a href="/admissions/process.html" class="mega-menu-link">Admission Process &amp; Eligibility</a>
+                                <a href="/admissions/fee-structure.html" class="mega-menu-link">Fee Structure &amp; Refund Policy</a>
+                                <a href="/admissions/scholarships.html" class="mega-menu-link">Scholarships &amp; Fellowships</a>
+                                <a href="https://applynow.pkdasuniversity.net" class="mega-menu-link fw-bold" target="_blank"
+                                    rel="noopener noreferrer">Apply Online</a>
+                            </div>
+                        </div>
+                    </div>-->
+
+                    <div class="col-12">
+                        <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
+                            <span><i class="bi bi-shield-check me-2" style="color: var(--nav-secondary);"></i>DISCLOSURES</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div class="ap-mobile-acc-body">
+                            <div class="mega-links-wrap">
+                                <a href="/disclosures/mandatory-disclosure.html" class="mega-menu-link fw-bold">Mandatory Disclosure (UGC)</a>
+                                <a href="/disclosures/iqac.html" class="mega-menu-link">IQAC</a>
+                                <a href="/disclosures/rti.html" class="mega-menu-link">RTI (CPIO &amp; Appellate Authority)</a>
+                                <a href="/Assets/Documents/Womens' redressal Policy.pdf" class="mega-menu-link"
+                                    target="_blank" rel="noopener noreferrer">Women's Redressal Policy</a>
+                                <a href="/disclosures/sgrc.html" class="mega-menu-link">Student Grievance Redressal Committee</a>
+                                <a href="/disclosures/ombudsperson.html" class="mega-menu-link">Ombudsperson</a>
+                                <a href="/disclosures/internal-complaints-committee.html" class="mega-menu-link">Internal Complaints Committee</a>
+                                <a href="/disclosures/anti-ragging.html" class="mega-menu-link">Anti-Ragging Cell &amp; Helpline</a>
+                                <a href="/disclosures/equal-opportunity-cell.html" class="mega-menu-link">Equal Opportunity Cell</a>
+                                <a href="/disclosures/sedg-cell.html" class="mega-menu-link">SEDG Cell</a>
+                                <a href="https://samadhaan.ugc.ac.in/" class="mega-menu-link" target="_blank"
+                                    rel="noopener noreferrer">e-Samadhaan</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
+                            <span><i class="bi bi-journal-text me-2" style="color: var(--nav-secondary);"></i>RESEARCH</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div class="ap-mobile-acc-body">
+                            <div class="mega-links-wrap">
+                                <a href="/PHD.html" class="mega-menu-link fw-bold">Ph.D. Page</a>
+                                <a href="/Assets/Documents/PK DDU- Ph.d Regulations  .pdf" class="mega-menu-link"
+                                    target="_blank" rel="noopener noreferrer">Ph.D. Regulations Document</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Admissions call-to-action and helpdesk (kept from the old menu) -->
             <div class="mega-offcanvas-grid">
-                <div class="mega-col">
-                    <div class="mega-col-title">
-                        <span>ABOUT &amp; LEGACY</span>
-                        <i class="bi bi-buildings"></i>
-                    </div>
-                    <div class="mega-links-wrap">
-                        <a href="https://pkdasuniversity.ac.in/about-us" class="mega-menu-link">About P K DAS</a>
-                        <a href="https://pkdasuniversity.ac.in/about/founder-chairman" class="mega-menu-link">Guiding
-                            Leadership</a>
-                        <a href="../index.html#leadership" class="mega-menu-link">Faculties</a>
-                        <a href="../gallery.html" class="mega-menu-link">Campus &amp;
-                            Facilities</a>
-                        <a href="https://pkdasuniversity.ac.in/events" class="mega-menu-link">Conclaves &amp; News</a>
-                    </div>
-                </div>
-
-                <div class="mega-col">
-                    <div class="mega-col-title">
-                        <span>SCHOOLS</span>
-                        <i class="bi bi-stars"></i>
-                    </div>
-                    <div class="mega-links-wrap">
-                        <a href="../School-of-Tech.html" class="mega-menu-link">School of Engineering and Technology</a>
-                        <a href="../School-of-medical.html" class="mega-menu-link">School of Health Science</a>
-                        <a href="../School-of-arts.html" class="mega-menu-link">School of Social Science</a>
-                    </div>
-                </div>
-
-                <div class="mega-col">
-                    <div class="mega-col-title">
-                        <span>FEATURED PROGRAMS</span>
-                        <i class="bi bi-mortarboard"></i>
-                    </div>
-                    <div class="mega-links-wrap">
-                        <a href="../programs/btech-avionics-drone.html" class="mega-menu-link">B.Tech. Avionic and Drone
-                            Engineering</a>
-                        <a href="../programs/AI&amp;MI.html" class="mega-menu-link">B.Tech. Artificial Intelligence and
-                            Medical Imaging</a>
-                        <a href="../programs/medical-Radiology.html" class="mega-menu-link">Bachelor of Medical Radiology
-                            and Imaging Technology</a>
-                        <a href="../School-of-medical.html" class="mega-menu-link">Bachelor of Medical Laboratory
-                            Science</a>
-                        <a href="../programs/Anaesthesia.html" class="mega-menu-link">Bachelor of Anaesthesia and Operation
-                            Theatre Technology</a>
-                        <a href="../School-of-arts.html" class="mega-menu-link">BA Performing Arts (Hons.)</a>
-                        <a href="../School-of-arts.html" class="mega-menu-link">B.Sc. Indology (Hons.)</a>
-                    </div>
-                </div>
-
                 <div class="mega-col">
                     <div class="mega-col-title">
                         <span>ADMISSIONS &amp; ASSISTANCE</span>
@@ -2572,82 +2663,28 @@
                         </div>
                     </div>
                 </div>
-
-            </div>
-
-            <div class="offcanvas-ap-section">
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
-                            <span><i class="bi bi-journal-bookmark-fill me-2" style="color: var(--nav-secondary);"></i>ACADEMICS</span>
-                            <i class="bi bi-chevron-down"></i>
-                        </button>
-                        <div class="ap-mobile-acc-body">
-                            <div class="mega-links-wrap">
-                                <a href="../Assets/Documents/Curriculum Framework for UG programme (1).pdf" class="mega-menu-link">Curriculum Frameworks For UG Programs</a>
-                                <a href="../Assets/Documents/PKDDU Curriculum Framework as per NEP.pdf" class="mega-menu-link">PKDDU Curriculum Framework as Per NEP</a>
-
-                                <a href="../Assets/Documents/UGC Notification_PK Das Deemed to be University.pdf" class="mega-menu-link">UGC Notifications</a>
-                                <a href="../Assets/Documents/Final MOA-PKDDU.pdf" class="mega-menu-link">Memorandum of Agreement (MoA)</a>
-                                <a href="../Assets/Documents/UGC Gazette-6th June 2026.pdf" class="mega-menu-link">UGC Gazette Notifications</a>
-                                <a href="../Assets/Documents/PK Das University Service Rules 20.11.2026.pdf" class="mega-menu-link" target="_blank" rel="noopener noreferrer">Service Rules</a>
-                                <a href="../Assets/Documents/Academic Calendar Jul-Dec 2026 10.08.2026.pdf" class="mega-menu-link" target="_blank" rel="noopener noreferrer">Academic Calendar</a>
-                            </div>
-                        </div>
-                    </div>
-
-<!--                     <div class="col-md-6">
-                        <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
-                            <span><i class="bi bi-shield-check me-2" style="color: var(--nav-secondary);"></i>POLICIES</span>
-                            <i class="bi bi-chevron-down"></i>
-                        </button>
-                        <div class="ap-mobile-acc-body">
-                            <div class="mega-links-wrap">
-                                <a href="../under-construction.html" class="mega-menu-link">Academic Policies</a>
-                                <a href="../under-construction.html" class="mega-menu-link">Student Welfare Policies</a>
-                                <a href="../under-construction.html" class="mega-menu-link">Faculty &amp; Staff Policies</a>
-                                <a href="../under-construction.html" class="mega-menu-link">Research Policies</a>
-                                <a href="../under-construction.html" class="mega-menu-link">Administration Policies</a>
-                                <a href="../under-construction.html" class="mega-menu-link">Quality Assurance Policies</a>
-                            </div>
-                        </div>
-                    </div> -->
-
-                    <div class="col-md-12">
-                        <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
-                            <span><i class="bi bi-person-badge-fill me-2" style="color: var(--nav-secondary);"></i>ADMINISTRATION</span>
-                            <i class="bi bi-chevron-down"></i>
-                        </button>
-                        <div class="ap-mobile-acc-body">
-                            <div class="mega-links-wrap">
-                                <a href="https://pkdasuniversity.ac.in/about/chancellor" class="mega-menu-link">Founder</a>
-                                <a href="https://pkdasuniversity.ac.in/about/chancellor" class="mega-menu-link">Pro Chancellor</a>
-                                <a href="https://pkdasuniversity.ac.in/about/chancellor" class="mega-menu-link">Chancellor</a>
-                                <a href="https://pkdasuniversity.ac.in/about/vice-chancellor" class="mega-menu-link">Vice Chancellor</a>
-                                <a href="../administration/registrar.html" class="mega-menu-link">Registrar</a>
-                                <a href="../administration/controller-of-examinations.html" class="mega-menu-link">Controller of Examinations</a>
-                                <a href="../administration/heads-of-departments.html" class="mega-menu-link">Heads of Departments</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
 
             <div class="mega-menu-bottom-bar">
                 <div class="mega-bottom-links">
-                    <a href="https://pkdasuniversity.ac.in/" class="mega-bottom-link"><i class="bi bi-shield-check me-1"
+                    <a href="/disclosures/mandatory-disclosure.html" class="mega-bottom-link"><i class="bi bi-shield-check me-1"
                             style="color: var(--nav-secondary);"></i>Mandatory Disclosures</a>
-                    <a href="../under-construction.html?page=Anti-Ragging+Helpline" class="mega-bottom-link"><i class="bi bi-telephone-inbound me-1"
-                            style="color: var(--nav-secondary);"></i>Anti-Ragging Helpline</a>
-                    <a href="../gallery.html" class="mega-bottom-link"><i class="bi bi-images me-1" style="color: var(--nav-secondary);"></i>University Gallery</a>
-
-                    <a href="https://pkdasuniversity.ac.in/careers" class="mega-bottom-link"><i
+                    <a href="/disclosures/anti-ragging.html" class="mega-bottom-link"><i
+                            class="bi bi-telephone-inbound me-1" style="color: var(--nav-secondary);"></i>Anti-Ragging
+                        Helpline</a>
+                    <a href="/gallery.html" class="mega-bottom-link"><i class="bi bi-images me-1"
+                            style="color: var(--nav-secondary);"></i>University Gallery</a>
+                    <a href="/careers.html" class="mega-bottom-link"><i
                             class="bi bi-briefcase me-1" style="color: var(--nav-secondary);"></i>Careers at P K DAS</a>
+                    <a href="/contact.html" class="mega-bottom-link"><i
+                            class="bi bi-envelope-paper me-1" style="color: var(--nav-secondary);"></i>Contact Us</a>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <span class="small text-muted d-none d-lg-inline">Connect:</span>
-                    <a href="https://www.instagram.com/pkdas_university/" class="mega-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                    <a href="https://www.youtube.com/@NehruGroupofInstitutions" class="mega-social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                    <a href="https://www.instagram.com/pkdas_university/" class="mega-social-link"
+                        aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.youtube.com/@NehruGroupofInstitutions" class="mega-social-link"
+                        aria-label="YouTube"><i class="bi bi-youtube"></i></a>
                 </div>
             </div>
         </div>

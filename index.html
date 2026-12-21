@@ -3090,24 +3090,26 @@
                         Academics 
                     </a>
                 </li>
+                <li class="nav-item" data-ap-target="examination">
+                    <a class="nav-link ap-nav-trigger" href="#" aria-expanded="false"
+                        aria-controls="ap-panel-examination">
+                        Examination
+                    </a>
+                </li>
                 <li class="nav-item" data-ap-target="administration">
                     <a class="nav-link ap-nav-trigger" href="/index.html#leadership" aria-expanded="false"
                         aria-controls="ap-panel-administration">
                         Administration 
                     </a>
                 </li>
-                <li class="nav-item" data-ap-target="admissions">
-                    <a class="nav-link ap-nav-trigger" href="/admissions/process.html" aria-expanded="false"
-                        aria-controls="ap-panel-admissions">
-                        Admissions 
+
+                <li class="nav-item" data-ap-target="research">
+                    <a class="nav-link ap-nav-trigger" href="/PHD.html" aria-expanded="false"
+                        aria-controls="ap-panel-research">
+                        Research
                     </a>
                 </li>
-                <li class="nav-item" data-ap-target="disclosures">
-                    <a class="nav-link ap-nav-trigger" href="/disclosures/mandatory-disclosure.html" aria-expanded="false"
-                        aria-controls="ap-panel-disclosures">
-                        Disclosures 
-                    </a>
-                </li>
+
                 <li class="nav-item">
                     <a class="nav-link" href="/contact.html">Contact</a>
                 </li>
@@ -3136,8 +3138,6 @@
 
         <div class="ap-mega-dropdown" id="apMegaDropdown" aria-label="Main site navigation">
             <div class="container">
-
-                <!-- SCHOOLS -->
                 <div class="ap-mega-panel" id="ap-panel-schools" data-ap-panel="schools">
                     <div class="ap-grid-3">
                         <div class="mega-col">
@@ -3187,7 +3187,6 @@
                     </div>
                 </div>
 
-                <!-- ACADEMICS -->
                 <div class="ap-mega-panel" id="ap-panel-academics" data-ap-panel="academics">
                     <div class="ap-grid-3">
                         <div class="mega-col">
@@ -3211,21 +3210,6 @@
 
                         <div class="mega-col">
                             <div class="mega-col-title">
-                                <span>EXAMINATIONS</span>
-                                <i class="bi bi-pencil-square"></i>
-                            </div>
-                            <div class="mega-links-wrap">
-                                <a href="/examinations/regulations.html" class="mega-menu-link">Examination Regulations</a>
-                                <a href="/examinations/notifications.html" class="mega-menu-link">Examination Notifications</a>
-                                <a href="/examinations/timetables.html" class="mega-menu-link">Examination Timetables</a>
-                                <a href="/examinations/results.html" class="mega-menu-link">Results</a>
-                                <a href="/examinations/forms.html" class="mega-menu-link">Examination Forms</a>
-                                <a href="/examinations/grievances.html" class="mega-menu-link">Student Grievances</a>
-                            </div>
-                        </div>
-
-                        <div class="mega-col">
-                            <div class="mega-col-title">
                                 <span>ACADEMIC GOVERNANCE</span>
                                 <i class="bi bi-building-gear"></i>
                             </div>
@@ -3240,7 +3224,24 @@
                     </div>
                 </div>
 
-                <!-- ADMINISTRATION -->
+                 <div class="ap-mega-panel" id="ap-panel-examination" data-ap-panel="examination">
+                    <div class="ap-grid-3">
+                        <div class="mega-col">
+                            <div class="mega-col-title">
+                                <span>EXAMINATIONS</span>
+                                <i class="bi bi-pencil-square"></i>
+                            </div>
+                            <div class="mega-links-wrap">
+                                <a href="Assets/Documents/PKDU Examination regulation 2026-2027 final (1).pdf" class="mega-menu-link" target="_blank">Examination Regulations</a>
+                                <a href="/examinations/notifications.html" class="mega-menu-link">Examination Notifications</a>
+                                <a href="/examinations/timetables.html" class="mega-menu-link">Examination Timetables</a>
+                                <a href="/examinations/results.html" class="mega-menu-link">Results</a>
+                                <a href="/examinations/forms.html" class="mega-menu-link">Examination Forms</a>
+                                <a href="/examinations/grievances.html" class="mega-menu-link">Student Grievances</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div class="ap-mega-panel" id="ap-panel-administration" data-ap-panel="administration">
                     <div class="ap-grid-3">
                         <div class="mega-col">
@@ -3249,17 +3250,15 @@
                                 <i class="bi bi-person-badge-fill"></i>
                             </div>
                             <div class="mega-links-wrap">
-                                <!-- Pages below must exist on this site; the old-domain links were removed -->
                                 <a href="/administration/founder-chairman.html" class="mega-menu-link">Founder Chairman</a>
                                 <a href="/administration/chancellor.html" class="mega-menu-link">Chancellor</a>
-                                <!-- Pro Chancellor: add back when the page is ready -->
                                 <a href="/administration/vice-chancellor.html" class="mega-menu-link">Vice Chancellor</a>
                                 <a href="/administration/registrar.html" class="mega-menu-link">Registrar</a>
 
                             </div>
                         </div>
 
-                        <div class="mega-col">
+                   <!--   <div class="mega-col">
                             <div class="mega-col-title">
                                 <span>STATUTORY BODIES</span>
                                 <i class="bi bi-diagram-3-fill"></i>
@@ -3270,7 +3269,7 @@
                                 <a href="/administration/board-of-studies.html" class="mega-menu-link">Boards of Studies</a>
                                 <a href="/administration/finance-committee.html" class="mega-menu-link">Finance Committee</a>
                             </div>
-                        </div>
+                        </div> -->
 
                         <div class="mega-col">
                             <div class="mega-col-title">
@@ -3289,7 +3288,7 @@
                     </div>
                 </div>
 
-                <!-- ADMISSIONS -->
+                <!-- ADMISSIONS 
                 <div class="ap-mega-panel" id="ap-panel-admissions" data-ap-panel="admissions">
                     <div class="ap-grid-1">
                         <div class="mega-col">
@@ -3305,38 +3304,18 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div>-->
 
-                <!-- DISCLOSURES (UGC public self-disclosure + student support) -->
-                <div class="ap-mega-panel" id="ap-panel-disclosures" data-ap-panel="disclosures">
+                <div class="ap-mega-panel" id="ap-panel-research" data-ap-panel="research">
                     <div class="ap-grid-2">
                         <div class="mega-col">
                             <div class="mega-col-title">
-                                <span>MANDATORY DISCLOSURE</span>
-                                <i class="bi bi-shield-check"></i>
+                                <span>RESEARCH &amp; DOCTORAL STUDIES</span>
+                                <i class="bi bi-mortarboard-fill"></i>
                             </div>
                             <div class="mega-links-wrap">
-                                <a href="/disclosures/mandatory-disclosure.html" class="mega-menu-link fw-bold">Mandatory Disclosure (UGC)</a>
-                                <a href="/disclosures/iqac.html" class="mega-menu-link">IQAC</a>
-                                <a href="/disclosures/rti.html" class="mega-menu-link">RTI (CPIO &amp; Appellate Authority)</a>
-                                <a href="/Assets/Documents/Womens' redressal Policy.pdf" class="mega-menu-link"
-                                    target="_blank" rel="noopener noreferrer">Women's Redressal Policy</a>
-                            </div>
-                        </div>
-
-                        <div class="mega-col">
-                            <div class="mega-col-title">
-                                <span>STUDENT SUPPORT &amp; GRIEVANCE</span>
-                                <i class="bi bi-life-preserver"></i>
-                            </div>
-                            <div class="mega-links-wrap">
-                                <a href="/disclosures/sgrc.html" class="mega-menu-link">Student Grievance Redressal Committee</a>
-                                <a href="/disclosures/ombudsperson.html" class="mega-menu-link">Ombudsperson</a>
-                                <a href="/disclosures/internal-complaints-committee.html" class="mega-menu-link">Internal Complaints Committee</a>
-                                <a href="/disclosures/anti-ragging.html" class="mega-menu-link">Anti-Ragging Cell &amp; Helpline</a>
-                                <a href="/disclosures/equal-opportunity-cell.html" class="mega-menu-link">Equal Opportunity Cell</a>
-                                <a href="/disclosures/sedg-cell.html" class="mega-menu-link">SEDG Cell</a>
-                                <a href="https://samadhaan.ugc.ac.in/" class="mega-menu-link" target="_blank" rel="noopener noreferrer">e-Samadhaan</a>
+                                <a href="https://pkdasuniversity.ac.in/phd-admission-notification" class="mega-menu-link fw-bold">Ph.D.</a>
+                                
                             </div>
                         </div>
                     </div>
@@ -3473,10 +3452,10 @@
                                 <a href="/administration/registrar.html" class="mega-menu-link">Registrar</a>
 
 
-                                <a href="/administration/board-of-management.html" class="mega-menu-link">Board of Management</a>
+                                <!--<a href="/administration/board-of-management.html" class="mega-menu-link">Board of Management</a>
                                 <a href="/administration/academic-council.html" class="mega-menu-link">Academic Council</a>
                                 <a href="/administration/board-of-studies.html" class="mega-menu-link">Boards of Studies</a>
-                                <a href="/administration/finance-committee.html" class="mega-menu-link">Finance Committee</a>
+                                <a href="/administration/finance-committee.html" class="mega-menu-link">Finance Committee</a>-->
 
                                 <a href="/Assets/Documents/UGC Notification_PK Das Deemed to be University.pdf" class="mega-menu-link"
                                     target="_blank" rel="noopener noreferrer">UGC Notifications</a>
@@ -3488,7 +3467,7 @@
                         </div>
                     </div>
 
-                    <div class="col-12">
+                    <!--<div class="col-12">
                         <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
                             <span><i class="bi bi-person-plus-fill me-2" style="color: var(--nav-secondary);"></i>ADMISSIONS</span>
                             <i class="bi bi-chevron-down"></i>
@@ -3502,7 +3481,7 @@
                                     rel="noopener noreferrer">Apply Online</a>
                             </div>
                         </div>
-                    </div>
+                    </div>-->
 
                     <div class="col-12">
                         <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
@@ -3524,6 +3503,20 @@
                                 <a href="/disclosures/sedg-cell.html" class="mega-menu-link">SEDG Cell</a>
                                 <a href="https://samadhaan.ugc.ac.in/" class="mega-menu-link" target="_blank"
                                     rel="noopener noreferrer">e-Samadhaan</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <button type="button" class="ap-mobile-acc-btn" aria-expanded="false">
+                            <span><i class="bi bi-journal-text me-2" style="color: var(--nav-secondary);"></i>RESEARCH</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div class="ap-mobile-acc-body">
+                            <div class="mega-links-wrap">
+                                <a href="/PHD.html" class="mega-menu-link fw-bold">Ph.D. Page</a>
+                                <a href="/Assets/Documents/PK DDU- Ph.d Regulations  .pdf" class="mega-menu-link"
+                                    target="_blank" rel="noopener noreferrer">Ph.D. Regulations Document</a>
                             </div>
                         </div>
                     </div>
